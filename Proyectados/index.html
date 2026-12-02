@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proyectados · Vendedores</title>
+<meta name="description" content="Cada vendedor carga su objetivo y lo que lleva vendido: ve el % cumplido y cuánto tiene que vender por día y por turno.">
+<meta name="theme-color" content="#030c1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root {
+  --bg: #030c1a; --ink: #fff; --ink-2: #dbeafe; --muted: rgba(191,219,254,.72);
+  --line: rgba(255,255,255,.12); --orange: #f97316; --orange-2: #fb923c; --orange-3: #fdba74;
+  --sky: #7dd3fc; --ok: #34d399; --warn: #fbbf24; --bad: #fb7185;
+  --glass: linear-gradient(150deg, rgba(255,255,255,.11), rgba(255,255,255,.02) 40%, rgba(255,255,255,.05)), rgba(12,34,68,.5);
+  --shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 22px 50px -26px rgba(0,0,0,.65);
+  --ease: cubic-bezier(.2,.8,.2,1);
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.5 var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden;
+  background: radial-gradient(ellipse 120% 70% at 50% -10%, #0c2c56 0%, transparent 60%), radial-gradient(60vmax 60vmax at 100% 0%, rgba(249,115,22,.16), transparent 60%), linear-gradient(180deg, #051428 0%, #030c1a 60%, #020914 100%) fixed; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { letter-spacing: -.02em; text-wrap: balance; }
+button, input, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-2); }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top,0px)) max(16px, env(safe-area-inset-right,0px)) calc(48px + env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px)); display: flex; flex-direction: column; gap: 18px; }
+.glass { border-radius: 24px; border: 1px solid var(--line); background: var(--glass); box-shadow: var(--shadow); min-width: 0; }
+.panel { padding: 22px 24px; display: flex; flex-direction: column; gap: 16px; }
+
+/* Encabezado */
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 14px 18px; border-radius: 28px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 900; font-size: 22px;
+  background: linear-gradient(135deg, #f97316, #ea580c); border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 34px -6px rgba(249,115,22,.6); }
+.brand h1 { font-size: 26px; font-weight: 800; line-height: 1.05; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.sel-wrap { position: relative; min-width: 200px; }
+.sel-wrap::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+
+/* Botones y campos */
+.btn { height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(150deg, rgba(255,255,255,.1), rgba(255,255,255,.025)); box-shadow: inset 0 1px 0 rgba(255,255,255,.14); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; color: #fff; transition: transform .3s var(--ease), border-color .2s; }
+.btn:active { transform: scale(.96); }
+.btn.primary { border-color: rgba(255,210,170,.45); background: linear-gradient(110deg, #ea580c, #f97316 50%, #fb923c); box-shadow: inset 0 1px 0 rgba(255,230,210,.6), 0 12px 28px -10px rgba(249,115,22,.7); }
+.btn.sm { height: 34px; padding: 0 13px; font-size: 13px; }
+.btn.danger { color: #fecdd3; border-color: rgba(251,113,133,.35); }
+@media (hover: hover) { .btn:hover { transform: translateY(-2px); border-color: rgba(255,255,255,.3); } }
+input, select { height: 46px; border-radius: 14px; border: 1px solid rgba(255,255,255,.15); background-color: rgba(255,255,255,.06); padding: 0 14px; min-width: 0; width: 100%; color: #fff; }
+select { appearance: none; -webkit-appearance: none; padding-right: 40px; font-weight: 600; cursor: pointer; }
+select option { background: #0c2244; }
+input::placeholder { color: rgba(191,219,254,.45); }
+input:focus, select:focus { outline: none; border-color: rgba(253,186,116,.65); box-shadow: 0 0 0 4px rgba(249,115,22,.18); }
+input[type="date"]::-webkit-calendar-picker-indicator, input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(.75); }
+.fld { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.fld > span { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.fld.big input { height: 58px; font-size: 22px; font-weight: 800; text-align: right; }
+
+/* Carga */
+.entry { border-color: rgba(253,186,116,.35); box-shadow: var(--shadow), 0 0 44px -10px rgba(249,115,22,.45); }
+.entry-grid { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 14px; align-items: end; }
+.quick { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+.quick .fld { flex: 1 1 200px; }
+.feriados { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.feriados input { width: auto; flex: 0 1 190px; }
+.feriados ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.feriados li { display: inline-flex; align-items: center; gap: 2px; padding: 3px 4px 3px 12px; border-radius: 99px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); font-size: 13px; }
+.feriados li button { border: 0; background: transparent; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; color: var(--muted); font-size: 17px; line-height: 1; }
+details summary { cursor: pointer; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+details[open] summary { margin-bottom: 10px; }
+
+/* Resumen */
+.summary { display: grid; grid-template-columns: minmax(0,1fr) 380px; gap: 18px; }
+.meter { padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+.meter-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.meter-top h3 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.meter-big { font-size: 64px; font-weight: 900; line-height: 1; letter-spacing: -.045em; margin-top: 6px; background: linear-gradient(180deg, #fff 30%, #bfdbfe); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.meter-sub { color: var(--muted); font-size: 15px; }
+.meter-sub b { color: #fff; }
+.track { position: relative; height: 12px; border-radius: 99px; background: rgba(255,255,255,.09); margin: 10px 0 4px; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #f97316, #fdba74); box-shadow: 0 0 14px rgba(249,115,22,.55); transition: width 1s var(--ease); }
+.fill.ok { background: linear-gradient(90deg, #10b981, #6ee7b7); box-shadow: 0 0 14px rgba(52,211,153,.5); }
+.fill.bad { background: linear-gradient(90deg, #e11d48, #fda4af); box-shadow: 0 0 14px rgba(251,113,133,.5); }
+.mark { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1.5px; background: #fff; border-radius: 2px; box-shadow: 0 0 10px rgba(255,255,255,.7); transition: left 1s var(--ease); }
+.mk { display: inline-block; width: 3px; height: 11px; background: #fff; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+dl.foot { margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px 16px; border-top: 1px solid rgba(255,255,255,.1); padding-top: 14px; }
+dl.foot dt { font-size: 12px; color: var(--muted); line-height: 1.3; }
+dl.foot dd { margin: 3px 0 0; font-weight: 700; font-size: 15.5px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; white-space: nowrap; background: rgba(56,160,248,.15); color: #93c5fd; border: 1px solid rgba(147,197,253,.2); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip.ok { background: rgba(52,211,153,.14); color: #6ee7b7; border-color: rgba(110,231,183,.25); }
+.chip.bad { background: rgba(251,113,133,.15); color: #fda4af; border-color: rgba(253,164,175,.25); }
+
+/* Tarjeta naranja */
+.goal { position: relative; overflow: hidden; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 10px;
+  background: linear-gradient(150deg, rgba(255,255,255,.22), rgba(255,255,255,.02) 45%, rgba(255,255,255,.08)), linear-gradient(135deg, rgba(249,115,22,.95), rgba(234,88,12,.86) 55%, rgba(194,65,12,.82));
+  border: 1px solid rgba(255,210,170,.38); box-shadow: inset 0 1px 0 rgba(255,235,215,.55), 0 26px 60px -24px rgba(234,88,12,.6); }
+.goal::after { content: ""; position: absolute; width: 220px; height: 220px; right: -70px; top: -80px; border-radius: 50%; background: rgba(255,255,255,.12); pointer-events: none; }
+.goal > * { position: relative; z-index: 1; }
+.g-eyebrow { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.g-big { font-size: 34px; font-weight: 900; line-height: 1.05; letter-spacing: -.035em; text-shadow: 0 2px 18px rgba(124,45,18,.35); }
+.g-sub { font-size: 13px; color: rgba(255,247,237,.88); }
+.turnos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px; }
+.turno { border-radius: 16px; padding: 12px 14px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
+.turno small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: rgba(255,247,237,.9); }
+.turno b { display: block; font-size: 24px; font-weight: 900; letter-spacing: -.03em; line-height: 1.15; }
+.turno span { font-size: 12px; color: rgba(255,247,237,.85); }
+.turno.done { opacity: .5; }
+.turno.done b { text-decoration: line-through; }
+.goal hr { border: 0; border-top: 1px solid rgba(255,255,255,.25); margin: 4px 0; width: 100%; }
+.g-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.g-row span:first-child { color: rgba(255,247,237,.88); }
+.g-row span:last-child { font-weight: 800; text-align: right; }
+
+/* Tabla */
+.tbl-wrap { overflow-x: auto; margin: 0 -24px; padding: 0 24px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,.07); text-align: right; white-space: nowrap; }
+thead th { font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+th.l, td.l { text-align: left; }
+tbody th { font-weight: 600; text-align: left; }
+.dow { color: var(--muted); display: inline-block; width: 2.6em; font-weight: 500; }
+.tag { font-size: 11px; font-weight: 700; background: linear-gradient(110deg, #ea580c, #f97316); border-radius: 99px; padding: 2px 8px; margin-left: 8px; }
+tr.hl > * { background: rgba(249,115,22,.12); }
+tr.hl > th { box-shadow: inset 3px 0 0 var(--orange); }
+tr.wk > * { border-bottom-color: rgba(255,255,255,.2); }
+td.t-done { color: var(--muted); text-decoration: line-through; }
+
+.empty { padding: 30px; gap: 14px; }
+.empty h2 { font-size: 28px; font-weight: 800; }
+.err { color: #fda4af; font-size: 14px; font-weight: 600; }
+.toast { position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom,0px)); transform: translateX(-50%); z-index: 60; max-width: calc(100% - 32px); padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; background: rgba(14,38,74,.92); border: 1px solid rgba(255,255,255,.18); box-shadow: 0 20px 50px -20px rgba(0,0,0,.8), 0 0 44px -10px rgba(249,115,22,.5); }
+.overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: rgba(2,8,20,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); padding: 16px; }
+.sheet { width: min(460px, 100%); padding: 24px; display: flex; flex-direction: column; gap: 14px; border-radius: 24px; border: 1px solid rgba(255,255,255,.16); background: rgba(14,38,74,.95); box-shadow: 0 40px 90px -30px rgba(0,0,0,.8); }
+.sheet h2 { font-size: 22px; font-weight: 800; }
+.sheet .r { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+
+@media (max-width: 900px) { .summary { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 620px) {
+  th, td { padding: 9px 6px; font-size: 13px; }
+  .dow { width: 2.3em; }
+  .top { padding: 12px; }
+  .controls, .sel-wrap { width: 100%; }
+  .sel-wrap { flex: 1 1 auto; min-width: 0; }
+  .entry-grid { grid-template-columns: minmax(0,1fr); }
+  .panel, .meter, .goal { padding: 18px; }
+  .tbl-wrap { margin: 0 -18px; padding: 0 18px; }
+  .meter-big { font-size: 52px; }
+  .g-big { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">%</div>
+      <div>
+        <p class="eyebrow">Objetivos de venta</p>
+        <h1>Proyectados</h1>
+      </div>
+    </div>
+    <div class="controls">
+      <label class="sel-wrap"><span class="muted" hidden>Vendedor</span><select id="sel" aria-label="Elegí el vendedor"></select></label>
+      <button class="btn primary" id="btn-new" type="button">+ Vendedor</button>
+    </div>
+  </header>
+
+  <main id="main"></main>
+</div>
+
+<div class="overlay" id="dlg" hidden>
+  <form class="sheet" id="dlg-form" novalidate>
+    <h2 id="dlg-title">Nuevo vendedor</h2>
+    <label class="fld"><span>Nombre</span><input id="dlg-name" autocomplete="off" placeholder="Ej: Juan"></label>
+    <p class="err" id="dlg-err" hidden></p>
+    <div class="r">
+      <button type="button" class="btn danger sm" id="dlg-del" hidden>Borrar vendedor</button>
+      <button type="button" class="btn sm" id="dlg-cancel">Cancelar</button>
+      <button type="submit" class="btn primary sm">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Horario del local ----------
+     Lunes a viernes: 2 turnos (mañana 9 a 14, tarde 14 a 19:30).
+     Sábado: 1 turno (9 a 14). Domingo y feriados: cerrado.
+     Cada turno pesa lo mismo: el sábado es un turno, igual que una mañana. */
+  var TURNOS_SEMANA = [
+    { nombre: "Mañana", desde: [9, 0], hasta: [14, 0], label: "9 a 14 h" },
+    { nombre: "Tarde", desde: [14, 0], hasta: [19, 30], label: "14 a 19:30 h" }
+  ];
+  var TURNOS_SABADO = [{ nombre: "Sábado", desde: [9, 0], hasta: [14, 0], label: "9 a 14 h" }];
+  var DOW = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  var KEY = "proyectados-vendedores-v1";
+
+  /* ---------- Guardado (en este dispositivo) ---------- */
+  var state = { actual: null, vendedores: {} };
+  try { var raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------- Utilidades ---------- */
+  var $ = function (id) { return document.getElementById(id); };
+  var fmt = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
+  function money(n) { return "$ " + fmt.format(Math.round(n)); }
+  function pct(n) { return (Math.round(n * 10) / 10).toLocaleString("es-AR") + " %"; }
+  function parseMoney(s) {
+    s = String(s || "").replace(/[^\d,.\-]/g, "");
+    if (!s) return NaN;
+    // formato argentino: punto = miles, coma = decimales
+    s = s.replace(/\./g, "").replace(",", ".");
+    return parseFloat(s);
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function isoDate(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function monthKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1); }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2600); }
+
+  function vendedor() { return state.actual && state.vendedores[state.actual]; }
+  function datosMes(v, mk) {
+    v.meses = v.meses || {};
+    if (!v.meses[mk]) v.meses[mk] = { objetivo: 0, vendido: 0, feriados: [] };
+    return v.meses[mk];
+  }
+
+  /* ---------- Cálculo de turnos ---------- */
+  function turnosDelDia(d, feriados) {
+    if (feriados.indexOf(isoDate(d)) >= 0) return [];
+    var w = d.getDay();
+    if (w === 0) return [];
+    return w === 6 ? TURNOS_SABADO : TURNOS_SEMANA;
+  }
+  function at(d, hm) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), hm[0], hm[1]); }
+
+  function calcular(mk, m, now) {
+    var y = +mk.slice(0, 4), mo = +mk.slice(5, 7) - 1;
+    var last = new Date(y, mo + 1, 0).getDate();
+    var dias = [], total = 0, pasados = 0, restantes = 0;
+    for (var i = 1; i <= last; i++) {
+      var d = new Date(y, mo, i);
+      var ts = turnosDelDia(d, m.feriados || []).map(function (t) {
+        var a = at(d, t.desde), b = at(d, t.hasta);
+        var avance = now >= b ? 1 : now <= a ? 0 : (now - a) / (b - a);
+        return { t: t, avance: avance, terminado: now >= b };
+      });
+      ts.forEach(function (x) { total++; pasados += x.avance; if (!x.terminado) restantes++; });
+      dias.push({ d: d, turnos: ts });
+    }
+    var objetivo = m.objetivo || 0, vendido = m.vendido || 0;
+    var falta = Math.max(0, objetivo - vendido);
+    // redondeado para arriba a la centena, así día = turno × cantidad de turnos sin diferencias
+    var porTurno = restantes > 0 ? Math.ceil(falta / restantes / 100) * 100 : 0;
+    var esperado = total > 0 ? pasados / total : 0;          // % del mes que ya pasó (en turnos)
+    var proyeccion = pasados > 0 ? vendido / pasados * total : 0; // si sigue al mismo ritmo
+    return { dias: dias, total: total, pasados: pasados, restantes: restantes, objetivo: objetivo, vendido: vendido,
+      falta: falta, porTurno: porTurno, avance: objetivo > 0 ? vendido / objetivo : 0, esperado: esperado, proyeccion: proyeccion };
+  }
+
+  /* ---------- Pantalla ---------- */
+  function renderSelect() {
+    var sel = $("sel"), ids = Object.keys(state.vendedores);
+    ids.sort(function (a, b) { return state.vendedores[a].nombre.localeCompare(state.vendedores[b].nombre); });
+    sel.innerHTML = ids.length ? ids.map(function (id) {
+      return '<option value="' + id + '"' + (id === state.actual ? " selected" : "") + ">" + esc(state.vendedores[id].nombre) + "</option>";
+    }).join("") : '<option value="">Sin vendedores</option>';
+    sel.disabled = !ids.length;
+  }
+
+  var mesVisto = monthKey(new Date());
+
+  function render() {
+    renderSelect();
+    var v = vendedor(), main = $("main");
+    if (!v) {
+      main.innerHTML =
+        '<section class="glass panel empty"><p class="eyebrow">Empezá acá</p><h2>Cargá tu objetivo y mirá cuánto te falta por turno</h2>' +
+        '<p class="muted">Tocá <b>+ Vendedor</b>, poné tu nombre, tu objetivo del mes y lo que llevás vendido. La página calcula el % cumplido y cuánto tenés que vender por día, dividido en los 2 turnos (mañana 9–14 h y tarde 14–19:30 h; sábado 1 turno de 9 a 14 h). Los datos quedan guardados en este celular o compu.</p>' +
+        '<div><button class="btn primary" type="button" id="btn-new-2">+ Agregar vendedor</button></div></section>';
+      $("btn-new-2").onclick = function () { openDlg(); };
+      return;
+    }
+    var m = datosMes(v, mesVisto);
+    var now = new Date();
+    var c = calcular(mesVisto, m, now);
+    var y = +mesVisto.slice(0, 4), mo = +mesVisto.slice(5, 7) - 1;
+    var nombreMes = MESES[mo] + " " + y;
+    var esMesActual = mesVisto === monthKey(now);
+
+    // Hoy
+    var hoy = c.dias.find(function (x) { return esMesActual && x.d.getDate() === now.getDate(); });
+    var prox = c.dias.find(function (x) { return x.turnos.some(function (t) { return !t.terminado; }); });
+    var foco = hoy && hoy.turnos.some(function (t) { return !t.terminado; }) ? hoy : prox;
+    var focoEsHoy = foco && hoy && foco === hoy;
+
+    var estado = "";
+    if (c.objetivo > 0) {
+      if (c.vendido >= c.objetivo) estado = '<span class="chip ok">¡Objetivo cumplido!</span>';
+      else if (c.avance >= c.esperado) estado = '<span class="chip ok">Vas al día</span>';
+      else estado = '<span class="chip bad">Por debajo del ritmo</span>';
+    }
+    var fillCls = c.vendido >= c.objetivo && c.objetivo > 0 ? "ok" : (c.avance < c.esperado ? "bad" : "");
+
+    var goalHtml;
+    if (!c.objetivo) {
+      goalHtml = '<div class="goal"><p class="g-eyebrow">Tu meta por turno</p><p class="g-big">Cargá tu objetivo</p><p class="g-sub">Poné el objetivo del mes arriba y acá te aparece cuánto vender por día y por turno.</p></div>';
+    } else if (c.falta <= 0) {
+      goalHtml = '<div class="goal"><p class="g-eyebrow">' + esc(v.nombre) + '</p><p class="g-big">¡Llegaste al 100 %! 🎉</p><p class="g-sub">Vendiste ' + money(c.vendido) + ' de ' + money(c.objetivo) + '. Todo lo que sumes ahora es extra.</p></div>';
+    } else if (!c.restantes) {
+      goalHtml = '<div class="goal"><p class="g-eyebrow">Mes cerrado</p><p class="g-big">Faltaron ' + money(c.falta) + '</p><p class="g-sub">No quedan turnos en ' + nombreMes + '.</p></div>';
+    } else {
+      var diaLabel = focoEsHoy ? "Hoy" : (DOW[foco.d.getDay()] + " " + foco.d.getDate() + "/" + (foco.d.getMonth() + 1));
+      var turnosHtml = foco.turnos.map(function (x) {
+        return '<div class="turno' + (x.terminado ? " done" : "") + '"><small>Turno ' + x.t.nombre.toLowerCase().replace("sábado", "único") + '</small><b>' + money(c.porTurno) + '</b><span>' + x.t.label + (x.terminado ? " · terminado" : "") + '</span></div>';
+      }).join("");
+      var pendHoy = foco.turnos.filter(function (x) { return !x.terminado; }).length;
+      var porDiaSemana = c.porTurno * 2;
+      goalHtml =
+        '<div class="goal">' +
+          '<p class="g-eyebrow">' + diaLabel + ' tenés que vender</p>' +
+          '<p class="g-big">' + money(c.porTurno * pendHoy) + '</p>' +
+          '<p class="g-sub">' + (pendHoy === 2 ? "Repartido en 2 turnos — ¡es solo esto por turno!" : "Te queda 1 turno:") + '</p>' +
+          '<div class="turnos"' + (foco.turnos.length === 1 ? ' style="grid-template-columns:1fr"' : "") + '>' + turnosHtml + '</div>' +
+          '<hr>' +
+          '<div class="g-row"><span>Por día (lun a vie)</span><span>' + money(porDiaSemana) + '</span></div>' +
+          '<div class="g-row"><span>Sábado (1 turno)</span><span>' + money(c.porTurno) + '</span></div>' +
+          '<div class="g-row"><span>Te falta en total</span><span>' + money(c.falta) + '</span></div>' +
+          '<div class="g-row"><span>Turnos que quedan</span><span>' + c.restantes + '</span></div>' +
+        '</div>';
+    }
+
+    // Tabla de días que quedan
+    var filas = c.dias.filter(function (x) { return x.turnos.length && x.turnos.some(function (t) { return !t.terminado; }); }).map(function (x) {
+      var esHoy = esMesActual && x.d.getDate() === now.getDate();
+      var celdas;
+      var montoDia = x.turnos.filter(function (t) { return !t.terminado; }).length * c.porTurno;
+      if (x.turnos.length === 1) {
+        celdas = '<td class="l muted" colspan="2">1 turno: <b style="color:#fff">' + money(c.porTurno) + '</b></td>';
+      } else {
+        celdas = x.turnos.map(function (t) { return '<td' + (t.terminado ? ' class="t-done"' : "") + '>' + money(c.porTurno) + '</td>'; }).join("");
+      }
+      return '<tr class="' + (esHoy ? "hl" : "") + (x.d.getDay() === 6 ? " wk" : "") + '"><th><span class="dow">' + DOW[x.d.getDay()] + '</span>' + x.d.getDate() + (esHoy ? '<span class="tag">Hoy</span>' : "") + '</th>' + celdas + '<td><b>' + money(montoDia) + '</b></td></tr>';
+    }).join("");
+
+    main.innerHTML =
+      '<section class="glass panel entry">' +
+        '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 16px"><div><p class="eyebrow">' + esc(v.nombre) + '</p><h2 style="font-size:22px;font-weight:800">Mis números de ' + nombreMes + '</h2></div>' +
+        '<button class="btn sm" type="button" id="btn-edit">Cambiar nombre</button></div>' +
+        '<div class="entry-grid">' +
+          '<label class="fld"><span>Mes</span><input type="month" id="in-mes" value="' + mesVisto + '"></label>' +
+          '<label class="fld big"><span>Objetivo del mes</span><input id="in-obj" inputmode="decimal" autocomplete="off" placeholder="0" value="' + (m.objetivo ? fmt.format(m.objetivo) : "") + '"></label>' +
+          '<label class="fld big"><span>Llevo vendido</span><input id="in-vend" inputmode="decimal" autocomplete="off" placeholder="0" value="' + (m.vendido ? fmt.format(m.vendido) : "") + '"></label>' +
+        '</div>' +
+        '<div class="quick">' +
+          '<label class="fld"><span>¿Vendiste algo? Sumalo acá</span><input id="in-sum" inputmode="decimal" autocomplete="off" placeholder="Monto de la venta"></label>' +
+          '<button class="btn primary" type="button" id="btn-sum">Sumar venta</button>' +
+        '</div>' +
+        '<details' + ((m.feriados || []).length ? " open" : "") + '><summary>Feriados o días que no se abre (' + (m.feriados || []).length + ')</summary>' +
+          '<div class="feriados"><input type="date" id="in-fer" aria-label="Fecha del feriado"><button class="btn sm" type="button" id="btn-fer">Agregar</button>' +
+          '<ul>' + (m.feriados || []).slice().sort().map(function (f) { var p = f.split("-"); return '<li>' + DOW[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + " " + (+p[2]) + "/" + (+p[1]) + '<button type="button" data-fer="' + f + '" aria-label="Quitar">×</button></li>'; }).join("") + '</ul></div>' +
+        '</details>' +
+      '</section>' +
+
+      '<section class="summary">' +
+        '<div class="glass meter">' +
+          '<div class="meter-top"><h3>Cumplido</h3>' + estado + '</div>' +
+          '<p class="meter-big">' + (c.objetivo ? pct(c.avance * 100) : "—") + '</p>' +
+          '<p class="meter-sub"><b>' + money(c.vendido) + '</b> de ' + money(c.objetivo) + '</p>' +
+          '<div class="track"><div class="fill ' + fillCls + '" style="width:' + Math.min(100, c.avance * 100) + '%"></div><div class="mark" style="left:' + Math.min(100, c.esperado * 100) + '%" title="Dónde deberías estar hoy"></div></div>' +
+          '<p class="muted" style="font-size:13px"><span class="mk"></span>Dónde deberías estar hoy: <b style="color:#fff">' + pct(c.esperado * 100) + '</b> (' + money(c.objetivo * c.esperado) + ')</p>' +
+          '<dl class="foot">' +
+            '<div><dt>Si seguís a este ritmo cerrás en</dt><dd>' + (c.pasados > 0 && c.vendido > 0 ? money(c.proyeccion) + ' <small class="muted">(' + pct(c.objetivo ? c.proyeccion / c.objetivo * 100 : 0) + ')</small>' : "—") + '</dd></div>' +
+            '<div><dt>Turnos del mes</dt><dd>' + c.total + ' <small class="muted">· quedan ' + c.restantes + '</small></dd></div>' +
+            '<div><dt>Te falta</dt><dd>' + money(c.falta) + '</dd></div>' +
+          '</dl>' +
+        '</div>' +
+        goalHtml +
+      '</section>' +
+
+      (filas && c.objetivo && c.falta > 0 ?
+        '<section class="glass panel"><div><h2 style="font-size:20px;font-weight:700">Lo que te queda, día por día</h2><p class="muted" style="font-size:13.5px;margin-top:4px">Si vendés más en un turno, lo que sigue baja solo. Volvé a cargar lo vendido y se recalcula.</p></div>' +
+        '<div class="tbl-wrap"><table><thead><tr><th class="l">Día</th><th>Mañana<br><span style="font-weight:500;letter-spacing:0;text-transform:none">9 a 14 h</span></th><th>Tarde<br><span style="font-weight:500;letter-spacing:0;text-transform:none">14 a 19:30 h</span></th><th>Total día</th></tr></thead><tbody>' + filas + '</tbody></table></div></section>'
+        : "");
+
+    bind(v, m);
+  }
+
+  function bind(v, m) {
+    $("btn-edit").onclick = function () { openDlg(state.actual); };
+    $("in-mes").onchange = function () { if (this.value) { mesVisto = this.value; render(); } };
+    function commit(field, el) {
+      var n = parseMoney(el.value);
+      m[field] = isNaN(n) || n < 0 ? 0 : n;
+      save(); render();
+    }
+    ["in-obj", "in-vend"].forEach(function (id) {
+      var el = $(id), field = id === "in-obj" ? "objetivo" : "vendido";
+      el.onchange = function () { commit(field, el); };
+      el.onkeydown = function (e) { if (e.key === "Enter") el.blur(); };
+      el.onfocus = function () { el.select(); };
+    });
+    function sumar() {
+      var n = parseMoney($("in-sum").value);
+      if (isNaN(n) || n === 0) { toast("Poné el monto de la venta"); return; }
+      m.vendido = Math.max(0, (m.vendido || 0) + n);
+      save(); render();
+      toast((n > 0 ? "Sumaste " : "Restaste ") + money(Math.abs(n)) + ". ¡Vamos!");
+    }
+    $("btn-sum").onclick = sumar;
+    $("in-sum").onkeydown = function (e) { if (e.key === "Enter") sumar(); };
+    $("btn-fer").onclick = function () {
+      var f = $("in-fer").value;
+      if (!f) return;
+      if (f.slice(0, 7) !== mesVisto) { toast("Esa fecha no es de este mes"); return; }
+      m.feriados = m.feriados || [];
+      if (m.feriados.indexOf(f) < 0) m.feriados.push(f);
+      save(); render();
+    };
+    document.querySelectorAll("[data-fer]").forEach(function (b) {
+      b.onclick = function () { m.feriados = m.feriados.filter(function (f) { return f !== b.dataset.fer; }); save(); render(); };
+    });
+  }
+
+  /* ---------- Vendedores ---------- */
+  var editing = null;
+  function openDlg(id) {
+    editing = id || null;
+    $("dlg-title").textContent = id ? "Editar vendedor" : "Nuevo vendedor";
+    $("dlg-name").value = id ? state.vendedores[id].nombre : "";
+    $("dlg-del").hidden = !id;
+    $("dlg-err").hidden = true;
+    $("dlg").hidden = false;
+    setTimeout(function () { $("dlg-name").focus(); }, 30);
+  }
+  function closeDlg() { $("dlg").hidden = true; }
+  $("btn-new").onclick = function () { openDlg(); };
+  $("dlg-cancel").onclick = closeDlg;
+  $("dlg").onclick = function (e) { if (e.target === this) closeDlg(); };
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("dlg").hidden) closeDlg(); });
+  $("dlg-form").onsubmit = function (e) {
+    e.preventDefault();
+    var n = $("dlg-name").value.trim();
+    if (!n) { $("dlg-err").textContent = "Poné un nombre."; $("dlg-err").hidden = false; return; }
+    if (editing) state.vendedores[editing].nombre = n;
+    else { var id = "v" + Date.now().toString(36); state.vendedores[id] = { nombre: n, meses: {} }; state.actual = id; }
+    save(); closeDlg(); render();
+  };
+  $("dlg-del").onclick = function () {
+    if (!editing) return;
+    if (!confirm("¿Borrar a " + state.vendedores[editing].nombre + " y todos sus números?")) return;
+    delete state.vendedores[editing];
+    state.actual = Object.keys(state.vendedores)[0] || null;
+    save(); closeDlg(); render();
+  };
+  $("sel").onchange = function () { state.actual = this.value; save(); render(); };
+
+  if (state.actual && !state.vendedores[state.actual]) state.actual = Object.keys(state.vendedores)[0] || null;
+  render();
+  // Recalcular solo cada minuto (cambia de turno sin recargar)
+  setInterval(function () { if (document.activeElement && document.activeElement.tagName === "INPUT") return; render(); }, 60000);
+})();
+</script>
+</body>
+</html>
