@@ -64,7 +64,13 @@ input[type="date"]::-webkit-calendar-picker-indicator, input[type="month"]::-web
 
 /* Carga */
 .entry { border-color: rgba(253,186,116,.35); box-shadow: var(--shadow), 0 0 44px -10px rgba(249,115,22,.45); }
-.entry-grid { display: grid; grid-template-columns: 170px 1fr 1fr; gap: 14px; align-items: end; }
+.entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.grupo { display: flex; flex-direction: column; gap: 8px; }
+.g-tit { font-size: 15px; font-weight: 800; color: var(--orange-3); }
+.g-tit small { font-weight: 500; color: var(--muted); font-size: 12.5px; margin-left: 4px; }
+.meters { display: grid; grid-template-columns: 1fr; gap: 18px; }
+.g-big small { font-size: 16px; font-weight: 700; opacity: .85; }
+.turno b.op { font-size: 18px; }
 .quick { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
 .quick .fld { flex: 1 1 200px; }
 .feriados { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -144,11 +150,13 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
 @media (max-width: 900px) { .summary { grid-template-columns: minmax(0,1fr); } }
 @media (max-width: 620px) {
   th, td { padding: 9px 6px; font-size: 13px; }
+  th:last-child, td:last-child:not(:nth-child(2)) { display: none; }
   .dow { width: 2.3em; }
   .top { padding: 12px; }
   .controls, .sel-wrap { width: 100%; }
   .sel-wrap { flex: 1 1 auto; min-width: 0; }
-  .entry-grid { grid-template-columns: minmax(0,1fr); }
+  .entry-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
+  .fld.big input { font-size: 18px; height: 52px; }
   .panel, .meter, .goal { padding: 18px; }
   .tbl-wrap { margin: 0 -18px; padding: 0 18px; }
   .meter-big { font-size: 52px; }
@@ -217,6 +225,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   var $ = function (id) { return document.getElementById(id); };
   var fmt = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
   function money(n) { return "$ " + fmt.format(Math.round(n)); }
+  function ops(n) { n = Math.round(n * 10) / 10; return n.toLocaleString("es-AR") + (n === 1 ? " Op" : " Op"); }
   function pct(n) { return (Math.round(n * 10) / 10).toLocaleString("es-AR") + " %"; }
   function parseMoney(s) {
     s = String(s || "").replace(/[^\d,.\-]/g, "");
@@ -234,7 +243,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   function vendedor() { return state.actual && state.vendedores[state.actual]; }
   function datosMes(v, mk) {
     v.meses = v.meses || {};
-    if (!v.meses[mk]) v.meses[mk] = { objetivo: 0, vendido: 0, feriados: [] };
+    if (!v.meses[mk]) v.meses[mk] = { objetivo: 0, vendido: 0, objOp: 0, vendOp: 0, feriados: [] };
     return v.meses[mk];
   }
 
@@ -261,14 +270,20 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       ts.forEach(function (x) { total++; pasados += x.avance; if (!x.terminado) restantes++; });
       dias.push({ d: d, turnos: ts });
     }
-    var objetivo = m.objetivo || 0, vendido = m.vendido || 0;
-    var falta = Math.max(0, objetivo - vendido);
-    // redondeado para arriba a la centena, así día = turno × cantidad de turnos sin diferencias
-    var porTurno = restantes > 0 ? Math.ceil(falta / restantes / 100) * 100 : 0;
-    var esperado = total > 0 ? pasados / total : 0;          // % del mes que ya pasó (en turnos)
-    var proyeccion = pasados > 0 ? vendido / pasados * total : 0; // si sigue al mismo ritmo
-    return { dias: dias, total: total, pasados: pasados, restantes: restantes, objetivo: objetivo, vendido: vendido,
-      falta: falta, porTurno: porTurno, avance: objetivo > 0 ? vendido / objetivo : 0, esperado: esperado, proyeccion: proyeccion };
+    // Acc en pesos: por turno redondeado para arriba a la centena.
+    // Op en operaciones: por turno redondeado para arriba a 1 decimal.
+    // Así el día = turno × cantidad de turnos, sin diferencias.
+    function met(objetivo, vendido, paso) {
+      objetivo = objetivo || 0; vendido = vendido || 0;
+      var falta = Math.max(0, objetivo - vendido);
+      return { objetivo: objetivo, vendido: vendido, falta: falta,
+        porTurno: restantes > 0 ? Math.ceil(falta / restantes / paso - 1e-9) * paso : 0,
+        avance: objetivo > 0 ? vendido / objetivo : 0,
+        proyeccion: pasados > 0 ? vendido / pasados * total : 0 };
+    }
+    return { dias: dias, total: total, pasados: pasados, restantes: restantes,
+      esperado: total > 0 ? pasados / total : 0,   // % del mes que ya pasó (en turnos)
+      acc: met(m.objetivo, m.vendido, 100), op: met(m.objOp, m.vendOp, 0.1) };
   }
 
   /* ---------- Pantalla ---------- */
@@ -289,7 +304,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
     if (!v) {
       main.innerHTML =
         '<section class="glass panel empty"><p class="eyebrow">Empezá acá</p><h2>Cargá tu objetivo y mirá cuánto te falta por turno</h2>' +
-        '<p class="muted">Tocá <b>+ Vendedor</b>, poné tu nombre, tu objetivo del mes y lo que llevás vendido. La página calcula el % cumplido y cuánto tenés que vender por día, dividido en los 2 turnos (mañana 9–14 h y tarde 14–19:30 h; sábado 1 turno de 9 a 14 h). Los datos quedan guardados en este celular o compu.</p>' +
+        '<p class="muted">Tocá <b>+ Vendedor</b>, poné tu nombre, tu objetivo del mes de Acc y Op y lo que llevás. La página calcula el % cumplido y cuánto tenés que vender por día, separado en Acc y Op y dividido en los 2 turnos (mañana 9–14 h y tarde 14–19:30 h; sábado 1 turno de 9 a 14 h). Los datos quedan guardados en este celular o compu.</p>' +
         '<div><button class="btn primary" type="button" id="btn-new-2">+ Agregar vendedor</button></div></section>';
       $("btn-new-2").onclick = function () { openDlg(); };
       return;
@@ -307,67 +322,98 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
     var foco = hoy && hoy.turnos.some(function (t) { return !t.terminado; }) ? hoy : prox;
     var focoEsHoy = foco && hoy && foco === hoy;
 
-    var estado = "";
-    if (c.objetivo > 0) {
-      if (c.vendido >= c.objetivo) estado = '<span class="chip ok">¡Objetivo cumplido!</span>';
-      else if (c.avance >= c.esperado) estado = '<span class="chip ok">Vas al día</span>';
-      else estado = '<span class="chip bad">Por debajo del ritmo</span>';
+    var A = c.acc, O = c.op, hayAcc = A.objetivo > 0, hayOp = O.objetivo > 0;
+
+    function chipDe(x) {
+      if (!x.objetivo) return "";
+      if (x.vendido >= x.objetivo) return '<span class="chip ok">¡Cumplido!</span>';
+      if (x.avance >= c.esperado) return '<span class="chip ok">Vas al día</span>';
+      return '<span class="chip bad">Por debajo del ritmo</span>';
     }
-    var fillCls = c.vendido >= c.objetivo && c.objetivo > 0 ? "ok" : (c.avance < c.esperado ? "bad" : "");
+    function meterDe(x, titulo, f) {
+      var cls = x.objetivo && x.vendido >= x.objetivo ? "ok" : (x.avance < c.esperado ? "bad" : "");
+      return '<div class="glass meter">' +
+        '<div class="meter-top"><h3>' + titulo + '</h3>' + chipDe(x) + '</div>' +
+        '<p class="meter-big">' + (x.objetivo ? pct(x.avance * 100) : "—") + '</p>' +
+        '<p class="meter-sub"><b>' + f(x.vendido) + '</b> de ' + f(x.objetivo) + '</p>' +
+        '<div class="track"><div class="fill ' + cls + '" style="width:' + Math.min(100, x.avance * 100) + '%"></div><div class="mark" style="left:' + Math.min(100, c.esperado * 100) + '%" title="Dónde deberías estar hoy"></div></div>' +
+        '<p class="muted" style="font-size:13px"><span class="mk"></span>Hoy deberías ir por <b style="color:#fff">' + f(x.objetivo * c.esperado) + '</b> (' + pct(c.esperado * 100) + ')</p>' +
+        '<dl class="foot">' +
+          '<div><dt>A este ritmo cerrás en</dt><dd>' + (c.pasados > 0 && x.vendido > 0 ? f(x.proyeccion) + ' <small class="muted">(' + pct(x.objetivo ? x.proyeccion / x.objetivo * 100 : 0) + ')</small>' : "—") + '</dd></div>' +
+          '<div><dt>Te falta</dt><dd>' + f(x.falta) + '</dd></div>' +
+        '</dl></div>';
+    }
+    // Monto de un turno, juntando Acc y Op
+    function enTurno(n) {
+      var p = [];
+      if (hayAcc && A.falta > 0) p.push(money(A.porTurno * n));
+      if (hayOp && O.falta > 0) p.push(ops(O.porTurno * n));
+      return p.join(" + ");
+    }
+    var faltaAlgo = (hayAcc && A.falta > 0) || (hayOp && O.falta > 0);
 
     var goalHtml;
-    if (!c.objetivo) {
-      goalHtml = '<div class="goal"><p class="g-eyebrow">Tu meta por turno</p><p class="g-big">Cargá tu objetivo</p><p class="g-sub">Poné el objetivo del mes arriba y acá te aparece cuánto vender por día y por turno.</p></div>';
-    } else if (c.falta <= 0) {
-      goalHtml = '<div class="goal"><p class="g-eyebrow">' + esc(v.nombre) + '</p><p class="g-big">¡Llegaste al 100 %! 🎉</p><p class="g-sub">Vendiste ' + money(c.vendido) + ' de ' + money(c.objetivo) + '. Todo lo que sumes ahora es extra.</p></div>';
+    if (!hayAcc && !hayOp) {
+      goalHtml = '<div class="goal"><p class="g-eyebrow">Tu meta por turno</p><p class="g-big">Cargá tu objetivo</p><p class="g-sub">Poné el objetivo de Acc y Op arriba y acá te aparece cuánto vender por día y por turno.</p></div>';
+    } else if (!faltaAlgo) {
+      goalHtml = '<div class="goal"><p class="g-eyebrow">' + esc(v.nombre) + '</p><p class="g-big">¡Llegaste al 100 %! 🎉</p><p class="g-sub">Cumpliste el objetivo del mes. Todo lo que sumes ahora es extra.</p></div>';
     } else if (!c.restantes) {
-      goalHtml = '<div class="goal"><p class="g-eyebrow">Mes cerrado</p><p class="g-big">Faltaron ' + money(c.falta) + '</p><p class="g-sub">No quedan turnos en ' + nombreMes + '.</p></div>';
+      goalHtml = '<div class="goal"><p class="g-eyebrow">Mes cerrado</p><p class="g-big">No quedan turnos</p><p class="g-sub">Faltaron ' + [hayAcc && A.falta > 0 ? money(A.falta) + " de Acc" : "", hayOp && O.falta > 0 ? ops(O.falta) : ""].filter(Boolean).join(" y ") + ' en ' + nombreMes + '.</p></div>';
     } else {
       var diaLabel = focoEsHoy ? "Hoy" : (DOW[foco.d.getDay()] + " " + foco.d.getDate() + "/" + (foco.d.getMonth() + 1));
-      var turnosHtml = foco.turnos.map(function (x) {
-        return '<div class="turno' + (x.terminado ? " done" : "") + '"><small>Turno ' + x.t.nombre.toLowerCase().replace("sábado", "único") + '</small><b>' + money(c.porTurno) + '</b><span>' + x.t.label + (x.terminado ? " · terminado" : "") + '</span></div>';
-      }).join("");
       var pendHoy = foco.turnos.filter(function (x) { return !x.terminado; }).length;
-      var porDiaSemana = c.porTurno * 2;
+      var turnosHtml = foco.turnos.map(function (x) {
+        return '<div class="turno' + (x.terminado ? " done" : "") + '"><small>Turno ' + x.t.nombre.toLowerCase().replace("sábado", "único") + '</small>' +
+          (hayAcc && A.falta > 0 ? '<b>' + money(A.porTurno) + '</b>' : "") +
+          (hayOp && O.falta > 0 ? '<b class="op">' + ops(O.porTurno) + '</b>' : "") +
+          '<span>' + x.t.label + (x.terminado ? " · terminado" : "") + '</span></div>';
+      }).join("");
+      var big = [];
+      if (hayAcc && A.falta > 0) big.push(money(A.porTurno * pendHoy) + ' <small>Acc</small>');
+      if (hayOp && O.falta > 0) big.push(ops(O.porTurno * pendHoy));
       goalHtml =
         '<div class="goal">' +
-          '<p class="g-eyebrow">' + diaLabel + ' tenés que vender</p>' +
-          '<p class="g-big">' + money(c.porTurno * pendHoy) + '</p>' +
+          '<p class="g-eyebrow">' + diaLabel + ' tenés que hacer</p>' +
+          big.map(function (b) { return '<p class="g-big">' + b + '</p>'; }).join("") +
           '<p class="g-sub">' + (pendHoy === 2 ? "Repartido en 2 turnos — ¡es solo esto por turno!" : "Te queda 1 turno:") + '</p>' +
           '<div class="turnos"' + (foco.turnos.length === 1 ? ' style="grid-template-columns:1fr"' : "") + '>' + turnosHtml + '</div>' +
           '<hr>' +
-          '<div class="g-row"><span>Por día (lun a vie)</span><span>' + money(porDiaSemana) + '</span></div>' +
-          '<div class="g-row"><span>Sábado (1 turno)</span><span>' + money(c.porTurno) + '</span></div>' +
-          '<div class="g-row"><span>Te falta en total</span><span>' + money(c.falta) + '</span></div>' +
+          '<div class="g-row"><span>Por día (lun a vie)</span><span>' + enTurno(2) + '</span></div>' +
+          '<div class="g-row"><span>Sábado (1 turno)</span><span>' + enTurno(1) + '</span></div>' +
+          (hayAcc && A.falta > 0 ? '<div class="g-row"><span>Te falta de Acc</span><span>' + money(A.falta) + '</span></div>' : "") +
+          (hayOp && O.falta > 0 ? '<div class="g-row"><span>Te faltan de Op</span><span>' + ops(O.falta) + '</span></div>' : "") +
           '<div class="g-row"><span>Turnos que quedan</span><span>' + c.restantes + '</span></div>' +
         '</div>';
     }
 
     // Tabla de días que quedan
-    var filas = c.dias.filter(function (x) { return x.turnos.length && x.turnos.some(function (t) { return !t.terminado; }); }).map(function (x) {
+    var filas = c.dias.filter(function (x) { return x.turnos.some(function (t) { return !t.terminado; }); }).map(function (x) {
       var esHoy = esMesActual && x.d.getDate() === now.getDate();
-      var celdas;
-      var montoDia = x.turnos.filter(function (t) { return !t.terminado; }).length * c.porTurno;
-      if (x.turnos.length === 1) {
-        celdas = '<td class="l muted" colspan="2">1 turno: <b style="color:#fff">' + money(c.porTurno) + '</b></td>';
-      } else {
-        celdas = x.turnos.map(function (t) { return '<td' + (t.terminado ? ' class="t-done"' : "") + '>' + money(c.porTurno) + '</td>'; }).join("");
-      }
-      return '<tr class="' + (esHoy ? "hl" : "") + (x.d.getDay() === 6 ? " wk" : "") + '"><th><span class="dow">' + DOW[x.d.getDay()] + '</span>' + x.d.getDate() + (esHoy ? '<span class="tag">Hoy</span>' : "") + '</th>' + celdas + '<td><b>' + money(montoDia) + '</b></td></tr>';
+      var pend = x.turnos.filter(function (t) { return !t.terminado; }).length;
+      var celdas = x.turnos.length === 1
+        ? '<td class="l muted" colspan="2">1 turno: <b style="color:#fff">' + enTurno(1) + '</b></td>'
+        : x.turnos.map(function (t) { return '<td' + (t.terminado ? ' class="t-done"' : "") + '>' + enTurno(1).replace(" + ", "<br>") + '</td>'; }).join("");
+      return '<tr class="' + (esHoy ? "hl" : "") + (x.d.getDay() === 6 ? " wk" : "") + '"><th><span class="dow">' + DOW[x.d.getDay()] + '</span>' + x.d.getDate() + (esHoy ? '<span class="tag">Hoy</span>' : "") + '</th>' + celdas + '<td><b>' + enTurno(pend).replace(" + ", "<br>") + '</b></td></tr>';
     }).join("");
+
+    function campo(id, label, val, ph) {
+      return '<label class="fld big"><span>' + label + '</span><input id="' + id + '" inputmode="numeric" autocomplete="off" placeholder="' + ph + '" value="' + (val ? fmt.format(val) : "") + '"></label>';
+    }
 
     main.innerHTML =
       '<section class="glass panel entry">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 16px"><div><p class="eyebrow">' + esc(v.nombre) + '</p><h2 style="font-size:22px;font-weight:800">Mis números de ' + nombreMes + '</h2></div>' +
-        '<button class="btn sm" type="button" id="btn-edit">Cambiar nombre</button></div>' +
-        '<div class="entry-grid">' +
-          '<label class="fld"><span>Mes</span><input type="month" id="in-mes" value="' + mesVisto + '"></label>' +
-          '<label class="fld big"><span>Objetivo del mes</span><input id="in-obj" inputmode="decimal" autocomplete="off" placeholder="0" value="' + (m.objetivo ? fmt.format(m.objetivo) : "") + '"></label>' +
-          '<label class="fld big"><span>Llevo vendido</span><input id="in-vend" inputmode="decimal" autocomplete="off" placeholder="0" value="' + (m.vendido ? fmt.format(m.vendido) : "") + '"></label>' +
-        '</div>' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="month" id="in-mes" value="' + mesVisto + '" aria-label="Mes" style="width:auto;height:34px;font-size:13px"><button class="btn sm" type="button" id="btn-edit">Cambiar nombre</button></div></div>' +
+        '<div class="grupo"><p class="g-tit">Acc <small>accesorios, en pesos</small></p><div class="entry-grid">' +
+          campo("in-obj", "Objetivo Acc", m.objetivo, "$ 0") + campo("in-vend", "Llevo vendido", m.vendido, "$ 0") +
+        '</div></div>' +
+        '<div class="grupo"><p class="g-tit">Op <small>operaciones</small></p><div class="entry-grid">' +
+          campo("in-objop", "Objetivo Op", m.objOp, "0") + campo("in-vendop", "Llevo hechas", m.vendOp, "0") +
+        '</div></div>' +
         '<div class="quick">' +
-          '<label class="fld"><span>¿Vendiste algo? Sumalo acá</span><input id="in-sum" inputmode="decimal" autocomplete="off" placeholder="Monto de la venta"></label>' +
-          '<button class="btn primary" type="button" id="btn-sum">Sumar venta</button>' +
+          '<label class="fld"><span>¿Vendiste? Sumá Acc ($)</span><input id="in-sum" inputmode="numeric" autocomplete="off" placeholder="Monto"></label>' +
+          '<label class="fld" style="flex:0 1 130px"><span>Op</span><input id="in-sumop" inputmode="numeric" autocomplete="off" placeholder="0"></label>' +
+          '<button class="btn primary" type="button" id="btn-sum">Sumar</button>' +
         '</div>' +
         '<details' + ((m.feriados || []).length ? " open" : "") + '><summary>Feriados o días que no se abre (' + (m.feriados || []).length + ')</summary>' +
           '<div class="feriados"><input type="date" id="in-fer" aria-label="Fecha del feriado"><button class="btn sm" type="button" id="btn-fer">Agregar</button>' +
@@ -376,52 +422,54 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       '</section>' +
 
       '<section class="summary">' +
-        '<div class="glass meter">' +
-          '<div class="meter-top"><h3>Cumplido</h3>' + estado + '</div>' +
-          '<p class="meter-big">' + (c.objetivo ? pct(c.avance * 100) : "—") + '</p>' +
-          '<p class="meter-sub"><b>' + money(c.vendido) + '</b> de ' + money(c.objetivo) + '</p>' +
-          '<div class="track"><div class="fill ' + fillCls + '" style="width:' + Math.min(100, c.avance * 100) + '%"></div><div class="mark" style="left:' + Math.min(100, c.esperado * 100) + '%" title="Dónde deberías estar hoy"></div></div>' +
-          '<p class="muted" style="font-size:13px"><span class="mk"></span>Dónde deberías estar hoy: <b style="color:#fff">' + pct(c.esperado * 100) + '</b> (' + money(c.objetivo * c.esperado) + ')</p>' +
-          '<dl class="foot">' +
-            '<div><dt>Si seguís a este ritmo cerrás en</dt><dd>' + (c.pasados > 0 && c.vendido > 0 ? money(c.proyeccion) + ' <small class="muted">(' + pct(c.objetivo ? c.proyeccion / c.objetivo * 100 : 0) + ')</small>' : "—") + '</dd></div>' +
-            '<div><dt>Turnos del mes</dt><dd>' + c.total + ' <small class="muted">· quedan ' + c.restantes + '</small></dd></div>' +
-            '<div><dt>Te falta</dt><dd>' + money(c.falta) + '</dd></div>' +
-          '</dl>' +
-        '</div>' +
+        '<div class="meters">' + meterDe(A, "Acc cumplido", money) + meterDe(O, "Op cumplido", ops) + '</div>' +
         goalHtml +
       '</section>' +
 
-      (filas && c.objetivo && c.falta > 0 ?
-        '<section class="glass panel"><div><h2 style="font-size:20px;font-weight:700">Lo que te queda, día por día</h2><p class="muted" style="font-size:13.5px;margin-top:4px">Si vendés más en un turno, lo que sigue baja solo. Volvé a cargar lo vendido y se recalcula.</p></div>' +
+      (filas && faltaAlgo ?
+        '<section class="glass panel"><div><h2 style="font-size:20px;font-weight:700">Lo que te queda, día por día</h2><p class="muted" style="font-size:13.5px;margin-top:4px">Por turno. Si vendés más en un turno, lo que sigue baja solo.</p></div>' +
         '<div class="tbl-wrap"><table><thead><tr><th class="l">Día</th><th>Mañana<br><span style="font-weight:500;letter-spacing:0;text-transform:none">9 a 14 h</span></th><th>Tarde<br><span style="font-weight:500;letter-spacing:0;text-transform:none">14 a 19:30 h</span></th><th>Total día</th></tr></thead><tbody>' + filas + '</tbody></table></div></section>'
         : "");
 
     bind(v, m);
   }
 
+  /* Pone los puntos de miles mientras se escribe, sin mover el cursor de lugar */
+  function puntosEnVivo(el) {
+    el.addEventListener("input", function () {
+      var pos = el.selectionStart || 0;
+      var digitosAntes = el.value.slice(0, pos).replace(/\D/g, "").length;
+      var dig = el.value.replace(/\D/g, "").replace(/^0+(?=\d)/, "");
+      var nuevo = dig ? fmt.format(+dig) : "";
+      el.value = nuevo;
+      var i = 0, vistos = 0;
+      while (i < nuevo.length && vistos < digitosAntes) { if (/\d/.test(nuevo[i])) vistos++; i++; }
+      try { el.setSelectionRange(i, i); } catch (e) {}
+    });
+  }
+
   function bind(v, m) {
     $("btn-edit").onclick = function () { openDlg(state.actual); };
     $("in-mes").onchange = function () { if (this.value) { mesVisto = this.value; render(); } };
-    function commit(field, el) {
-      var n = parseMoney(el.value);
-      m[field] = isNaN(n) || n < 0 ? 0 : n;
-      save(); render();
-    }
-    ["in-obj", "in-vend"].forEach(function (id) {
-      var el = $(id), field = id === "in-obj" ? "objetivo" : "vendido";
-      el.onchange = function () { commit(field, el); };
+    [["in-obj", "objetivo"], ["in-vend", "vendido"], ["in-objop", "objOp"], ["in-vendop", "vendOp"]].forEach(function (p) {
+      var el = $(p[0]);
+      puntosEnVivo(el);
+      el.onchange = function () { var n = parseMoney(el.value); m[p[1]] = isNaN(n) || n < 0 ? 0 : n; save(); render(); };
       el.onkeydown = function (e) { if (e.key === "Enter") el.blur(); };
       el.onfocus = function () { el.select(); };
     });
+    puntosEnVivo($("in-sum")); puntosEnVivo($("in-sumop"));
     function sumar() {
-      var n = parseMoney($("in-sum").value);
-      if (isNaN(n) || n === 0) { toast("Poné el monto de la venta"); return; }
-      m.vendido = Math.max(0, (m.vendido || 0) + n);
+      var a = parseMoney($("in-sum").value), o = parseMoney($("in-sumop").value);
+      a = isNaN(a) ? 0 : a; o = isNaN(o) ? 0 : o;
+      if (!a && !o) { toast("Poné el monto de Acc o las Op"); return; }
+      m.vendido = (m.vendido || 0) + a;
+      m.vendOp = (m.vendOp || 0) + o;
       save(); render();
-      toast((n > 0 ? "Sumaste " : "Restaste ") + money(Math.abs(n)) + ". ¡Vamos!");
+      toast("Sumaste " + [a ? money(a) + " de Acc" : "", o ? ops(o) : ""].filter(Boolean).join(" y ") + ". ¡Vamos!");
     }
     $("btn-sum").onclick = sumar;
-    $("in-sum").onkeydown = function (e) { if (e.key === "Enter") sumar(); };
+    $("in-sum").onkeydown = $("in-sumop").onkeydown = function (e) { if (e.key === "Enter") sumar(); };
     $("btn-fer").onclick = function () {
       var f = $("in-fer").value;
       if (!f) return;
