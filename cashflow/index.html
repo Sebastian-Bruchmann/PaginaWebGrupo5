@@ -11,6 +11,7 @@
     <div class="brand">
       <h1>Cash Flow</h1>
       <span id="monthLabel" class="month-label"></span>
+      <span id="syncState" class="sync"></span>
     </div>
     <div class="actions">
       <button class="btn btn-warn" data-action="add-extra">+ Imprevisto</button>
@@ -62,9 +63,20 @@
     </div>
   </div>
 
+  <div class="modal-backdrop confirm-backdrop hidden" id="confirm">
+    <div class="modal confirm" role="alertdialog" aria-modal="true">
+      <p class="msg"></p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-cancel>Cancelar</button>
+        <button class="btn" data-ok>Sí, continuar</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast hidden" id="toast"></div>
 
   <script src="vendor/xlsx.full.min.js"></script>
+  <script>window.XLSX || document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"><\/script>');</script>
   <script src="app.js"></script>
 </body>
 </html>

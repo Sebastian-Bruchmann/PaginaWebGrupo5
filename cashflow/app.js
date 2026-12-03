@@ -25,9 +25,73 @@
       return raw ? JSON.parse(raw) : null;
     } catch (e) { return null; }
   }
+  function saveLocal() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
+  }
   function save() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
-    catch (e) { toast('No se pudo guardar en este navegador: los cambios se pierden al cerrar.'); }
+    const ok = saveLocal();
+    if (cloud.ref) { cloud.dirty = true; flushCloud(); }
+    else if (!ok && !cloud.warned) { cloud.warned = true; toast('No se pudo guardar en este navegador: los cambios se pierden al cerrar.'); }
+  }
+
+  // ---------- Guardado en la nube (solo en la página publicada en Claude) ----------
+  const cloud = { ref: null, writing: false, dirty: false, warned: false };
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  function setSync(mode) {
+    const el = document.getElementById('syncState');
+    if (!el) return;
+    const txt = { cloud: '● Guardado en la nube', saving: '● Guardando…', local: 'Guardado solo en este navegador', error: '⚠ No se pudo guardar en la nube', wait: 'Conectando…' };
+    el.textContent = txt[mode] || '';
+    el.dataset.mode = mode;
+  }
+  async function flushCloud() {
+    if (cloud.writing) return;
+    cloud.writing = true;
+    setSync('saving');
+    let retried = false;
+    while (cloud.dirty) {
+      cloud.dirty = false;
+      try {
+        await cloud.ref.set({ state: JSON.parse(JSON.stringify(state)), savedAt: new Date().toISOString() });
+        retried = false;
+      } catch (e) {
+        if (e && e.code === 'unavailable' && !retried) { retried = true; cloud.dirty = true; await sleep(1000 + Math.random() * 1000); continue; }
+        cloud.writing = false; setSync('error');
+        toast('No se pudo guardar en la nube. Los cambios quedan en este navegador.');
+        return;
+      }
+    }
+    cloud.writing = false;
+    setSync('cloud');
+  }
+  async function initCloud() {
+    if (!window.claude || typeof claude.use !== 'function') { setSync('local'); return; }
+    setSync('wait');
+    let db = null;
+    try { db = await claude.use('db'); } catch (e) { db = null; }
+    if (!db) { setSync('local'); return; }
+    const ref = db.doc('cashflow/estado');
+    const timer = setTimeout(() => setSync('error'), 10000);
+    let first = true;
+    ref.onSnapshot((snap) => {
+      if (!snap.metadata.fromCache) clearTimeout(timer);
+      const wasFirst = first; first = false;
+      cloud.ref = ref;
+      if (snap.metadata.hasPendingWrites || cloud.writing || cloud.dirty) return;
+      const d = snap.exists ? snap.data() : null;
+      if (d && d.state && Array.isArray(d.state.expenses)) {
+        const incoming = JSON.stringify(d.state);
+        if (incoming !== JSON.stringify(state)) {
+          state = JSON.parse(incoming);
+          saveLocal();
+          if (wasFirst) ui.day = defaultDay();
+          if ($('#modal').classList.contains('hidden')) render();
+        }
+        if (!snap.metadata.fromCache) setSync('cloud');
+      } else if (!snap.exists && !snap.metadata.fromCache && state.expenses.length) {
+        save(); // la nube está vacía: subo lo que hay en este navegador
+      } else if (!snap.metadata.fromCache) setSync('cloud');
+    }, () => { clearTimeout(timer); cloud.ref = null; setSync('error'); });
   }
 
   // ---------- Utilidades ----------
@@ -604,10 +668,10 @@
       </div>`, true);
   }
 
-  function applyImport(replace) {
+  async function applyImport(replace) {
     const p = pendingImport;
     if (!p) return;
-    if (replace && state.expenses.some((e) => e.payments.length) && !confirm('Se van a borrar los gastos y pagos actuales. ¿Continuar?')) return;
+    if (replace && state.expenses.some((e) => e.payments.length) && !(await ask('Se van a borrar los gastos y pagos actuales. ¿Continuar?'))) return;
     const month = parseInt($('#impMonth').value, 10), year = parseInt($('#impYear').value, 10) || state.year;
     const newOnes = p.items.map((it) => ({ id: uid(), name: it.name, category: it.category, amount: it.amount, originalAmount: it.amount, dueDay: it.dueDay, note: it.note, payments: [], extra: false }));
     const cats = p.blocks.map((b) => b.category);
@@ -628,19 +692,36 @@
   }
 
   // ---------- Acciones ----------
-  function addPayment(id, amount, day) {
+  async function addPayment(id, amount, day) {
     const e = state.expenses.find((x) => x.id === id);
     if (!e) return;
     const rest = remaining(e);
     amount = round2(amount);
     if (!(amount > 0)) { toast('Ingresá un monto válido.'); return false; }
     if (amount > rest + 0.005) {
-      if (!confirm(`El monto supera lo que resta (${money(rest)}). ¿Aumentar el gasto a ${money(paidTotal(e) + amount)}?`)) return false;
+      if (!(await ask(`El monto supera lo que resta (${money(rest)}). ¿Aumentar el gasto a ${money(paidTotal(e) + amount)}?`))) return false;
       e.amount = round2(paidTotal(e) + amount);
     }
     e.payments.push({ id: uid(), day, amount });
     save();
     return true;
+  }
+
+  /** Confirmación propia (la página publicada no permite confirm()). */
+  function ask(msg, okLabel) {
+    return new Promise((resolve) => {
+      const box = $('#confirm');
+      box.querySelector('.msg').textContent = msg;
+      box.querySelector('[data-ok]').textContent = okLabel || 'Sí, continuar';
+      box.classList.remove('hidden');
+      const done = (v) => { box.classList.add('hidden'); box.onclick = null; resolve(v); };
+      box.onclick = (ev) => {
+        ev.stopPropagation();
+        if (ev.target.closest('[data-ok]')) done(true);
+        else if (ev.target.closest('[data-cancel]') || ev.target === box) done(false);
+      };
+      setTimeout(() => box.querySelector('[data-ok]').focus(), 30);
+    });
   }
 
   function toast(msg) {
@@ -651,14 +732,18 @@
     toast._t = setTimeout(() => t.classList.add('hidden'), 2800);
   }
 
-  function download(name, text) {
+  async function download(name, text) {
+    try {
+      const dl = window.claude && claude.use ? await claude.use('downloads') : null;
+      if (dl) { await dl.save({ filename: name, data: text }); return; }
+    } catch (e) { toast('No se pudo descargar la copia.'); return; }
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
     a.download = name;
     document.body.appendChild(a); a.click(); a.remove();
   }
 
-  document.addEventListener('click', (ev) => {
+  document.addEventListener('click', async (ev) => {
     const tab = ev.target.closest('[data-tab]');
     if (tab) { ui.tab = tab.dataset.tab; render(); return; }
     if (ev.target.id === 'modal') { closeModal(); return; }
@@ -676,24 +761,24 @@
       case 'pay': openPayModal(id); break;
       case 'close': closeModal(); break;
       case 'import': $('#fileInput').value = ''; $('#fileInput').click(); break;
-      case 'import-replace': applyImport(true); break;
-      case 'import-add': applyImport(false); break;
+      case 'import-replace': await applyImport(true); break;
+      case 'import-add': await applyImport(false); break;
       case 'settings': openSettings(); break;
       case 'pay-full': {
         const e = state.expenses.find((x) => x.id === id);
-        if (e && addPayment(id, remaining(e), parseInt($('#payDay').value, 10))) { closeModal(); render(); toast('Pago completo registrado ✓'); }
+        if (e && await addPayment(id, remaining(e), parseInt($('#payDay').value, 10))) { closeModal(); render(); toast('Pago completo registrado ✓'); }
         break;
       }
       case 'pay-partial': {
         const amt = parseAmount($('#partialAmount').value);
         const e = state.expenses.find((x) => x.id === id);
-        if (e && amt >= remaining(e) - 0.005 && amt <= remaining(e) + 0.005) { addPayment(id, amt, parseInt($('#payDay').value, 10)); closeModal(); render(); toast('Pago completo registrado ✓'); break; }
-        if (addPayment(id, amt, parseInt($('#payDay').value, 10))) { closeModal(); render(); toast('Pago parcial registrado'); }
+        if (e && amt >= remaining(e) - 0.005 && amt <= remaining(e) + 0.005) { await addPayment(id, amt, parseInt($('#payDay').value, 10)); closeModal(); render(); toast('Pago completo registrado ✓'); break; }
+        if (await addPayment(id, amt, parseInt($('#payDay').value, 10))) { closeModal(); render(); toast('Pago parcial registrado'); }
         break;
       }
       case 'del-payment': {
         const e = state.expenses.find((x) => x.id === id);
-        if (!e || !confirm('¿Deshacer este pago?')) break;
+        if (!e || !(await ask('¿Deshacer este pago?'))) break;
         e.payments = e.payments.filter((p) => p.id !== el.dataset.pid);
         save(); render();
         if ($('[data-form="expense"]')) openExpenseModal(id); else openPayModal(id);
@@ -701,7 +786,7 @@
       }
       case 'delete': {
         const e = state.expenses.find((x) => x.id === id);
-        if (!e || !confirm(`¿Eliminar “${e.name}”?`)) break;
+        if (!e || !(await ask(`¿Eliminar “${e.name}”?`))) break;
         state.expenses = state.expenses.filter((x) => x.id !== id);
         save(); closeModal(); render(); toast('Gasto eliminado');
         break;
@@ -713,7 +798,7 @@
         break;
       }
       case 'new-month': {
-        if (!confirm('Se borran todos los pagos y los imprevistos, y se pasa al mes siguiente. ¿Continuar?')) break;
+        if (!(await ask('Se borran todos los pagos y los imprevistos, y se pasa al mes siguiente. ¿Continuar?'))) break;
         state.expenses = state.expenses.filter((e) => e.category !== EXTRA_CAT).map((e) => Object.assign(e, { payments: [] }));
         state.month = (state.month + 1) % 12;
         if (state.month === 0) state.year++;
@@ -721,10 +806,10 @@
         save(); ui.day = defaultDay(); closeModal(); render(); toast('Nuevo mes iniciado');
         break;
       }
-      case 'export-json': download(`cashflow-${state.year}-${String(state.month + 1).padStart(2, '0')}.json`, JSON.stringify(state, null, 2)); break;
+      case 'export-json': await download(`cashflow-${state.year}-${String(state.month + 1).padStart(2, '0')}.json`, JSON.stringify(state, null, 2)); break;
       case 'import-json': $('#jsonInput').click(); break;
       case 'wipe': {
-        if (!confirm('¿Borrar todos los gastos y pagos? No se puede deshacer.')) break;
+        if (!(await ask('¿Borrar todos los gastos y pagos? No se puede deshacer.'))) break;
         state = emptyState(); save(); ui.day = defaultDay(); closeModal(); render();
         break;
       }
@@ -792,4 +877,5 @@
   });
 
   render();
+  initCloud();
 })();

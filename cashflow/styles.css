@@ -264,3 +264,11 @@ tr.paid td.nm { text-decoration: line-through; }
   .item { grid-template-columns: 1fr auto; }
   .item .btns { grid-column: 1 / -1; justify-content: flex-end; }
 }
+
+/* ---------- Confirmación y estado de guardado ---------- */
+.confirm-backdrop { z-index: 70; }
+.modal.confirm { max-width: 420px; }
+.modal.confirm .msg { margin: 0; font-size: 16px; line-height: 1.5; }
+.sync { font-size: 12.5px; color: var(--muted); }
+.sync[data-mode="cloud"] { color: var(--paid); }
+.sync[data-mode="error"] { color: var(--critical); }
