@@ -30,20 +30,184 @@
   }
   function save() {
     const ok = saveLocal();
-    if (cloud.ref) { cloud.dirty = true; flushCloud(); }
+    if (server.on) { server.dirty = true; flushServer(); }
+    else if (cloud.ref) { cloud.dirty = true; flushCloud(); }
     else if (!ok && !cloud.warned) { cloud.warned = true; toast('No se pudo guardar en este navegador: los cambios se pierden al cerrar.'); }
   }
 
-  // ---------- Guardado en la nube (solo en la página publicada en Claude) ----------
-  const cloud = { ref: null, writing: false, dirty: false, warned: false };
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-  function setSync(mode) {
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  function setSync(mode, extra) {
     const el = document.getElementById('syncState');
     if (!el) return;
     const txt = { cloud: '● Guardado en la nube', saving: '● Guardando…', local: 'Guardado solo en este navegador', error: '⚠ No se pudo guardar en la nube', wait: 'Conectando…' };
-    el.textContent = txt[mode] || '';
+    el.textContent = (txt[mode] || '') + (extra ? ' · ' + extra : '');
     el.dataset.mode = mode;
   }
+
+  // ---------- Combinar cambios de varios usuarios ----------
+  const META_KEYS = ['year', 'month', 'categories', 'importedTotal', 'importedFile'];
+  const EXP_FIELDS = ['name', 'category', 'amount', 'originalAmount', 'dueDay', 'note', 'extra'];
+  /** Qué cambió en este navegador respecto de la última versión del servidor. */
+  function diffState(base, cur) {
+    base = base || emptyState();
+    const d = { meta: {}, added: [], removed: [], changed: [] };
+    META_KEYS.forEach((k) => { if (JSON.stringify(base[k]) !== JSON.stringify(cur[k])) d.meta[k] = clone(cur[k]); });
+    const bmap = new Map(base.expenses.map((e) => [e.id, e]));
+    const cids = new Set(cur.expenses.map((e) => e.id));
+    base.expenses.forEach((e) => { if (!cids.has(e.id)) d.removed.push(e.id); });
+    cur.expenses.forEach((e) => {
+      const b = bmap.get(e.id);
+      if (!b) { d.added.push(clone(e)); return; }
+      if (JSON.stringify(b) === JSON.stringify(e)) return;
+      const fields = {};
+      EXP_FIELDS.forEach((k) => { if (JSON.stringify(b[k]) !== JSON.stringify(e[k])) fields[k] = e[k]; });
+      const bp = new Set(b.payments.map((p) => p.id)), cp = new Set(e.payments.map((p) => p.id));
+      d.changed.push({ id: e.id, fields, payAdd: e.payments.filter((p) => !bp.has(p.id)), payDel: b.payments.filter((p) => !cp.has(p.id)).map((p) => p.id) });
+    });
+    return d;
+  }
+  /** Aplica esos cambios sobre la versión más nueva del servidor. */
+  function applyDiff(remote, d) {
+    const s = clone(remote || emptyState());
+    Object.assign(s, d.meta);
+    const removed = new Set(d.removed);
+    s.expenses = s.expenses.filter((e) => !removed.has(e.id));
+    d.changed.forEach((c) => {
+      const e = s.expenses.find((x) => x.id === c.id);
+      if (!e) return; // otro usuario lo eliminó
+      Object.assign(e, c.fields);
+      const del = new Set(c.payDel);
+      e.payments = e.payments.filter((p) => !del.has(p.id));
+      c.payAdd.forEach((p) => { if (!e.payments.some((q) => q.id === p.id)) e.payments.push(p); });
+    });
+    d.added.forEach((e) => { if (!s.expenses.some((x) => x.id === e.id)) s.expenses.push(e); });
+    return s;
+  }
+
+  // ---------- Modo compartido (Vercel: /api con usuario y contraseña) ----------
+  const TOKEN_KEY = 'cashflow-token';
+  const server = { on: false, token: null, user: null, etag: null, base: null, writing: false, dirty: false, retryT: null };
+  try { server.token = localStorage.getItem(TOKEN_KEY); } catch (e) { /* sin almacenamiento */ }
+
+  async function api(method, path, body) {
+    const res = await fetch('api/' + path, {
+      method,
+      headers: Object.assign({ 'content-type': 'application/json' }, server.token ? { authorization: 'Bearer ' + server.token } : {}),
+      body: body ? JSON.stringify(body) : undefined,
+      cache: 'no-store',
+    });
+    let data = null;
+    try { data = await res.json(); } catch (e) { data = null; }
+    return { status: res.status, data };
+  }
+
+  function showLogin(msg) {
+    const box = $('#login');
+    box.classList.remove('hidden');
+    box.querySelector('.err').textContent = msg || '';
+    setTimeout(() => box.querySelector('[name=user]').focus(), 30);
+  }
+
+  function adoptRemote(remoteState, etag, first) {
+    server.etag = etag;
+    server.base = remoteState ? clone(remoteState) : null;
+    if (remoteState && JSON.stringify(remoteState) !== JSON.stringify(state)) {
+      state = clone(remoteState);
+      saveLocal();
+      if (first) ui.day = defaultDay();
+      render();
+    }
+  }
+
+  async function pullServer(first) {
+    if (!server.token) { showLogin(); return; }
+    if (server.writing || server.dirty) return;
+    let r;
+    try { r = await api('GET', 'state'); } catch (e) { setSync('error', 'sin conexión'); return; }
+    if (r.status === 401) { server.token = null; showLogin('Tu sesión venció. Ingresá de nuevo.'); return; }
+    if (r.status !== 200 || !r.data) { setSync('error'); return; }
+    server.user = r.data.user;
+    if (server.writing || server.dirty) return;
+    if (r.data.state) {
+      if (first || r.data.etag !== server.etag) adoptRemote(r.data.state, r.data.etag, first);
+    } else {
+      server.etag = null; server.base = null;
+      if (first && state.expenses.length) { save(); return; } // servidor vacío: subo lo que hay acá
+    }
+    setSync('cloud', server.user);
+  }
+
+  async function flushServer() {
+    if (server.writing || !server.token) return;
+    server.writing = true;
+    clearTimeout(server.retryT);
+    setSync('saving', server.user);
+    let tries = 0;
+    while (server.dirty && tries < 6) {
+      server.dirty = false;
+      tries++;
+      const sending = clone(state);
+      let r;
+      try { r = await api('PUT', 'state', { state: sending, etag: server.etag }); } catch (e) { r = { status: 0 }; }
+      if (r.status === 200) {
+        server.etag = r.data.etag;
+        server.base = sending;
+      } else if (r.status === 409 && r.data) {
+        // Otro usuario guardó antes: combino mis cambios sobre su versión y reintento.
+        const mine = diffState(server.base, state);
+        state = applyDiff(r.data.state, mine);
+        server.base = r.data.state ? clone(r.data.state) : null;
+        server.etag = r.data.etag;
+        saveLocal();
+        render();
+        server.dirty = true;
+      } else if (r.status === 401) {
+        server.dirty = true; server.writing = false; server.token = null;
+        showLogin('Tu sesión venció. Ingresá de nuevo para guardar los cambios.');
+        return;
+      } else {
+        server.dirty = true; server.writing = false;
+        setSync('error', 'reintentando…');
+        server.retryT = setTimeout(flushServer, 5000);
+        return;
+      }
+    }
+    server.writing = false;
+    setSync('cloud', server.user);
+  }
+
+  async function doLogin(form) {
+    const fd = new FormData(form);
+    const btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    let r;
+    try { r = await api('POST', 'login', { user: fd.get('user'), password: fd.get('password') }); } catch (e) { r = { status: 0 }; }
+    btn.disabled = false;
+    if (r.status !== 200 || !r.data || !r.data.token) {
+      $('#login .err').textContent = (r.data && r.data.error) || 'No se pudo conectar. Probá de nuevo.';
+      return;
+    }
+    server.token = r.data.token;
+    server.user = r.data.user;
+    try { localStorage.setItem(TOKEN_KEY, server.token); } catch (e) { /* sin almacenamiento */ }
+    form.reset();
+    $('#login').classList.add('hidden');
+    if (server.dirty) { await pullServer(false); flushServer(); } else await pullServer(true);
+    toast('Hola, ' + server.user);
+  }
+
+  function logout() {
+    try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(STORAGE_KEY); } catch (e) { /* nada */ }
+    server.token = null; server.user = null; server.etag = null; server.base = null;
+    state = emptyState();
+    closeModal();
+    render();
+    showLogin();
+  }
+
+  // ---------- Guardado en la nube (página publicada en Claude) ----------
+  const cloud = { ref: null, writing: false, dirty: false, warned: false };
   async function flushCloud() {
     if (cloud.writing) return;
     cloud.writing = true;
@@ -52,7 +216,7 @@
     while (cloud.dirty) {
       cloud.dirty = false;
       try {
-        await cloud.ref.set({ state: JSON.parse(JSON.stringify(state)), savedAt: new Date().toISOString() });
+        await cloud.ref.set({ state: clone(state), savedAt: new Date().toISOString() });
         retried = false;
       } catch (e) {
         if (e && e.code === 'unavailable' && !retried) { retried = true; cloud.dirty = true; await sleep(1000 + Math.random() * 1000); continue; }
@@ -64,8 +228,7 @@
     cloud.writing = false;
     setSync('cloud');
   }
-  async function initCloud() {
-    if (!window.claude || typeof claude.use !== 'function') { setSync('local'); return; }
+  async function initArtifactCloud() {
     setSync('wait');
     let db = null;
     try { db = await claude.use('db'); } catch (e) { db = null; }
@@ -85,13 +248,28 @@
           state = JSON.parse(incoming);
           saveLocal();
           if (wasFirst) ui.day = defaultDay();
-          if ($('#modal').classList.contains('hidden')) render();
+          render();
         }
         if (!snap.metadata.fromCache) setSync('cloud');
       } else if (!snap.exists && !snap.metadata.fromCache && state.expenses.length) {
         save(); // la nube está vacía: subo lo que hay en este navegador
       } else if (!snap.metadata.fromCache) setSync('cloud');
     }, () => { clearTimeout(timer); cloud.ref = null; setSync('error'); });
+  }
+
+  async function initCloud() {
+    if (window.claude && typeof claude.use === 'function') { initArtifactCloud(); return; }
+    if (!/^https?:$/.test(location.protocol)) { setSync('local'); return; }
+    let r = null;
+    try { r = await api('GET', 'login'); } catch (e) { r = null; }
+    if (!r || r.status !== 200 || !r.data || r.data.app !== 'cashflow') { setSync('local'); return; }
+    server.on = true;
+    document.body.classList.add('shared');
+    setSync('wait');
+    await pullServer(true);
+    // Trae los cambios de los otros usuarios cada 15 s y al volver a la pestaña.
+    setInterval(() => { if (document.visibilityState === 'visible') pullServer(false); }, 15000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullServer(false); });
   }
 
   // ---------- Utilidades ----------
@@ -494,7 +672,7 @@
 
   function paymentRows(e) {
     return e.payments.slice().sort((a, b) => a.day - b.day).map((p) => `<div class="row">
-      <span>Día ${p.day} · <b>${money(p.amount)}</b></span>
+      <span>Día ${p.day} · <b>${money(p.amount)}</b>${p.by ? ` · <span class="hint">por ${esc(p.by)}</span>` : ''}</span>
       <button type="button" class="link" style="color:var(--critical)" data-action="del-payment" data-id="${e.id}" data-pid="${p.id}">Deshacer</button>
     </div>`).join('');
   }
@@ -556,6 +734,9 @@
       </div>
       <div class="section-title">Zona peligrosa</div>
       <div class="modal-actions" style="justify-content:flex-start"><button class="btn btn-danger" data-action="wipe">Borrar todo</button></div>
+      ${server.on ? `<div class="section-title">Sesión</div>
+      <div class="hint">Ingresaste como <b>${esc(server.user || '')}</b>. Los cambios se comparten con los demás usuarios.</div>
+      <div class="modal-actions" style="justify-content:flex-start"><button class="btn btn-ghost" data-action="logout">Cerrar sesión</button></div>` : ''}
       <div class="modal-actions"><button class="btn btn-ghost" data-action="close">Cerrar</button></div>`);
   }
 
@@ -702,7 +883,7 @@
       if (!(await ask(`El monto supera lo que resta (${money(rest)}). ¿Aumentar el gasto a ${money(paidTotal(e) + amount)}?`))) return false;
       e.amount = round2(paidTotal(e) + amount);
     }
-    e.payments.push({ id: uid(), day, amount });
+    e.payments.push(Object.assign({ id: uid(), day, amount }, server.user ? { by: server.user } : {}));
     save();
     return true;
   }
@@ -808,6 +989,7 @@
       }
       case 'export-json': await download(`cashflow-${state.year}-${String(state.month + 1).padStart(2, '0')}.json`, JSON.stringify(state, null, 2)); break;
       case 'import-json': $('#jsonInput').click(); break;
+      case 'logout': logout(); break;
       case 'wipe': {
         if (!(await ask('¿Borrar todos los gastos y pagos? No se puede deshacer.'))) break;
         state = emptyState(); save(); ui.day = defaultDay(); closeModal(); render();
@@ -819,6 +1001,7 @@
   document.addEventListener('submit', (ev) => {
     const f = ev.target;
     ev.preventDefault();
+    if (f.dataset.form === 'login') { doLogin(f); return; }
     if (f.dataset.form === 'expense') {
       const fd = new FormData(f);
       const amount = parseAmount(fd.get('amount'));
