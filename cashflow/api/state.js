@@ -15,18 +15,16 @@ async function readState() {
 }
 
 export async function GET(request) {
-  const user = readToken(request);
-  if (!user) return json({ error: 'Sesión vencida' }, 401);
+  if (!readToken(request)) return json({ error: 'Sesión vencida' }, 401);
   try {
-    return json({ ...(await readState()), user });
+    return json(await readState());
   } catch (e) {
     return json({ error: 'No se pudo leer el almacenamiento', detail: String(e && e.message) }, 500);
   }
 }
 
 export async function PUT(request) {
-  const user = readToken(request);
-  if (!user) return json({ error: 'Sesión vencida' }, 401);
+  if (!readToken(request)) return json({ error: 'Sesión vencida' }, 401);
   let body;
   try { body = await request.json(); } catch { return json({ error: 'Pedido inválido' }, 400); }
   const state = body && body.state;
@@ -55,5 +53,5 @@ export async function PUT(request) {
     await put(`cashflow/copias/${day}.json`, text, { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true });
   } catch { /* ignorar */ }
 
-  return json({ etag: result.etag, user });
+  return json({ etag: result.etag });
 }

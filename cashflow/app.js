@@ -87,7 +87,7 @@
 
   // ---------- Modo compartido (Vercel: /api con usuario y contraseña) ----------
   const TOKEN_KEY = 'cashflow-token';
-  const server = { on: false, token: null, user: null, etag: null, base: null, writing: false, dirty: false, retryT: null };
+  const server = { on: false, token: null, etag: null, base: null, writing: false, dirty: false, retryT: null };
   try { server.token = localStorage.getItem(TOKEN_KEY); } catch (e) { /* sin almacenamiento */ }
 
   async function api(method, path, body) {
@@ -106,7 +106,7 @@
     const box = $('#login');
     box.classList.remove('hidden');
     box.querySelector('.err').textContent = msg || '';
-    setTimeout(() => box.querySelector('[name=user]').focus(), 30);
+    setTimeout(() => box.querySelector('[name=password]').focus(), 30);
   }
 
   function adoptRemote(remoteState, etag, first) {
@@ -127,7 +127,6 @@
     try { r = await api('GET', 'state'); } catch (e) { setSync('error', 'sin conexión'); return; }
     if (r.status === 401) { server.token = null; showLogin('Tu sesión venció. Ingresá de nuevo.'); return; }
     if (r.status !== 200 || !r.data) { setSync('error'); return; }
-    server.user = r.data.user;
     if (server.writing || server.dirty) return;
     if (r.data.state) {
       if (first || r.data.etag !== server.etag) adoptRemote(r.data.state, r.data.etag, first);
@@ -135,14 +134,14 @@
       server.etag = null; server.base = null;
       if (first && state.expenses.length) { save(); return; } // servidor vacío: subo lo que hay acá
     }
-    setSync('cloud', server.user);
+    setSync('cloud');
   }
 
   async function flushServer() {
     if (server.writing || !server.token) return;
     server.writing = true;
     clearTimeout(server.retryT);
-    setSync('saving', server.user);
+    setSync('saving');
     let tries = 0;
     while (server.dirty && tries < 6) {
       server.dirty = false;
@@ -174,7 +173,7 @@
       }
     }
     server.writing = false;
-    setSync('cloud', server.user);
+    setSync('cloud');
   }
 
   async function doLogin(form) {
@@ -182,24 +181,23 @@
     const btn = form.querySelector('button[type=submit]');
     btn.disabled = true;
     let r;
-    try { r = await api('POST', 'login', { user: fd.get('user'), password: fd.get('password') }); } catch (e) { r = { status: 0 }; }
+    try { r = await api('POST', 'login', { password: fd.get('password') }); } catch (e) { r = { status: 0 }; }
     btn.disabled = false;
     if (r.status !== 200 || !r.data || !r.data.token) {
       $('#login .err').textContent = (r.data && r.data.error) || 'No se pudo conectar. Probá de nuevo.';
       return;
     }
     server.token = r.data.token;
-    server.user = r.data.user;
     try { localStorage.setItem(TOKEN_KEY, server.token); } catch (e) { /* sin almacenamiento */ }
     form.reset();
     $('#login').classList.add('hidden');
     if (server.dirty) { await pullServer(false); flushServer(); } else await pullServer(true);
-    toast('Hola, ' + server.user);
+    toast('Bienvenido');
   }
 
   function logout() {
     try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(STORAGE_KEY); } catch (e) { /* nada */ }
-    server.token = null; server.user = null; server.etag = null; server.base = null;
+    server.token = null; server.etag = null; server.base = null;
     state = emptyState();
     closeModal();
     render();
@@ -735,7 +733,7 @@
       <div class="section-title">Zona peligrosa</div>
       <div class="modal-actions" style="justify-content:flex-start"><button class="btn btn-danger" data-action="wipe">Borrar todo</button></div>
       ${server.on ? `<div class="section-title">Sesión</div>
-      <div class="hint">Ingresaste como <b>${esc(server.user || '')}</b>. Los cambios se comparten con los demás usuarios.</div>
+      <div class="hint">Los cambios se comparten con todos los que ingresan con la contraseña.</div>
       <div class="modal-actions" style="justify-content:flex-start"><button class="btn btn-ghost" data-action="logout">Cerrar sesión</button></div>` : ''}
       <div class="modal-actions"><button class="btn btn-ghost" data-action="close">Cerrar</button></div>`);
   }
@@ -883,7 +881,7 @@
       if (!(await ask(`El monto supera lo que resta (${money(rest)}). ¿Aumentar el gasto a ${money(paidTotal(e) + amount)}?`))) return false;
       e.amount = round2(paidTotal(e) + amount);
     }
-    e.payments.push(Object.assign({ id: uid(), day, amount }, server.user ? { by: server.user } : {}));
+    e.payments.push({ id: uid(), day, amount });
     save();
     return true;
   }
