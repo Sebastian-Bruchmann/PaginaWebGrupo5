@@ -42,7 +42,7 @@ button, input, select { font: inherit; color: inherit; }
   background: linear-gradient(135deg, #f97316, #ea580c); border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 34px -6px rgba(249,115,22,.6); }
 .brand h1 { font-size: 26px; font-weight: 800; line-height: 1.05; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.sel-wrap { position: relative; min-width: 200px; }
+.privado { font-size: 13px; color: var(--muted); max-width: 300px; }
 .sel-wrap::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 
 /* Botones y campos */
@@ -153,8 +153,6 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   th:last-child, td:last-child:not(:nth-child(2)) { display: none; }
   .dow { width: 2.3em; }
   .top { padding: 12px; }
-  .controls, .sel-wrap { width: 100%; }
-  .sel-wrap { flex: 1 1 auto; min-width: 0; }
   .entry-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 10px; }
   .fld.big input { font-size: 18px; height: 52px; }
   .panel, .meter, .goal { padding: 18px; }
@@ -175,10 +173,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
         <h1>Proyectados</h1>
       </div>
     </div>
-    <div class="controls">
-      <label class="sel-wrap"><span class="muted" hidden>Vendedor</span><select id="sel" aria-label="Elegí el vendedor"></select></label>
-      <button class="btn primary" id="btn-new" type="button">+ Vendedor</button>
-    </div>
+    <p class="privado"><span aria-hidden="true">🔒</span> Tus números se guardan solo en este dispositivo. Nadie más los ve.</p>
   </header>
 
   <main id="main"></main>
@@ -186,11 +181,11 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
 
 <div class="overlay" id="dlg" hidden>
   <form class="sheet" id="dlg-form" novalidate>
-    <h2 id="dlg-title">Nuevo vendedor</h2>
+    <h2 id="dlg-title">Tu nombre</h2>
     <label class="fld"><span>Nombre</span><input id="dlg-name" autocomplete="off" placeholder="Ej: Juan"></label>
     <p class="err" id="dlg-err" hidden></p>
     <div class="r">
-      <button type="button" class="btn danger sm" id="dlg-del" hidden>Borrar vendedor</button>
+      <button type="button" class="btn danger sm" id="dlg-del">Borrar mis datos</button>
       <button type="button" class="btn sm" id="dlg-cancel">Cancelar</button>
       <button type="submit" class="btn primary sm">Guardar</button>
     </div>
@@ -287,26 +282,24 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   }
 
   /* ---------- Pantalla ---------- */
-  function renderSelect() {
-    var sel = $("sel"), ids = Object.keys(state.vendedores);
-    ids.sort(function (a, b) { return state.vendedores[a].nombre.localeCompare(state.vendedores[b].nombre); });
-    sel.innerHTML = ids.length ? ids.map(function (id) {
-      return '<option value="' + id + '"' + (id === state.actual ? " selected" : "") + ">" + esc(state.vendedores[id].nombre) + "</option>";
-    }).join("") : '<option value="">Sin vendedores</option>';
-    sel.disabled = !ids.length;
-  }
 
   var mesVisto = monthKey(new Date());
 
   function render() {
-    renderSelect();
     var v = vendedor(), main = $("main");
     if (!v) {
       main.innerHTML =
         '<section class="glass panel empty"><p class="eyebrow">Empezá acá</p><h2>Cargá tu objetivo y mirá cuánto te falta por turno</h2>' +
-        '<p class="muted">Tocá <b>+ Vendedor</b>, poné tu nombre, tu objetivo del mes de Acc y Op y lo que llevás. La página calcula el % cumplido y cuánto tenés que vender por día, separado en Acc y Op y dividido en los 2 turnos (mañana 9–14 h y tarde 14–19:30 h; sábado 1 turno de 9 a 14 h). Los datos quedan guardados en este celular o compu.</p>' +
-        '<div><button class="btn primary" type="button" id="btn-new-2">+ Agregar vendedor</button></div></section>';
-      $("btn-new-2").onclick = function () { openDlg(); };
+        '<p class="muted">Poné tu nombre y después tu objetivo del mes de Acc y Op y lo que llevás. La página calcula el % cumplido y cuánto tenés que vender por día, separado en Acc y Op y dividido en los 2 turnos (mañana 9–14 h y tarde 14–19:30 h; sábado 1 turno de 9 a 14 h). Tus números quedan guardados solo en este celular o compu: nadie más los ve.</p>' +
+        '<form id="f-inicio" class="quick" style="border:0;padding:0" novalidate><label class="fld"><span>Tu nombre</span><input id="in-nombre" autocomplete="off" placeholder="Ej: Juan"></label><button class="btn primary" type="submit">Empezar</button></form></section>';
+      $("f-inicio").onsubmit = function (e) {
+        e.preventDefault();
+        var n = $("in-nombre").value.trim();
+        if (!n) { toast("Poné tu nombre"); return; }
+        var id = "v" + Date.now().toString(36);
+        state.vendedores = {}; state.vendedores[id] = { nombre: n, meses: {} }; state.actual = id;
+        save(); render();
+      };
       return;
     }
     var m = datosMes(v, mesVisto);
@@ -486,16 +479,13 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   /* ---------- Vendedores ---------- */
   var editing = null;
   function openDlg(id) {
-    editing = id || null;
-    $("dlg-title").textContent = id ? "Editar vendedor" : "Nuevo vendedor";
-    $("dlg-name").value = id ? state.vendedores[id].nombre : "";
-    $("dlg-del").hidden = !id;
+    editing = id;
+    $("dlg-name").value = state.vendedores[id].nombre;
     $("dlg-err").hidden = true;
     $("dlg").hidden = false;
     setTimeout(function () { $("dlg-name").focus(); }, 30);
   }
   function closeDlg() { $("dlg").hidden = true; }
-  $("btn-new").onclick = function () { openDlg(); };
   $("dlg-cancel").onclick = closeDlg;
   $("dlg").onclick = function (e) { if (e.target === this) closeDlg(); };
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !$("dlg").hidden) closeDlg(); });
@@ -503,18 +493,15 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
     e.preventDefault();
     var n = $("dlg-name").value.trim();
     if (!n) { $("dlg-err").textContent = "Poné un nombre."; $("dlg-err").hidden = false; return; }
-    if (editing) state.vendedores[editing].nombre = n;
-    else { var id = "v" + Date.now().toString(36); state.vendedores[id] = { nombre: n, meses: {} }; state.actual = id; }
+    state.vendedores[editing].nombre = n;
     save(); closeDlg(); render();
   };
   $("dlg-del").onclick = function () {
     if (!editing) return;
-    if (!confirm("¿Borrar a " + state.vendedores[editing].nombre + " y todos sus números?")) return;
-    delete state.vendedores[editing];
-    state.actual = Object.keys(state.vendedores)[0] || null;
+    if (!confirm("¿Borrar tu nombre y todos tus números de este dispositivo?")) return;
+    state.vendedores = {}; state.actual = null;
     save(); closeDlg(); render();
   };
-  $("sel").onchange = function () { state.actual = this.value; save(); render(); };
 
   if (state.actual && !state.vendedores[state.actual]) state.actual = Object.keys(state.vendedores)[0] || null;
   render();
