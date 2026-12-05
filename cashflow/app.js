@@ -274,8 +274,27 @@
   const $ = (s, el = document) => el.querySelector(s);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
-  const nf = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 0, maximumFractionDigits: 2 });
-  const money = (n) => nf.format(round2(n));
+  /** 1234567.5 → "1.234.567,5" (siempre con punto de miles, también en 1.000). */
+  const groupDigits = (d) => d.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  function fmtNum(n, maxDec) {
+    n = Number(n) || 0;
+    const neg = n < 0;
+    const f = Math.abs(n).toFixed(maxDec == null ? 2 : maxDec).split('.');
+    const dec = (f[1] || '').replace(/0+$/, '');
+    return (neg ? '-' : '') + groupDigits(f[0]) + (dec ? ',' + dec : '');
+  }
+  const money = (n) => { const r = round2(n); return (r < 0 ? '-$ ' : '$ ') + fmtNum(Math.abs(r)); };
+  /** Texto de un campo de monto mientras se escribe: "1234567,5" → "1.234.567,5". */
+  function fmtTyping(v) {
+    let s = String(v || '').replace(/[^\d,]/g, '');
+    const i = s.indexOf(',');
+    let int = i >= 0 ? s.slice(0, i) : s;
+    const dec = i >= 0 ? s.slice(i + 1).replace(/,/g, '').slice(0, 2) : null;
+    int = int.replace(/^0+(?=\d)/, '');
+    if (!int && dec != null) int = '0';
+    return groupDigits(int) + (dec != null ? ',' + dec : '');
+  }
+  const amountInput = (n) => (n === '' || n == null ? '' : fmtNum(round2(n)));
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const cap = (s) => {
     s = String(s || '').trim().replace(/\s+/g, ' ');
@@ -415,7 +434,7 @@
       <div class="stat paid">
         <div class="label">Pagado</div>
         <div class="value">${money(paid)}</div>
-        <div class="sub">${pct.toFixed(1)}% del total</div>
+        <div class="sub">${fmtNum(pct, 1)}% del total</div>
       </div>
       <div class="stat ${lateN ? 'alert' : ''}">
         <div class="label">Atrasado a hoy</div>
@@ -458,8 +477,8 @@
   }
 
   function shortMoney(n) {
-    if (n >= 1e6) return '$' + (n / 1e6).toLocaleString('es-AR', { maximumFractionDigits: 1 }) + 'M';
-    if (n >= 1e3) return '$' + Math.round(n / 1e3).toLocaleString('es-AR') + 'k';
+    if (n >= 1e6) return '$' + fmtNum(n / 1e6, 1) + 'M';
+    if (n >= 1e3) return '$' + fmtNum(Math.round(n / 1e3), 0) + 'k';
     return '$' + Math.round(n);
   }
 
@@ -573,7 +592,7 @@
       const quick = isExtra ? `
         <form class="quick-extra" data-form="quick-extra">
           <input name="name" placeholder="Concepto (ej. reparación)" class="qe-name" required>
-          <input name="amount" placeholder="Monto" inputmode="decimal" required>
+          <input name="amount" placeholder="Monto" inputmode="decimal" data-money autocomplete="off" required>
           <input name="day" type="number" min="1" max="${daysInMonth()}" value="${t}" title="Día">
           <button class="btn btn-warn btn-sm" type="submit">Agregar</button>
         </form>` : '';
@@ -653,7 +672,7 @@
             <input name="category" list="catList" value="${esc(v.category)}" required>
             <datalist id="catList">${cats.map((c) => `<option value="${esc(c)}">`).join('')}</datalist>
           </div>
-          <div class="field"><label>Monto</label><input name="amount" inputmode="decimal" value="${v.amount === '' ? '' : round2(v.amount)}" required></div>
+          <div class="field"><label>Monto</label><input name="amount" inputmode="decimal" data-money autocomplete="off" value="${amountInput(v.amount)}" required></div>
           <div class="field"><label>Día de vencimiento</label><select name="dueDay">${dayOptions(v.dueDay, true)}</select></div>
           <div class="field"><label>Nota (opcional)</label><input name="note" value="${esc(v.note || '')}"></div>
         </div>
@@ -696,7 +715,7 @@
         </div>
         <div class="pay-option">
           <h4>Pago parcial</h4>
-          <input id="partialAmount" inputmode="decimal" placeholder="Monto pagado">
+          <input id="partialAmount" inputmode="decimal" data-money autocomplete="off" placeholder="Monto pagado">
           <button class="btn" style="width:100%" data-action="pay-partial" data-id="${e.id}">Registrar parcial</button>
         </div>
       </div>
@@ -1030,6 +1049,19 @@
   });
 
   document.addEventListener('input', (ev) => {
+    if (ev.target.matches && ev.target.matches('input[data-money]')) {
+      // Pone los puntos de miles mientras se escribe, sin mover el cursor.
+      const el = ev.target, old = el.value;
+      const caret = el.selectionStart == null ? old.length : el.selectionStart;
+      const before = old.slice(0, caret);
+      const keep = before.replace(/[^\d,]/g, '').length;
+      const val = fmtTyping(old);
+      el.value = val;
+      let pos = 0, seen = 0;
+      while (pos < val.length && seen < keep) { if (/[\d,]/.test(val[pos])) seen++; pos++; }
+      try { el.setSelectionRange(pos, pos); } catch (e) { /* algunos tipos no aceptan */ }
+      return;
+    }
     if (ev.target.id === 'searchInput') {
       ui.search = ev.target.value;
       const pos = ev.target.selectionStart;
