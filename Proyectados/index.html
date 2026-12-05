@@ -408,6 +408,11 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
         '<div class="grupo"><p class="g-tit">Op <small>operaciones</small></p><div class="entry-grid">' +
           campo("in-objop", "Objetivo Op", m.objOp, "0") + campo("in-vendop", "Llevo hechas", m.vendOp, "0") +
         '</div></div>' +
+        '<div class="quick">' +
+          '<label class="fld"><span>¿Vendiste? Sumá Acc ($)</span><input id="in-sum" inputmode="numeric" autocomplete="off" placeholder="Monto"></label>' +
+          '<label class="fld" style="flex:0 1 130px"><span>Op</span><input id="in-sumop" inputmode="numeric" autocomplete="off" placeholder="0"></label>' +
+          '<button class="btn primary" type="button" id="btn-sum">Sumar</button>' +
+        '</div>' +
         (ferMes.length ? '<p class="muted" style="font-size:13px">📅 Feriados de ' + MESES[mo] + ' (no se cuentan): <b style="color:#fff">' + ferMes.map(function (f) { var p = f.split("-"); return DOW[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + " " + (+p[2]) + "/" + (+p[1]); }).join(" y ") + '</b></p>' : "") +
       '</section>' +
 
@@ -448,6 +453,18 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       el.onkeydown = function (e) { if (e.key === "Enter") el.blur(); };
       el.onfocus = function () { el.select(); };
     });
+    puntosEnVivo($("in-sum")); puntosEnVivo($("in-sumop"));
+    function sumar() {
+      var a = parseMoney($("in-sum").value), o = parseMoney($("in-sumop").value);
+      a = isNaN(a) ? 0 : a; o = isNaN(o) ? 0 : o;
+      if (!a && !o) { toast("Poné el monto de Acc o las Op"); return; }
+      m.vendido = (m.vendido || 0) + a;
+      m.vendOp = (m.vendOp || 0) + o;
+      save(); render();
+      toast("Sumaste " + [a ? money(a) + " de Acc" : "", o ? ops(o) : ""].filter(Boolean).join(" y ") + ". ¡Vamos!");
+    }
+    $("btn-sum").onclick = sumar;
+    $("in-sum").onkeydown = $("in-sumop").onkeydown = function (e) { if (e.key === "Enter") sumar(); };
   }
 
   /* ---------- Vendedores ---------- */
