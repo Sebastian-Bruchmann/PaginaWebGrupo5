@@ -199,14 +199,17 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   "use strict";
 
   /* ---------- Horario del local ----------
-     Lunes a viernes: 2 turnos (mañana 9 a 14, tarde 14 a 19:30).
+     Lunes a viernes: 2 turnos (mañana 9 a 14:15, tarde 14:15 a 19:30).
      Sábado: 1 turno (9 a 14). Domingo y feriados: cerrado.
      Cada turno pesa lo mismo: el sábado es un turno, igual que una mañana. */
   var TURNOS_SEMANA = [
-    { nombre: "Mañana", desde: [9, 0], hasta: [14, 0], label: "9 a 14 h" },
-    { nombre: "Tarde", desde: [14, 0], hasta: [19, 30], label: "14 a 19:30 h" }
+    { nombre: "Mañana", desde: [9, 0], hasta: [14, 15], label: "9 a 14:15 h" },
+    { nombre: "Tarde", desde: [14, 15], hasta: [19, 30], label: "14:15 a 19:30 h" }
   ];
   var TURNOS_SABADO = [{ nombre: "Sábado", desde: [9, 0], hasta: [14, 0], label: "9 a 14 h" }];
+  /* Feriados (días que el local no abre). Los carga el encargado acá, para todos.
+     Formato "AAAA-MM-DD". */
+  var FERIADOS = ["2026-12-08", "2026-12-25"];
   var DOW = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   var KEY = "proyectados-vendedores-v1";
@@ -257,7 +260,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
     var dias = [], total = 0, pasados = 0, restantes = 0;
     for (var i = 1; i <= last; i++) {
       var d = new Date(y, mo, i);
-      var ts = turnosDelDia(d, m.feriados || []).map(function (t) {
+      var ts = turnosDelDia(d, FERIADOS).map(function (t) {
         var a = at(d, t.desde), b = at(d, t.hasta);
         var avance = now >= b ? 1 : now <= a ? 0 : (now - a) / (b - a);
         return { t: t, avance: avance, terminado: now >= b };
@@ -290,7 +293,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
     if (!v) {
       main.innerHTML =
         '<section class="glass panel empty"><p class="eyebrow">Empezá acá</p><h2>Cargá tu objetivo y mirá cuánto te falta por turno</h2>' +
-        '<p class="muted">Poné tu nombre y después tu objetivo del mes de Acc y Op y lo que llevás. La página calcula el % cumplido y cuánto tenés que vender por día, separado en Acc y Op y dividido en los 2 turnos (mañana 9–14 h y tarde 14–19:30 h; sábado 1 turno de 9 a 14 h). Tus números quedan guardados solo en este celular o compu: nadie más los ve.</p>' +
+        '<p class="muted">Poné tu nombre y después tu objetivo del mes de Acc y Op y lo que llevás. La página calcula el % cumplido y cuánto tenés que vender por día, separado en Acc y Op y dividido en los 2 turnos (mañana 9–14:15 h y tarde 14:15–19:30 h; sábado 1 turno de 9 a 14 h). Tus números quedan guardados solo en este celular o compu: nadie más los ve.</p>' +
         '<form id="f-inicio" class="quick" style="border:0;padding:0" novalidate><label class="fld"><span>Tu nombre</span><input id="in-nombre" autocomplete="off" placeholder="Ej: Juan"></label><button class="btn primary" type="submit">Empezar</button></form></section>';
       $("f-inicio").onsubmit = function (e) {
         e.preventDefault();
@@ -389,6 +392,8 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       return '<tr class="' + (esHoy ? "hl" : "") + (x.d.getDay() === 6 ? " wk" : "") + '"><th><span class="dow">' + DOW[x.d.getDay()] + '</span>' + x.d.getDate() + (esHoy ? '<span class="tag">Hoy</span>' : "") + '</th>' + celdas + '<td><b>' + enTurno(pend).replace(" + ", "<br>") + '</b></td></tr>';
     }).join("");
 
+    var ferMes = FERIADOS.filter(function (f) { return f.slice(0, 7) === mesVisto; }).sort();
+
     function campo(id, label, val, ph) {
       return '<label class="fld big"><span>' + label + '</span><input id="' + id + '" inputmode="numeric" autocomplete="off" placeholder="' + ph + '" value="' + (val ? fmt.format(val) : "") + '"></label>';
     }
@@ -403,15 +408,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
         '<div class="grupo"><p class="g-tit">Op <small>operaciones</small></p><div class="entry-grid">' +
           campo("in-objop", "Objetivo Op", m.objOp, "0") + campo("in-vendop", "Llevo hechas", m.vendOp, "0") +
         '</div></div>' +
-        '<div class="quick">' +
-          '<label class="fld"><span>¿Vendiste? Sumá Acc ($)</span><input id="in-sum" inputmode="numeric" autocomplete="off" placeholder="Monto"></label>' +
-          '<label class="fld" style="flex:0 1 130px"><span>Op</span><input id="in-sumop" inputmode="numeric" autocomplete="off" placeholder="0"></label>' +
-          '<button class="btn primary" type="button" id="btn-sum">Sumar</button>' +
-        '</div>' +
-        '<details' + ((m.feriados || []).length ? " open" : "") + '><summary>Feriados o días que no se abre (' + (m.feriados || []).length + ')</summary>' +
-          '<div class="feriados"><input type="date" id="in-fer" aria-label="Fecha del feriado"><button class="btn sm" type="button" id="btn-fer">Agregar</button>' +
-          '<ul>' + (m.feriados || []).slice().sort().map(function (f) { var p = f.split("-"); return '<li>' + DOW[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + " " + (+p[2]) + "/" + (+p[1]) + '<button type="button" data-fer="' + f + '" aria-label="Quitar">×</button></li>'; }).join("") + '</ul></div>' +
-        '</details>' +
+        (ferMes.length ? '<p class="muted" style="font-size:13px">📅 Feriados de ' + MESES[mo] + ' (no se cuentan): <b style="color:#fff">' + ferMes.map(function (f) { var p = f.split("-"); return DOW[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + " " + (+p[2]) + "/" + (+p[1]); }).join(" y ") + '</b></p>' : "") +
       '</section>' +
 
       '<section class="summary">' +
@@ -421,7 +418,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
 
       (filas && faltaAlgo ?
         '<section class="glass panel"><div><h2 style="font-size:20px;font-weight:700">Lo que te queda, día por día</h2><p class="muted" style="font-size:13.5px;margin-top:4px">Por turno. Si vendés más en un turno, lo que sigue baja solo.</p></div>' +
-        '<div class="tbl-wrap"><table><thead><tr><th class="l">Día</th><th>Mañana<br><span style="font-weight:500;letter-spacing:0;text-transform:none">9 a 14 h</span></th><th>Tarde<br><span style="font-weight:500;letter-spacing:0;text-transform:none">14 a 19:30 h</span></th><th>Total día</th></tr></thead><tbody>' + filas + '</tbody></table></div></section>'
+        '<div class="tbl-wrap"><table><thead><tr><th class="l">Día</th><th>Mañana<br><span style="font-weight:500;letter-spacing:0;text-transform:none">9 a 14:15 h</span></th><th>Tarde<br><span style="font-weight:500;letter-spacing:0;text-transform:none">14:15 a 19:30 h</span></th><th>Total día</th></tr></thead><tbody>' + filas + '</tbody></table></div></section>'
         : "");
 
     bind(v, m);
@@ -450,29 +447,6 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       el.onchange = function () { var n = parseMoney(el.value); m[p[1]] = isNaN(n) || n < 0 ? 0 : n; save(); render(); };
       el.onkeydown = function (e) { if (e.key === "Enter") el.blur(); };
       el.onfocus = function () { el.select(); };
-    });
-    puntosEnVivo($("in-sum")); puntosEnVivo($("in-sumop"));
-    function sumar() {
-      var a = parseMoney($("in-sum").value), o = parseMoney($("in-sumop").value);
-      a = isNaN(a) ? 0 : a; o = isNaN(o) ? 0 : o;
-      if (!a && !o) { toast("Poné el monto de Acc o las Op"); return; }
-      m.vendido = (m.vendido || 0) + a;
-      m.vendOp = (m.vendOp || 0) + o;
-      save(); render();
-      toast("Sumaste " + [a ? money(a) + " de Acc" : "", o ? ops(o) : ""].filter(Boolean).join(" y ") + ". ¡Vamos!");
-    }
-    $("btn-sum").onclick = sumar;
-    $("in-sum").onkeydown = $("in-sumop").onkeydown = function (e) { if (e.key === "Enter") sumar(); };
-    $("btn-fer").onclick = function () {
-      var f = $("in-fer").value;
-      if (!f) return;
-      if (f.slice(0, 7) !== mesVisto) { toast("Esa fecha no es de este mes"); return; }
-      m.feriados = m.feriados || [];
-      if (m.feriados.indexOf(f) < 0) m.feriados.push(f);
-      save(); render();
-    };
-    document.querySelectorAll("[data-fer]").forEach(function (b) {
-      b.onclick = function () { m.feriados = m.feriados.filter(function (f) { return f !== b.dataset.fer; }); save(); render(); };
     });
   }
 
