@@ -65,6 +65,7 @@ input[type="date"]::-webkit-calendar-picker-indicator, input[type="month"]::-web
 /* Carga */
 .entry { border-color: rgba(253,186,116,.35); box-shadow: var(--shadow), 0 0 44px -10px rgba(249,115,22,.45); }
 .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.res { display: flex; flex-direction: column; gap: 18px; }
 .grupo { display: flex; flex-direction: column; gap: 8px; }
 .g-tit { font-size: 15px; font-weight: 800; color: var(--orange-3); }
 .g-tit small { font-weight: 500; color: var(--muted); font-size: 12.5px; margin-left: 4px; }
@@ -288,9 +289,11 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
 
   var mesVisto = monthKey(new Date());
 
-  function render() {
+  // soloResultados: actualiza los números de abajo sin tocar los campos (no se cierra el teclado)
+  function render(soloResultados) {
     var v = vendedor(), main = $("main");
     if (!v) {
+      if (soloResultados && $("in-nombre")) return;
       main.innerHTML =
         '<section class="glass panel empty"><p class="eyebrow">Empezá acá</p><h2>Cargá tu objetivo y mirá cuánto te falta por turno</h2>' +
         '<p class="muted">Poné tu nombre y después tu objetivo del mes de Acc y Op y lo que llevás. La página calcula el % cumplido y cuánto tenés que vender por día, separado en Acc y Op y dividido en los 2 turnos (mañana 9–14:15 h y tarde 14:15–19:30 h; sábado 1 turno de 9 a 14 h). Tus números quedan guardados solo en este celular o compu: nadie más los ve.</p>' +
@@ -398,6 +401,19 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       return '<label class="fld big"><span>' + label + '</span><input id="' + id + '" inputmode="numeric" autocomplete="off" placeholder="' + ph + '" value="' + (val ? fmt.format(val) : "") + '"></label>';
     }
 
+    var resultados =
+      '<section class="summary">' +
+        '<div class="meters">' + meterDe(A, "Acc cumplido", money) + meterDe(O, "Op cumplido", ops) + '</div>' +
+        goalHtml +
+      '</section>' +
+
+      (filas && faltaAlgo ?
+        '<section class="glass panel"><div><h2 style="font-size:20px;font-weight:700">Lo que te queda, día por día</h2><p class="muted" style="font-size:13.5px;margin-top:4px">Por turno. Si vendés más en un turno, lo que sigue baja solo.</p></div>' +
+        '<div class="tbl-wrap"><table><thead><tr><th class="l">Día</th><th>Mañana<br><span style="font-weight:500;letter-spacing:0;text-transform:none">9 a 14:15 h</span></th><th>Tarde<br><span style="font-weight:500;letter-spacing:0;text-transform:none">14:15 a 19:30 h</span></th><th>Total día</th></tr></thead><tbody>' + filas + '</tbody></table></div></section>'
+        : "");
+
+    if (soloResultados && $("res")) { $("res").innerHTML = resultados; return; }
+
     main.innerHTML =
       '<section class="glass panel entry">' +
         '<div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px 16px"><div><p class="eyebrow">' + esc(v.nombre) + '</p><h2 style="font-size:22px;font-weight:800">Mis números de ' + nombreMes + '</h2></div>' +
@@ -415,17 +431,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
         '</div>' +
         (ferMes.length ? '<p class="muted" style="font-size:13px">📅 Feriados de ' + MESES[mo] + ' (no se cuentan): <b style="color:#fff">' + ferMes.map(function (f) { var p = f.split("-"); return DOW[new Date(+p[0], +p[1] - 1, +p[2]).getDay()] + " " + (+p[2]) + "/" + (+p[1]); }).join(" y ") + '</b></p>' : "") +
       '</section>' +
-
-      '<section class="summary">' +
-        '<div class="meters">' + meterDe(A, "Acc cumplido", money) + meterDe(O, "Op cumplido", ops) + '</div>' +
-        goalHtml +
-      '</section>' +
-
-      (filas && faltaAlgo ?
-        '<section class="glass panel"><div><h2 style="font-size:20px;font-weight:700">Lo que te queda, día por día</h2><p class="muted" style="font-size:13.5px;margin-top:4px">Por turno. Si vendés más en un turno, lo que sigue baja solo.</p></div>' +
-        '<div class="tbl-wrap"><table><thead><tr><th class="l">Día</th><th>Mañana<br><span style="font-weight:500;letter-spacing:0;text-transform:none">9 a 14:15 h</span></th><th>Tarde<br><span style="font-weight:500;letter-spacing:0;text-transform:none">14:15 a 19:30 h</span></th><th>Total día</th></tr></thead><tbody>' + filas + '</tbody></table></div></section>'
-        : "");
-
+      '<div id="res" class="res">' + resultados + '</div>';
     bind(v, m);
   }
 
@@ -449,7 +455,8 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
     [["in-obj", "objetivo"], ["in-vend", "vendido"], ["in-objop", "objOp"], ["in-vendop", "vendOp"]].forEach(function (p) {
       var el = $(p[0]);
       puntosEnVivo(el);
-      el.onchange = function () { var n = parseMoney(el.value); m[p[1]] = isNaN(n) || n < 0 ? 0 : n; save(); render(); };
+      // Se guarda con cada tecla (en iPhone el evento "change" no siempre llega)
+      el.addEventListener("input", function () { var n = parseMoney(el.value); m[p[1]] = isNaN(n) || n < 0 ? 0 : n; save(); render(true); });
       el.onkeydown = function (e) { if (e.key === "Enter") el.blur(); };
       el.onfocus = function () { el.select(); };
     });
@@ -497,7 +504,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   if (state.actual && !state.vendedores[state.actual]) state.actual = Object.keys(state.vendedores)[0] || null;
   render();
   // Recalcular solo cada minuto (cambia de turno sin recargar)
-  setInterval(function () { if (document.activeElement && document.activeElement.tagName === "INPUT") return; render(); }, 60000);
+  setInterval(function () { render(true); }, 60000);
 })();
 </script>
 </body>
