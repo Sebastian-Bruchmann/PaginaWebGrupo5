@@ -118,3 +118,5 @@ label.check { flex-direction: row; align-items: center; gap: 8px; font-weight: 5
 }
 .varios { color: var(--pri); cursor: pointer; font-size: .88rem; text-decoration: underline dotted; }
 .tabla--var .v-precio { width: 110px; }
+.aviso-txt { white-space: pre-line; margin: 0; line-height: 1.5; }
+.aviso-dlg .modal__body { padding-top: 20px; }
