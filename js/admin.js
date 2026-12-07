@@ -105,6 +105,7 @@
     $("#estado").innerHTML = (sucio ? '<span class="pill pill--warn">Cambios sin publicar</span>' : '<span class="pill pill--ok">Todo publicado</span>') +
       ` · ${datos.productos.length} productos · ${sinPrecio} sin precio`;
     $("#btn-publicar").disabled = !sucio;
+    document.body.classList.toggle("sucio", sucio);
     $("#btn-descartar").disabled = !sucio;
   }
 
@@ -791,6 +792,32 @@
       },
     };
   }
+
+  // ---------- Sesión (30 minutos, la controla middleware.js en Vercel) ----------
+  (function sesion() {
+    const m = document.cookie.match(/(?:^|;\s*)geo_sesion_exp=(\d+)/);
+    if (!m) return; // sin login (archivo local): no hay sesión que controlar
+    const exp = Number(m[1]) * 1000;
+    $("#sesion").hidden = false;
+    $("#btn-salir").hidden = false;
+    let avisado = false;
+    function tic() {
+      const falta = exp - Date.now();
+      if (falta <= 0) {
+        location.replace("login.html?expirada=1");
+        return;
+      }
+      const min = Math.floor(falta / 60000), seg = Math.floor((falta % 60000) / 1000);
+      $("#sesion-t").textContent = `${min}:${String(seg).padStart(2, "0")}`;
+      $("#sesion").classList.toggle("sesion--poca", falta < 3 * 60000);
+      if (!avisado && falta < 2 * 60000) {
+        avisado = true;
+        toast("⏱️ La sesión vence en menos de 2 minutos. Tus cambios sin publicar quedan guardados.", 6000);
+      }
+      setTimeout(tic, 1000);
+    }
+    tic();
+  })();
 
   iniciar().catch((err) => {
     console.error(err);

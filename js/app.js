@@ -47,6 +47,7 @@
   $("#nombre-empresa").textContent = CONFIG.nombreEmpresa;
   $("#eslogan").textContent = CONFIG.eslogan || "";
   $("#pie-nombre").textContent = CONFIG.nombreEmpresa;
+  if ($("#hero-n")) $("#hero-n").textContent = PRODUCTOS.length;
   $("#pie-direccion").textContent = CONFIG.direccion ? "📍 " + CONFIG.direccion : "";
   $("#pie-horario").textContent = CONFIG.horario ? "🕘 " + CONFIG.horario : "";
   const waBase = `https://wa.me/${String(CONFIG.whatsapp).replace(/\D/g, "")}`;
@@ -165,7 +166,7 @@
       : `<div class="card__precio card__precio--consultar"><strong>Consultar precio</strong></div>`;
   }
 
-  function cardHTML(p) {
+  function cardHTML(p, i, desde) {
     const min = minimo(p);
     const cat = categoriaPorId[p.categoria];
     const enCarrito = p.variantes.reduce((s, v) => s + (carrito[v.codigo] || 0), 0);
@@ -178,7 +179,8 @@
       : "";
     const stockTxt = CONFIG.mostrarStock && p.variantes.length === 1 && p.variantes[0].stock != null
       ? ` · Stock: ${p.variantes[0].stock}` : "";
-    return `<article class="card" data-id="${escapar(p.id)}" data-codigo="${escapar(sel.codigo)}">
+    const anim = i >= desde ? ` anim" style="--i:${Math.min(i - desde, 16)}` : "";
+    return `<article class="card${anim}" data-id="${escapar(p.id)}" data-codigo="${escapar(sel.codigo)}">
       <div class="card__img">
         ${imagenHTML(p)}
         ${p.destacado ? '<span class="etiqueta etiqueta--dest">⭐ Destacado</span>' : ""}
@@ -203,19 +205,20 @@
     </article>`;
   }
 
-  function renderProductos() {
+  function renderProductos(desde = 0) {
     const lista = filtrados();
     $("#resultado").textContent = lista.length
       ? `${lista.length} producto${lista.length === 1 ? "" : "s"}`
       : "No encontramos productos con esa búsqueda. Probá con otra palabra o escribinos por WhatsApp.";
-    $("#grilla").innerHTML = lista.slice(0, mostrando).map(cardHTML).join("");
+    $("#grilla").innerHTML = lista.slice(0, mostrando).map((p, i) => cardHTML(p, i, desde)).join("");
     $("#ver-mas").hidden = lista.length <= mostrando;
     $("#ver-mas").textContent = `Ver más productos (${lista.length - mostrando} restantes)`;
   }
 
   $("#ver-mas").addEventListener("click", () => {
+    const antes = mostrando;
     mostrando += POR_PAGINA;
-    renderProductos();
+    renderProductos(antes);
   });
 
   $("#grilla").addEventListener("change", (e) => {
@@ -248,6 +251,11 @@
       else card.querySelector(".card__img").insertAdjacentHTML("beforeend", `<span class="etiqueta etiqueta--ok">${total} en pedido</span>`);
       input.value = min;
       toast(`✔ ${val} × ${nombreConModelo(p, v)}`);
+      if (window.Efectos) {
+        const r = b.getBoundingClientRect();
+        Efectos.chispas(r.left + r.width / 2, r.top + r.height / 2, 10);
+        Efectos.volar(card.querySelector(".card__img img, .card__img .placeholder"), $("#abrir-carrito"));
+      }
     }
   });
 
@@ -304,7 +312,7 @@
     if (nueva < minimo(p)) delete carrito[codigo];
     else carrito[codigo] = nueva;
     guardarCarrito();
-    renderProductos();
+    renderProductos(Infinity);
   }
 
   $("#carrito-items").addEventListener("click", (e) => {
@@ -325,7 +333,7 @@
 
   $("#vaciar").addEventListener("click", () => {
     if (!Object.keys(carrito).length) return;
-    if (confirm("¿Vaciar todo el pedido?")) { carrito = {}; guardarCarrito(); renderProductos(); }
+    if (confirm("¿Vaciar todo el pedido?")) { carrito = {}; guardarCarrito(); renderProductos(Infinity); }
   });
 
   function abrirCarrito() {

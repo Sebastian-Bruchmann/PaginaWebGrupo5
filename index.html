@@ -5,20 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Catálogo mayorista</title>
   <meta name="description" content="Catálogo mayorista de accesorios para celulares. Pedidos por WhatsApp.">
+  <meta name="theme-color" content="#0b1a33">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/glass.css">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
 
   <header class="top">
-    <div class="top__inner">
+    <div class="top__inner glass">
       <a href="#" class="marca">
-        <span class="marca__logo">📱</span>
+        <span class="marca__logo logo-geo"><img src="img/logo.png" alt="Geo" width="46" height="46"></span>
         <span>
           <strong id="nombre-empresa">Mayorista</strong>
           <small id="eslogan"></small>
         </span>
       </a>
-      <button class="btn-carrito" id="abrir-carrito" aria-label="Ver pedido">
+      <button class="btn-carrito brillo-barrido" id="abrir-carrito" aria-label="Ver pedido">
         🛒 <span class="btn-carrito__txt">Mi pedido</span>
         <span class="badge" id="badge">0</span>
       </button>
@@ -26,26 +33,39 @@
   </header>
 
   <section class="hero">
-    <h1>Catálogo mayorista</h1>
+    <div class="hero__logo logo-geo">
+      <img src="img/logo.png" alt="Geo Mayorista" width="150" height="150">
+      <span class="orbita orbita--1"></span><span class="orbita orbita--2"></span>
+    </div>
+    <h1><span class="texto-brillo">Catálogo mayorista</span></h1>
     <p>Elegí los productos, armá tu pedido y envialo por WhatsApp. Te respondemos con disponibilidad y forma de pago.</p>
-    <div class="buscador">
+    <div class="buscador glass">
+      <span class="buscador__lupa" aria-hidden="true">🔎</span>
       <input type="search" id="buscar" placeholder="Buscar producto, modelo o código..." aria-label="Buscar">
     </div>
+    <ul class="hero__datos">
+      <li class="glass"><b id="hero-n">+400</b> productos</li>
+      <li class="glass">💬 Pedidos por WhatsApp</li>
+      <li class="glass">⚡ Precios mayoristas</li>
+    </ul>
   </section>
 
   <main class="contenedor">
-    <nav class="categorias" id="categorias" aria-label="Categorías"></nav>
+    <nav class="categorias glass" id="categorias" aria-label="Categorías"></nav>
     <p class="resultado" id="resultado"></p>
     <section class="grilla" id="grilla"></section>
-    <div class="mas"><button class="btn-mas" id="ver-mas" hidden>Ver más productos</button></div>
+    <div class="mas"><button class="btn-mas glass" id="ver-mas" hidden>Ver más productos</button></div>
   </main>
 
   <footer class="pie">
-    <div class="pie__inner">
-      <div>
+    <div class="pie__inner glass">
+      <div class="pie__marca">
+        <span class="logo-geo pie__logo"><img src="img/logo.png" alt="" width="54" height="54"></span>
+        <div>
         <strong id="pie-nombre"></strong>
         <p id="pie-direccion"></p>
         <p id="pie-horario"></p>
+        </div>
       </div>
       <div class="pie__links">
         <a id="pie-whatsapp" target="_blank" rel="noopener">💬 WhatsApp</a>
@@ -57,7 +77,7 @@
 
   <!-- Carrito lateral -->
   <div class="overlay" id="overlay" hidden></div>
-  <aside class="carrito" id="carrito" aria-label="Mi pedido" aria-hidden="true">
+  <aside class="carrito glass" id="carrito" aria-label="Mi pedido" aria-hidden="true">
     <div class="carrito__head">
       <h2>Mi pedido</h2>
       <button class="cerrar" id="cerrar-carrito" aria-label="Cerrar">✕</button>
@@ -72,17 +92,18 @@
       <p class="nota-precio" id="nota-precio" hidden>Algunos productos no tienen precio publicado: te lo confirmamos por WhatsApp.</p>
       <input type="text" id="cliente-nombre" placeholder="Tu nombre o comercio (opcional)">
       <textarea id="cliente-nota" rows="2" placeholder="Aclaraciones: modelos, colores, zona de envío..."></textarea>
-      <button class="btn-whatsapp" id="enviar-whatsapp">Enviar pedido por WhatsApp</button>
+      <button class="btn-whatsapp brillo-barrido" id="enviar-whatsapp">Enviar pedido por WhatsApp</button>
       <button class="btn-link" id="vaciar">Vaciar pedido</button>
     </div>
   </aside>
 
   <div class="preview-banner" id="preview-banner" hidden>👁️ Vista previa con cambios sin publicar — <a href="admin.html">volver al panel</a></div>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="toast glass" id="toast" role="status" aria-live="polite"></div>
 
   <a class="wa-flotante" id="wa-flotante" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">💬</a>
 
+  <script src="js/efectos.js"></script>
   <script src="data/catalogo.js"></script>
   <script src="js/app.js"></script>
 </body>
