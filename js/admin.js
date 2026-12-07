@@ -1,0 +1,753 @@
+(function () {
+  "use strict";
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const U = window.CatalogoUtils;
+
+  const CLAVE_BORRADOR = "catalogo_borrador_v1";
+  const CLAVE_META = "catalogo_borrador_meta_v1";
+  const CLAVE_TOKEN = "catalogo_github_token";
+  const RUTA_CATALOGO = "data/catalogo.js";
+  const RUTA_IMAGENES = "img/productos/";
+
+  let datos;              // catálogo que se está editando
+  let baseSha = null;     // sha del catalogo.js publicado sobre el que se edita
+  let sucio = false;      // hay cambios sin publicar
+  const imagenesLocales = {}; // ruta -> dataURL (para ver fotos recién subidas)
+  let editando = null;    // producto abierto en el modal
+  let imagenModal = "";   // imagen elegida en el modal
+
+  const fmt = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const redondear2 = (n) => Math.round(n * 100) / 100;
+  const fmt2 = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtPrecio = (n) => (redondear2(n) % 1 ? fmt2 : fmt).format(redondear2(n));
+  const leerPrecio = (txt) => { const n = U.parseNumero(txt); return n > 0 ? redondear2(n) : null; };
+  const precioVar = (p, v) => U.precioDe(p, v);
+  const sinAlgunPrecio = (p) => p.variantes.some((v) => !precioVar(p, v));
+  // Precio único si todos los modelos valen lo mismo; undefined si hay distintos
+  function precioComun(p) {
+    const ps = [...new Set(p.variantes.map((v) => precioVar(p, v)))];
+    return ps.length <= 1 ? (ps[0] ?? null) : undefined;
+  }
+  function ponerPrecioATodos(p, valor) {
+    p.variantes.forEach((v) => (v.precio = valor));
+    delete p.precio;
+  }
+
+  // ============ Utilidades ============
+  const clonar = (o) => JSON.parse(JSON.stringify(o));
+  const escapar = (t) => String(t == null ? "" : t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const norm = (t) => U.sinAcentos(String(t || "")).toLowerCase();
+
+  function toast(msg, ms = 2500) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("visible");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => t.classList.remove("visible"), ms);
+  }
+
+  function srcImagen(img) {
+    if (!img) return "";
+    return imagenesLocales[img] || img;
+  }
+
+  function iconoCat(id) {
+    const c = datos.categorias.find((x) => x.id === id);
+    return c ? c.icono : "📦";
+  }
+
+  function stockTotal(p) {
+    return p.variantes.reduce((s, v) => s + (Number(v.stock) || 0), 0);
+  }
+
+  // ============ Estado / borrador ============
+  function marcarCambio() {
+    sucio = true;
+    datos.actualizado = new Date().toISOString();
+    try {
+      localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(datos));
+      localStorage.setItem(CLAVE_META, JSON.stringify({ baseSha, fecha: Date.now() }));
+    } catch (e) {
+      toast("⚠️ No se pudo guardar el borrador en el navegador (¿muchas fotos sin publicar?). Publicá pronto.", 5000);
+    }
+    actualizarEstado();
+  }
+
+  function actualizarEstado() {
+    const sinPrecio = datos.productos.filter(sinAlgunPrecio).length;
+    $("#estado").innerHTML = (sucio ? '<span class="pill pill--warn">Cambios sin publicar</span>' : '<span class="pill pill--ok">Todo publicado</span>') +
+      ` · ${datos.productos.length} productos · ${sinPrecio} sin precio`;
+    $("#btn-publicar").disabled = !sucio;
+    $("#btn-descartar").disabled = !sucio;
+  }
+
+  window.addEventListener("beforeunload", (e) => {
+    if (sucio && !localStorage.getItem(CLAVE_BORRADOR)) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  // ============ GitHub ============
+  function gh() {
+    const g = datos.config.github || {};
+    return { owner: g.owner, repo: g.repo, branch: g.branch || "main", token: localStorage.getItem(CLAVE_TOKEN) || "" };
+  }
+
+  async function ghApi(ruta, opts = {}) {
+    const { owner, repo, token } = gh();
+    const res = await fetch(`https://api.github.com/repos/${owner}/${repo}${ruta ? "/" + ruta : ""}`, {
+      ...opts,
+      headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, ...(opts.headers || {}) },
+    });
+    if (!res.ok) {
+      let msg = res.status + " " + res.statusText;
+      try { msg = (await res.json()).message || msg; } catch (e) { /* */ }
+      const err = new Error(msg); err.status = res.status; throw err;
+    }
+    return res;
+  }
+
+  function aBase64(texto) {
+    const bytes = new TextEncoder().encode(texto);
+    let bin = "";
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+
+  async function shaDe(ruta) {
+    const { branch } = gh();
+    try {
+      const r = await ghApi(`contents/${ruta}?ref=${encodeURIComponent(branch)}`);
+      return (await r.json()).sha;
+    } catch (e) {
+      if (e.status === 404) return null;
+      throw e;
+    }
+  }
+
+  async function subirArchivo(ruta, base64, mensaje, sha) {
+    const { branch } = gh();
+    const body = { message: mensaje, content: base64, branch };
+    if (sha) body.sha = sha;
+    const r = await ghApi(`contents/${ruta}`, { method: "PUT", body: JSON.stringify(body) });
+    return (await r.json()).content.sha;
+  }
+
+  async function leerCatalogoRemoto() {
+    const { branch } = gh();
+    const sha = await shaDe(RUTA_CATALOGO);
+    if (!sha) return null;
+    const r = await ghApi(`contents/${RUTA_CATALOGO}?ref=${encodeURIComponent(branch)}`, { headers: { Accept: "application/vnd.github.raw" } });
+    const texto = await r.text();
+    return { sha, data: parsearCatalogo(texto) };
+  }
+
+  function parsearCatalogo(texto) {
+    const i = texto.indexOf("{");
+    const j = texto.lastIndexOf("}");
+    return JSON.parse(texto.slice(i, j + 1));
+  }
+
+  function textoCatalogo() {
+    return "/* Catálogo generado. Editalo desde admin.html */\nwindow.CATALOGO = " + JSON.stringify(datos, null, 1) + ";\n";
+  }
+
+  // ============ Carga inicial ============
+  async function iniciar() {
+    datos = clonar(window.CATALOGO);
+    datos.config.github = datos.config.github || { owner: "", repo: "", branch: "main" };
+
+    if (gh().token) {
+      try {
+        const remoto = await leerCatalogoRemoto();
+        if (remoto) { datos = remoto.data; baseSha = remoto.sha; }
+      } catch (e) {
+        toast("⚠️ No se pudo leer la última versión desde GitHub: " + e.message, 5000);
+      }
+    }
+
+    // ¿Hay un borrador sin publicar?
+    const borrador = localStorage.getItem(CLAVE_BORRADOR);
+    if (borrador) {
+      const meta = JSON.parse(localStorage.getItem(CLAVE_META) || "{}");
+      const fecha = meta.fecha ? new Date(meta.fecha).toLocaleString("es-AR") : "";
+      if (confirm(`Tenés cambios sin publicar guardados en este navegador (${fecha}).\n\n¿Querés seguir con esos cambios?\n(Cancelar = descartarlos)`)) {
+        datos = JSON.parse(borrador);
+        if (meta.baseSha) baseSha = meta.baseSha;
+        sucio = true;
+      } else {
+        localStorage.removeItem(CLAVE_BORRADOR);
+        localStorage.removeItem(CLAVE_META);
+      }
+    }
+
+    llenarSelectCategorias();
+    renderLista();
+    renderCategorias();
+    llenarConfig();
+    llenarGithub();
+    actualizarEstado();
+  }
+
+  // ============ Tabs ============
+  $("#tabs").addEventListener("click", (e) => {
+    const b = e.target.closest(".tab");
+    if (!b) return;
+    $$(".tab").forEach((t) => t.classList.toggle("activa", t === b));
+    $$(".panel").forEach((p) => (p.hidden = p.id !== "tab-" + b.dataset.tab));
+  });
+
+  // ============ Lista de productos ============
+  function llenarSelectCategorias() {
+    const opciones = datos.categorias.map((c) => `<option value="${escapar(c.id)}">${c.icono} ${escapar(c.nombre)}</option>`).join("");
+    $("#f-cat").innerHTML = `<option value="">Todas las categorías</option>` + opciones;
+    $("#form-prod [name=categoria]").innerHTML = opciones;
+  }
+
+  function filtrados() {
+    const q = norm($("#f-buscar").value).split(/\s+/).filter(Boolean);
+    const cat = $("#f-cat").value;
+    const est = $("#f-estado").value;
+    return datos.productos.filter((p) => {
+      if (cat && p.categoria !== cat) return false;
+      if (est === "sinprecio" && !sinAlgunPrecio(p)) return false;
+      if (est === "sinimagen" && p.imagen) return false;
+      if (est === "ocultos" && p.visible !== false) return false;
+      if (est === "sinstock" && stockTotal(p) > 0) return false;
+      if (est === "destacados" && !p.destacado) return false;
+      if (q.length) {
+        const t = norm([p.nombre, p.descripcion, ...p.variantes.map((v) => v.modelo + " " + v.codigo)].join(" "));
+        if (!q.every((w) => t.includes(w))) return false;
+      }
+      return true;
+    });
+  }
+
+  function renderLista() {
+    const lista = filtrados();
+    $("#resumen").textContent = `${lista.length} de ${datos.productos.length} productos`;
+    $("#lista").innerHTML = lista.map((p) => {
+      const cat = datos.categorias.find((c) => c.id === p.categoria);
+      const st = stockTotal(p);
+      const vars = p.variantes.length > 1 ? `<small>${p.variantes.length} modelos</small>` : `<small>Cód. ${escapar(p.variantes[0]?.codigo || "—")}</small>`;
+      return `<tr data-id="${escapar(p.id)}" class="${p.visible === false ? "oculto" : ""}">
+        <td class="thumb" data-accion="editar">${p.imagen ? `<img src="${escapar(srcImagen(p.imagen))}" loading="lazy" alt="">` : `<span>${iconoCat(p.categoria)}</span>`}</td>
+        <td class="nom" data-accion="editar"><strong>${escapar(p.nombre)}</strong>${vars}
+          <small class="${st > 0 ? "" : "rojo"}">Stock: ${st}</small></td>
+        <td>${cat ? cat.icono + " " + escapar(cat.nombre) : "—"}</td>
+        <td>${(() => {
+          const pc = precioComun(p);
+          if (pc === undefined) {
+            const ps = p.variantes.map((v) => precioVar(p, v)).filter(Boolean);
+            return `<span class="varios" data-accion="editar" title="Cada modelo tiene su precio: editalo con ✏️">${ps.length ? fmtPrecio(Math.min(...ps)) + " – " + fmtPrecio(Math.max(...ps)) : "Varios"}</span>`;
+          }
+          return `<input class="precio-in" type="text" inputmode="decimal" value="${pc ? pc.toFixed(pc % 1 ? 2 : 0).replace(".", ",") : ""}" placeholder="Consultar">`;
+        })()}</td>
+        <td><input class="vis-in" type="checkbox" ${p.visible !== false ? "checked" : ""}></td>
+        <td><button class="b b--sec b--chico" data-accion="editar">✏️ Editar</button></td>
+      </tr>`;
+    }).join("");
+  }
+
+  ["#f-buscar", "#f-cat", "#f-estado"].forEach((s) => $(s).addEventListener("input", renderLista));
+
+  const productoDeFila = (el) => datos.productos.find((p) => p.id === el.closest("tr").dataset.id);
+
+  $("#lista").addEventListener("change", (e) => {
+    const p = productoDeFila(e.target);
+    if (e.target.matches(".precio-in")) {
+      ponerPrecioATodos(p, leerPrecio(e.target.value));
+      marcarCambio();
+    }
+    if (e.target.matches(".vis-in")) {
+      p.visible = e.target.checked;
+      e.target.closest("tr").classList.toggle("oculto", !p.visible);
+      marcarCambio();
+    }
+  });
+  // Enter en un precio pasa al siguiente
+  $("#lista").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && e.target.matches(".precio-in")) {
+      e.preventDefault();
+      const ins = $$(".precio-in");
+      const i = ins.indexOf(e.target);
+      e.target.blur();
+      if (ins[i + 1]) { ins[i + 1].focus(); ins[i + 1].select(); }
+    }
+  });
+  $("#lista").addEventListener("click", (e) => {
+    if (e.target.closest("[data-accion=editar]")) abrirModal(productoDeFila(e.target));
+  });
+
+  // ============ Modal producto ============
+  const modal = $("#modal");
+  const form = $("#form-prod");
+
+  function abrirModal(p, nuevo = false) {
+    editando = p;
+    $("#modal-titulo").textContent = nuevo ? "Nuevo producto" : "Editar producto";
+    form.nombre.value = p.nombre;
+    form.descripcion.value = p.descripcion || "";
+    form.categoria.value = p.categoria;
+    const pc = precioComun(p);
+    form.precio.value = pc ? pc.toFixed(pc % 1 ? 2 : 0).replace(".", ",") : "";
+    form.precio.placeholder = pc === undefined ? "Distinto por modelo (ver abajo)" : "Consultar";
+    form.precio.dataset.inicial = form.precio.value;
+    form.minimo.value = p.minimo || 1;
+    form.visible.checked = p.visible !== false;
+    form.destacado.checked = !!p.destacado;
+    imagenModal = p.imagen || "";
+    $("#img-url").value = /^https?:/.test(imagenModal) ? imagenModal : "";
+    renderImagenModal();
+    $("#variantes").innerHTML = "";
+    (p.variantes.length ? p.variantes.map((v) => ({ ...v, precio: precioVar(p, v) })) : [{ modelo: "", codigo: "", stock: 0, precio: null }]).forEach(agregarFilaVariante);
+    $("#btn-eliminar").hidden = nuevo;
+    modal.dataset.nuevo = nuevo ? "1" : "";
+    modal.showModal();
+  }
+
+  function renderImagenModal() {
+    $("#img-prev").innerHTML = imagenModal
+      ? `<img src="${escapar(srcImagen(imagenModal))}" alt="">`
+      : `<span>${iconoCat(form.categoria.value)}<br><small>Sin foto — clic acá y Ctrl+V para pegar</small></span>`;
+  }
+
+  function agregarFilaVariante(v) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td><input class="v-modelo" value="${escapar(v.modelo || "")}" placeholder="(único)"></td>
+      <td><input class="v-codigo" value="${escapar(v.codigo || "")}"></td>
+      <td><input class="v-precio" type="text" inputmode="decimal" value="${v.precio ? v.precio.toFixed(v.precio % 1 ? 2 : 0).replace(".", ",") : ""}" placeholder="Consultar"></td>
+      <td><input class="v-stock" type="number" value="${v.stock ?? 0}"></td>
+      <td><button type="button" class="x" title="Quitar">✕</button></td>`;
+    tr.querySelector(".x").onclick = () => tr.remove();
+    $("#variantes").appendChild(tr);
+  }
+  $("#btn-add-var").onclick = () => agregarFilaVariante({ modelo: "", codigo: "", stock: 0, precio: leerPrecio(form.precio.value) });
+  // Cambiar el precio general lo copia a todos los modelos
+  form.precio.addEventListener("input", () => {
+    $$("#variantes .v-precio").forEach((i) => (i.value = form.precio.value));
+  });
+
+  const cerrarModal = () => modal.close();
+  $("#modal-cerrar").onclick = cerrarModal;
+  $("#btn-cancelar").onclick = cerrarModal;
+  form.categoria.addEventListener("change", () => !imagenModal && renderImagenModal());
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const variantes = $$("#variantes tr").map((tr) => ({
+      modelo: $(".v-modelo", tr).value.trim(),
+      codigo: $(".v-codigo", tr).value.trim(),
+      stock: parseInt($(".v-stock", tr).value, 10) || 0,
+      precio: leerPrecio($(".v-precio", tr).value),
+    })).filter((v) => v.codigo || v.modelo);
+    if (!variantes.length) { alert("Agregá al menos un modelo/código."); return; }
+    // Códigos repetidos en otros productos
+    const otros = new Set(datos.productos.filter((p) => p !== editando).flatMap((p) => p.variantes.map((v) => v.codigo)).filter(Boolean));
+    const rep = variantes.find((v) => v.codigo && otros.has(v.codigo));
+    if (rep && !confirm(`El código ${rep.codigo} ya está en otro producto. ¿Guardar igual?`)) return;
+
+    const p = editando;
+    p.nombre = form.nombre.value.trim();
+    p.descripcion = form.descripcion.value.trim();
+    p.categoria = form.categoria.value;
+    delete p.precio;
+    p.minimo = Math.max(1, parseInt(form.minimo.value, 10) || 1);
+    p.visible = form.visible.checked;
+    p.destacado = form.destacado.checked;
+    p.imagen = imagenModal;
+    p.variantes = variantes;
+    if (modal.dataset.nuevo) datos.productos.unshift(p);
+    marcarCambio();
+    renderLista();
+    modal.close();
+    toast("✔ Guardado (recordá Publicar)");
+  });
+
+  $("#btn-eliminar").onclick = () => {
+    if (!confirm(`¿Eliminar "${editando.nombre}"? (si solo querés esconderlo, destildá "Visible")`)) return;
+    datos.productos = datos.productos.filter((p) => p !== editando);
+    marcarCambio();
+    renderLista();
+    modal.close();
+  };
+
+  $("#btn-nuevo").onclick = () => {
+    const base = "nuevo-producto";
+    let id = base, i = 2;
+    while (datos.productos.some((p) => p.id === id)) id = base + "-" + i++;
+    abrirModal({ id, nombre: "", descripcion: "", categoria: $("#f-cat").value || datos.categorias[0].id, minimo: 1, imagen: "", visible: true, destacado: false, variantes: [] }, true);
+  };
+
+  // ----- Imágenes -----
+  $("#img-buscar").onclick = () => {
+    const q = form.nombre.value || editando.nombre;
+    window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(q), "_blank", "noopener");
+  };
+  $("#img-quitar").onclick = () => { imagenModal = ""; $("#img-url").value = ""; renderImagenModal(); };
+  $("#img-url").addEventListener("change", async (e) => {
+    const url = e.target.value.trim();
+    if (!url) return;
+    // Intentar descargarla para guardarla en la web (si el sitio lo permite)
+    try {
+      const r = await fetch(url, { mode: "cors" });
+      if (!r.ok) throw new Error();
+      const blob = await r.blob();
+      if (!blob.type.startsWith("image/")) throw new Error();
+      await usarArchivoImagen(blob);
+    } catch (err) {
+      imagenModal = url;
+      renderImagenModal();
+      toast("Se usará el link directo. Si la foto deja de verse, mejor subila desde tu compu.", 4000);
+    }
+  });
+  $("#img-archivo").addEventListener("change", (e) => e.target.files[0] && usarArchivoImagen(e.target.files[0]));
+  modal.addEventListener("paste", (e) => {
+    const item = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith("image/"));
+    if (item) { e.preventDefault(); usarArchivoImagen(item.getAsFile()); }
+  });
+  $("#img-prev").addEventListener("dragover", (e) => e.preventDefault());
+  $("#img-prev").addEventListener("drop", (e) => {
+    e.preventDefault();
+    const f = [...e.dataTransfer.files].find((x) => x.type.startsWith("image/"));
+    if (f) usarArchivoImagen(f);
+  });
+
+  function achicarImagen(blob, max = 800) {
+    return new Promise((ok, mal) => {
+      const img = new Image();
+      img.onload = () => {
+        const esc = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement("canvas");
+        c.width = Math.round(img.width * esc);
+        c.height = Math.round(img.height * esc);
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src);
+        ok(c.toDataURL("image/jpeg", 0.85));
+      };
+      img.onerror = () => mal(new Error("No se pudo leer la imagen"));
+      img.src = URL.createObjectURL(blob);
+    });
+  }
+
+  async function usarArchivoImagen(blob) {
+    try {
+      $("#img-prev").innerHTML = "<span>⏳ Procesando…</span>";
+      const dataUrl = await achicarImagen(blob);
+      const { token } = gh();
+      if (token) {
+        const ruta = `${RUTA_IMAGENES}${U.slug(form.nombre.value || editando.id)}-${Date.now().toString(36)}.jpg`;
+        $("#img-prev").innerHTML = "<span>⏳ Subiendo foto…</span>";
+        await subirArchivo(ruta, dataUrl.split(",")[1], `Foto: ${form.nombre.value || editando.id}`);
+        imagenesLocales[ruta] = dataUrl;
+        imagenModal = ruta;
+        toast("✔ Foto subida");
+      } else {
+        imagenModal = dataUrl; // queda dentro del catálogo
+        toast("Foto agregada. (Conectá GitHub en 'Conexión' para que se guarde como archivo)", 4000);
+      }
+      $("#img-url").value = "";
+      renderImagenModal();
+    } catch (err) {
+      alert("No se pudo usar la imagen: " + err.message);
+      renderImagenModal();
+    }
+  }
+
+  // ============ Ajuste masivo de precios ============
+  $("#btn-ajuste").onclick = () => $("#modal-ajuste").showModal();
+  $("#form-ajuste").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const pct = parseFloat(f.pct.value);
+    const red = parseInt(f.redondeo.value, 10);
+    if (!pct) return;
+    const lista = (f.alcance.value === "todos" ? datos.productos : filtrados()).filter((p) => p.variantes.some((v) => precioVar(p, v)));
+    if (!confirm(`Se van a modificar los precios de ${lista.length} productos un ${pct}%. ¿Continuar?`)) return;
+    lista.forEach((p) => {
+      p.variantes.forEach((v) => {
+        const pr = precioVar(p, v);
+        v.precio = pr ? Math.max(red === 1 ? 0.01 : red, red === 1 ? redondear2(pr * (1 + pct / 100)) : Math.round((pr * (1 + pct / 100)) / red) * red) : null;
+      });
+      delete p.precio;
+    });
+    marcarCambio();
+    renderLista();
+    $("#modal-ajuste").close();
+    toast(`✔ ${lista.length} precios actualizados`);
+  });
+
+  // ============ Categorías ============
+  function renderCategorias() {
+    const conteo = {};
+    datos.productos.forEach((p) => (conteo[p.categoria] = (conteo[p.categoria] || 0) + 1));
+    $("#lista-cats").innerHTML = datos.categorias.map((c, i) => `
+      <div class="cat-fila" data-i="${i}">
+        <input class="c-icono" value="${escapar(c.icono)}" maxlength="4">
+        <input class="c-nombre" value="${escapar(c.nombre)}">
+        <span class="c-n">${conteo[c.id] || 0} productos</span>
+        <button class="b b--sec b--chico" data-acc="up" ${i === 0 ? "disabled" : ""}>▲</button>
+        <button class="b b--sec b--chico" data-acc="down" ${i === datos.categorias.length - 1 ? "disabled" : ""}>▼</button>
+        <button class="b b--peligro b--chico" data-acc="del">✕</button>
+      </div>`).join("");
+  }
+  $("#lista-cats").addEventListener("change", (e) => {
+    const i = +e.target.closest(".cat-fila").dataset.i;
+    const c = datos.categorias[i];
+    if (e.target.matches(".c-icono")) c.icono = e.target.value.trim() || "📦";
+    if (e.target.matches(".c-nombre")) c.nombre = e.target.value.trim() || c.nombre;
+    marcarCambio(); llenarSelectCategorias(); renderLista();
+  });
+  $("#lista-cats").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-acc]");
+    if (!b) return;
+    const i = +b.closest(".cat-fila").dataset.i;
+    const cs = datos.categorias;
+    if (b.dataset.acc === "up") [cs[i - 1], cs[i]] = [cs[i], cs[i - 1]];
+    if (b.dataset.acc === "down") [cs[i + 1], cs[i]] = [cs[i], cs[i + 1]];
+    if (b.dataset.acc === "del") {
+      const n = datos.productos.filter((p) => p.categoria === cs[i].id).length;
+      if (n) { alert(`Esta categoría tiene ${n} productos. Movelos a otra antes de borrarla.`); return; }
+      if (!confirm(`¿Borrar la categoría "${cs[i].nombre}"?`)) return;
+      cs.splice(i, 1);
+    }
+    marcarCambio(); renderCategorias(); llenarSelectCategorias(); renderLista();
+  });
+  $("#btn-nueva-cat").onclick = () => {
+    const nombre = prompt("Nombre de la nueva categoría:");
+    if (!nombre) return;
+    let id = U.slug(nombre) || "categoria", i = 2;
+    while (datos.categorias.some((c) => c.id === id)) id = U.slug(nombre) + "-" + i++;
+    datos.categorias.push({ id, nombre, icono: "📦" });
+    marcarCambio(); renderCategorias(); llenarSelectCategorias();
+  };
+
+  // ============ Config ============
+  function llenarConfig() {
+    const f = $("#form-config"), c = datos.config;
+    ["nombreEmpresa", "eslogan", "whatsapp", "direccion", "horario", "instagram", "compraMinima"].forEach((k) => (f[k].value = c[k] ?? ""));
+    f.mostrarStock.checked = !!c.mostrarStock;
+  }
+  $("#form-config").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target, c = datos.config;
+    ["nombreEmpresa", "eslogan", "direccion", "horario", "instagram"].forEach((k) => (c[k] = f[k].value.trim()));
+    c.whatsapp = f.whatsapp.value.replace(/\D/g, "");
+    if (c.whatsapp.length === 10) c.whatsapp = "549" + c.whatsapp; // número argentino sin código de país
+    f.whatsapp.value = c.whatsapp;
+    c.compraMinima = Math.max(0, parseFloat(f.compraMinima.value) || 0);
+    c.mostrarStock = f.mostrarStock.checked;
+    marcarCambio();
+    toast("✔ Datos guardados (recordá Publicar)");
+  });
+
+  // ============ Conexión GitHub ============
+  function llenarGithub() {
+    const f = $("#form-github"), g = gh();
+    f.owner.value = g.owner || ""; f.repo.value = g.repo || ""; f.branch.value = g.branch || "main";
+    f.token.value = "";
+    f.token.placeholder = g.token ? "•••••••• (guardado)" : "github_pat_…";
+    $("#gh-estado").textContent = g.token ? "🔑 Token guardado en este navegador." : "Sin token: podés editar, pero para publicar hay que conectarse.";
+  }
+  $("#form-github").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    const nuevo = { owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || "main" };
+    const cambio = JSON.stringify(nuevo) !== JSON.stringify(datos.config.github);
+    datos.config.github = nuevo;
+    if (f.token.value.trim()) localStorage.setItem(CLAVE_TOKEN, f.token.value.trim());
+    if (cambio) marcarCambio();
+    $("#gh-estado").textContent = "Probando…";
+    try {
+      const r = await ghApi("");
+      const repo = await r.json();
+      if (!repo.permissions || !repo.permissions.push) throw new Error("el token no tiene permiso de escritura (Contents: Read and write)");
+      baseSha = await shaDe(RUTA_CATALOGO);
+      $("#gh-estado").textContent = `✅ Conectado a ${repo.full_name}. Ya podés publicar.`;
+    } catch (err) {
+      $("#gh-estado").textContent = "❌ No se pudo conectar: " + err.message;
+    }
+    llenarGithub_soloPlaceholder();
+  });
+  function llenarGithub_soloPlaceholder() {
+    const f = $("#form-github");
+    f.token.value = "";
+    f.token.placeholder = gh().token ? "•••••••• (guardado)" : "github_pat_…";
+  }
+  $("#btn-olvidar").onclick = () => { localStorage.removeItem(CLAVE_TOKEN); llenarGithub(); toast("Token borrado de este navegador"); };
+
+  // ============ Publicar / descargar / descartar ============
+  $("#btn-publicar").onclick = async () => {
+    const { token } = gh();
+    if (!token) {
+      alert("Para publicar primero conectate a GitHub en la pestaña 'Conexión'.\n\nTambién podés descargar el archivo desde ahí.");
+      $('[data-tab="github"]').click();
+      return;
+    }
+    const b = $("#btn-publicar");
+    b.disabled = true; b.textContent = "⏳ Publicando…";
+    try {
+      const shaActual = await shaDe(RUTA_CATALOGO);
+      if (baseSha && shaActual && shaActual !== baseSha &&
+          !confirm("Alguien publicó cambios desde otro lado mientras editabas. Si seguís, se reemplazan por los tuyos. ¿Publicar igual?")) {
+        throw new Error("cancelado");
+      }
+      // Fotos que quedaron dentro del catálogo (cargadas sin conexión): subirlas como archivo
+      for (const p of datos.productos) {
+        if (p.imagen && p.imagen.startsWith("data:image")) {
+          const ruta = `${RUTA_IMAGENES}${U.slug(p.nombre || p.id)}-${Date.now().toString(36)}.jpg`;
+          await subirArchivo(ruta, p.imagen.split(",")[1], `Foto: ${p.nombre}`);
+          imagenesLocales[ruta] = p.imagen;
+          p.imagen = ruta;
+        }
+      }
+      datos.actualizado = new Date().toISOString();
+      baseSha = await subirArchivo(RUTA_CATALOGO, aBase64(textoCatalogo()), "Actualización del catálogo desde el panel", shaActual);
+      sucio = false;
+      localStorage.removeItem(CLAVE_BORRADOR);
+      localStorage.removeItem(CLAVE_META);
+      renderLista();
+      toast("🚀 ¡Publicado! La web se actualiza en 1 o 2 minutos.", 5000);
+    } catch (err) {
+      if (err.message !== "cancelado") alert("No se pudo publicar: " + err.message);
+    } finally {
+      b.textContent = "🚀 Publicar cambios";
+      actualizarEstado();
+    }
+  };
+
+  $("#btn-descargar").onclick = () => {
+    const blob = new Blob([textoCatalogo()], { type: "text/javascript" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "catalogo.js";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+
+  $("#btn-descartar").onclick = () => {
+    if (!confirm("¿Descartar todos los cambios que no publicaste?")) return;
+    localStorage.removeItem(CLAVE_BORRADOR);
+    localStorage.removeItem(CLAVE_META);
+    sucio = false;
+    location.reload();
+  };
+
+  $("#btn-preview").addEventListener("click", () => {
+    try { localStorage.setItem(CLAVE_BORRADOR, JSON.stringify(datos)); } catch (e) { /* */ }
+  });
+
+  // ============ Importar Excel ============
+  function cargarSheetJS() {
+    if (window.XLSX) return Promise.resolve();
+    return new Promise((ok, mal) => {
+      const s = document.createElement("script");
+      s.src = "https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js";
+      s.onload = ok;
+      s.onerror = () => mal(new Error("No se pudo cargar el lector de Excel (¿sin internet?)"));
+      document.head.appendChild(s);
+    });
+  }
+
+  $("#archivo-excel").addEventListener("change", async (e) => {
+    const archivo = e.target.files[0];
+    if (!archivo) return;
+    const out = $("#imp-resultado");
+    out.innerHTML = "⏳ Leyendo Excel…";
+    try {
+      await cargarSheetJS();
+      const wb = window.XLSX.read(await archivo.arrayBuffer());
+      const hoja = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: null, raw: true });
+      const filas = U.leerFilasCaddis(hoja);
+      const plan = planificarImportacion(filas, $("#imp-cero").checked, $("#imp-precios").checked);
+      out.innerHTML = `<div class="imp-plan">
+        <p><b>${filas.length}</b> filas leídas.</p>
+        <ul>
+          <li>🔄 Stock actualizado: <b>${plan.stockCambiado}</b> códigos</li>
+          <li>💲 Precios actualizados: <b>${plan.preciosCambiados}</b> códigos</li>
+          <li>➕ Productos nuevos: <b>${plan.nuevos.length}</b> ${plan.variantesNuevas ? `(+ ${plan.variantesNuevas} modelos agregados a fundas existentes)` : ""}</li>
+          <li>🚫 Quedan sin stock (no se muestran): <b>${plan.sinStock}</b> códigos</li>
+        </ul>
+        ${plan.nuevos.length ? `<details><summary>Ver nuevos</summary><ul>${plan.nuevos.slice(0, 200).map((p) => `<li>${escapar(p.nombre)}</li>`).join("")}</ul></details>` : ""}
+        <button class="b b--pri" id="imp-aplicar">Aplicar cambios</button></div>`;
+      $("#imp-aplicar").onclick = () => {
+        plan.aplicar();
+        marcarCambio();
+        renderLista(); renderCategorias();
+        out.innerHTML = "✅ Importación aplicada. Revisá los productos nuevos (filtrá por 'Sin precio') y después tocá <b>Publicar</b>.";
+        e.target.value = "";
+      };
+    } catch (err) {
+      out.innerHTML = "❌ " + escapar(err.message);
+    }
+  });
+
+  function planificarImportacion(filas, ponerCero, actualizarPrecios) {
+    const tieneStock = filas.some((f) => f.stock != null);
+    const tienePrecio = actualizarPrecios && filas.some((f) => f.tienePrecio);
+    const porCodigo = new Map(filas.map((f) => [f.codigo, f]));
+    const cambios = [];
+    let stockCambiado = 0, preciosCambiados = 0, sinStock = 0;
+    const existentes = new Set();
+
+    for (const p of datos.productos) {
+      for (const v of p.variantes) {
+        existentes.add(v.codigo);
+        const f = porCodigo.get(v.codigo);
+        if (tieneStock) {
+          const nuevo = f ? f.stock : (ponerCero ? 0 : v.stock);
+          if (nuevo !== v.stock) { stockCambiado++; cambios.push(() => (v.stock = nuevo)); }
+          if (!(nuevo > 0)) sinStock++;
+        }
+        if (tienePrecio && f) {
+          const actual = precioVar(p, v);
+          if (f.precio !== actual) { preciosCambiados++; cambios.push(() => (v.precio = f.precio)); }
+          else if (v.precio == null && p.precio != null) cambios.push(() => (v.precio = f.precio));
+        }
+      }
+      if (tienePrecio) cambios.push(() => {
+        p.variantes.forEach((v) => { if (v.precio === undefined) v.precio = p.precio ?? null; });
+        delete p.precio;
+      });
+    }
+
+    // Productos nuevos: solo si el Excel trae stock (un Excel de precios no agrega artículos)
+    const nuevasFilas = tieneStock ? filas.filter((f) => !existentes.has(f.codigo) && f.stock > 0 && f.nombre) : [];
+    const porNombre = new Map(datos.productos.map((p) => [norm(p.nombre), p]));
+    const sueltas = [];
+    let variantesNuevas = 0;
+    for (const f of nuevasFilas) {
+      const sep = U.categorizar(f.nombre) === "fundas" ? U.separarModelo(U.limpiarTexto(f.nombre)) : null;
+      const grupo = sep && porNombre.get(norm(U.nombreBonito(sep.diseno)));
+      if (grupo && grupo.variantes.length > 1) {
+        variantesNuevas++;
+        const modelo = U.modeloBonito(sep.modelo);
+        cambios.push(() => grupo.variantes.push({ codigo: f.codigo, modelo, stock: f.stock, precio: f.precio ?? null }));
+      } else sueltas.push({ ...f, precio: f.precio ?? null });
+    }
+    const nuevos = U.armarProductos(sueltas);
+    const ids = new Set(datos.productos.map((p) => p.id));
+    nuevos.forEach((p) => {
+      let id = p.id, i = 2;
+      while (ids.has(id)) id = p.id + "-" + i++;
+      p.id = id; ids.add(id);
+      if (!datos.categorias.some((c) => c.id === p.categoria)) {
+        const base = U.CATEGORIAS_BASE.find((c) => c.id === p.categoria);
+        if (base) cambios.push(() => datos.categorias.some((c) => c.id === base.id) || datos.categorias.push({ ...base }));
+      }
+    });
+
+    return {
+      stockCambiado, preciosCambiados, sinStock, nuevos, variantesNuevas,
+      aplicar() {
+        cambios.forEach((fn) => fn());
+        datos.productos.push(...nuevos);
+      },
+    };
+  }
+
+  iniciar();
+})();

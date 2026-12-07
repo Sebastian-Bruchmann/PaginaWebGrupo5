@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel de edición</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="barra">
+  <div class="barra__izq">
+    <strong>⚙️ Panel de edición</strong>
+    <span class="estado" id="estado">Cargando…</span>
+  </div>
+  <div class="barra__der">
+    <a class="b b--sec" href="index.html?preview" target="_blank" id="btn-preview">👁️ Vista previa</a>
+    <button class="b b--sec" id="btn-descartar" title="Descartar cambios no publicados">↩️ Descartar</button>
+    <button class="b b--pri" id="btn-publicar">🚀 Publicar cambios</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button class="tab activa" data-tab="productos">📦 Productos</button>
+  <button class="tab" data-tab="categorias">🗂️ Categorías</button>
+  <button class="tab" data-tab="config">🏢 Datos de la empresa</button>
+  <button class="tab" data-tab="importar">📥 Importar Excel</button>
+  <button class="tab" data-tab="github">🔑 Conexión</button>
+</nav>
+
+<main class="cont">
+
+  <!-- ===== PRODUCTOS ===== -->
+  <section class="panel" id="tab-productos">
+    <div class="toolbar">
+      <input type="search" id="f-buscar" placeholder="Buscar por nombre, modelo o código…">
+      <select id="f-cat"></select>
+      <select id="f-estado">
+        <option value="">Todos</option>
+        <option value="sinprecio">Sin precio</option>
+        <option value="sinimagen">Sin foto</option>
+        <option value="ocultos">Ocultos</option>
+        <option value="sinstock">Sin stock</option>
+        <option value="destacados">Destacados</option>
+      </select>
+      <button class="b b--sec" id="btn-ajuste">％ Ajustar precios</button>
+      <button class="b b--pri" id="btn-nuevo">＋ Nuevo producto</button>
+    </div>
+    <p class="resumen" id="resumen"></p>
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead>
+          <tr><th></th><th>Producto</th><th>Categoría</th><th>Precio c/u</th><th>Visible</th><th></th></tr>
+        </thead>
+        <tbody id="lista"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORÍAS ===== -->
+  <section class="panel" id="tab-categorias" hidden>
+    <p class="ayuda">Cambiá el nombre, el ícono (un emoji) o el orden en que aparecen en la web.</p>
+    <div id="lista-cats"></div>
+    <button class="b b--sec" id="btn-nueva-cat">＋ Nueva categoría</button>
+  </section>
+
+  <!-- ===== CONFIG ===== -->
+  <section class="panel" id="tab-config" hidden>
+    <form class="form" id="form-config">
+      <label>Nombre de la empresa <input name="nombreEmpresa" required></label>
+      <label>Eslogan <input name="eslogan"></label>
+      <label>WhatsApp (con código de país, solo números: 549 + área + número)
+        <input name="whatsapp" inputmode="numeric" placeholder="5493513111191" required></label>
+      <label>Dirección <input name="direccion"></label>
+      <label>Horario <input name="horario"></label>
+      <label>Instagram (link completo) <input name="instagram" placeholder="https://instagram.com/…"></label>
+      <label>Compra mínima total en $ (0 = sin mínimo) <input name="compraMinima" type="number" min="0"></label>
+      <label class="check"><input type="checkbox" name="mostrarStock"> Mostrar cantidad de stock a los clientes</label>
+      <button class="b b--pri" type="submit">Guardar datos</button>
+    </form>
+  </section>
+
+  <!-- ===== IMPORTAR ===== -->
+  <section class="panel" id="tab-importar" hidden>
+    <div class="card">
+      <h3>Actualizar desde el Excel de Caddis</h3>
+      <p class="ayuda">Subí el Excel con las columnas <b>Codigo</b>, <b>Stock Caddis</b> y <b>Articulo</b>
+        (opcional: <b>Precio</b> / <b>Precio Venta</b>). También sirve un Excel solo de precios (Codigo + Precio Venta). Se actualiza el stock de cada código, los artículos nuevos con stock se agregan
+        y los que tienen stock 0 dejan de mostrarse. <b>No se pierden</b> las fotos, precios ni descripciones que ya cargaste.</p>
+      <input type="file" id="archivo-excel" accept=".xlsx,.xls,.csv">
+      <label class="check"><input type="checkbox" id="imp-cero" checked> Poner stock 0 a los códigos que no están en el Excel</label>
+      <label class="check"><input type="checkbox" id="imp-precios" checked> Si el Excel tiene columna "Precio", actualizar precios</label>
+      <div id="imp-resultado"></div>
+    </div>
+  </section>
+
+  <!-- ===== GITHUB ===== -->
+  <section class="panel" id="tab-github" hidden>
+    <div class="card">
+      <h3>Conexión para publicar</h3>
+      <p class="ayuda">La web se guarda en GitHub. Para que el botón <b>Publicar</b> funcione, pegá un
+        <i>token</i> de acceso una sola vez (queda guardado solo en este navegador). Cómo crearlo:</p>
+      <ol class="ayuda">
+        <li>Entrá a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens → Generate new token</a>.</li>
+        <li>En <b>Repository access</b> elegí <i>Only select repositories</i> y marcá el repositorio de la web.</li>
+        <li>En <b>Permissions → Repository permissions → Contents</b> elegí <i>Read and write</i>.</li>
+        <li>Generá el token, copialo y pegalo acá abajo.</li>
+      </ol>
+      <form class="form" id="form-github">
+        <label>Usuario / organización de GitHub <input name="owner" required></label>
+        <label>Repositorio <input name="repo" required></label>
+        <label>Rama publicada <input name="branch" required></label>
+        <label>Token <input name="token" type="password" autocomplete="off" placeholder="github_pat_…"></label>
+        <div class="fila">
+          <button class="b b--pri" type="submit">Guardar y probar</button>
+          <button class="b b--sec" type="button" id="btn-olvidar">Olvidar token</button>
+        </div>
+      </form>
+      <p id="gh-estado"></p>
+      <hr>
+      <p class="ayuda">¿Sin GitHub? Podés <button class="b b--sec" id="btn-descargar">⬇️ Descargar catalogo.js</button>
+        y reemplazar el archivo <code>data/catalogo.js</code> de la web a mano.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ===== MODAL EDITAR PRODUCTO ===== -->
+<dialog id="modal" class="modal">
+  <form method="dialog" id="form-prod">
+    <div class="modal__head">
+      <h2 id="modal-titulo">Editar producto</h2>
+      <button type="button" class="x" id="modal-cerrar">✕</button>
+    </div>
+    <div class="modal__body">
+      <div class="img-editor">
+        <div class="img-prev" id="img-prev" tabindex="0" title="Hacé clic acá y pegá una imagen con Ctrl+V"></div>
+        <div class="img-acciones">
+          <button type="button" class="b b--sec" id="img-buscar">🔍 Buscar foto en Google</button>
+          <label class="b b--sec">📁 Subir foto<input type="file" accept="image/*" id="img-archivo" hidden></label>
+          <button type="button" class="b b--sec" id="img-quitar">🗑️ Quitar</button>
+          <input id="img-url" placeholder="…o pegá el link de una imagen">
+          <small class="ayuda">Tip: en Google Imágenes hacé clic derecho → <b>Copiar imagen</b>, volvé acá y apretá <b>Ctrl+V</b>.</small>
+        </div>
+      </div>
+      <label>Nombre <input name="nombre" required></label>
+      <label>Descripción breve <textarea name="descripcion" rows="2"></textarea></label>
+      <div class="fila">
+        <label>Categoría <select name="categoria"></select></label>
+        <label>Precio por unidad ($) — para todos los modelos <input name="precio" type="text" inputmode="decimal" placeholder="Consultar"></label>
+        <label>Cantidad mínima <input name="minimo" type="number" min="1" step="1"></label>
+      </div>
+      <div class="fila">
+        <label class="check"><input type="checkbox" name="visible"> Visible en la web</label>
+        <label class="check"><input type="checkbox" name="destacado"> ⭐ Destacado (aparece primero)</label>
+      </div>
+      <h4>Modelos / variantes <small>(si tiene uno solo, dejá "Modelo" vacío)</small></h4>
+      <table class="tabla tabla--var">
+        <thead><tr><th>Modelo</th><th>Código</th><th>Precio</th><th>Stock</th><th></th></tr></thead>
+        <tbody id="variantes"></tbody>
+      </table>
+      <button type="button" class="b b--sec" id="btn-add-var">＋ Agregar modelo</button>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="b b--peligro" id="btn-eliminar">Eliminar producto</button>
+      <span class="flex1"></span>
+      <button type="button" class="b b--sec" id="btn-cancelar">Cancelar</button>
+      <button type="submit" class="b b--pri">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ===== MODAL AJUSTE DE PRECIOS ===== -->
+<dialog id="modal-ajuste" class="modal modal--chico">
+  <form method="dialog" id="form-ajuste">
+    <div class="modal__head"><h2>Ajustar precios</h2></div>
+    <div class="modal__body">
+      <label>Porcentaje (usá negativo para bajar) <input name="pct" type="number" step="0.1" value="10" required></label>
+      <label>Aplicar a
+        <select name="alcance">
+          <option value="filtrados">Los productos filtrados ahora en la lista</option>
+          <option value="todos">Todos los productos</option>
+        </select>
+      </label>
+      <label>Redondear a
+        <select name="redondeo">
+          <option value="1">Sin redondeo</option>
+          <option value="10">$10</option>
+          <option value="50" selected>$50</option>
+          <option value="100">$100</option>
+        </select>
+      </label>
+      <p class="ayuda">Los productos sin precio no se modifican.</p>
+    </div>
+    <div class="modal__foot">
+      <span class="flex1"></span>
+      <button type="button" class="b b--sec" onclick="this.closest('dialog').close()">Cancelar</button>
+      <button type="submit" class="b b--pri">Aplicar</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script src="data/catalogo.js"></script>
+<script src="js/catalogo-utils.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
