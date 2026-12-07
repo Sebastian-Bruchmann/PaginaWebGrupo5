@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="liviano">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -59,6 +59,7 @@
         <option value="sinstock">Sin stock</option>
         <option value="destacados">Destacados</option>
       </select>
+      <button class="b b--sec" id="btn-fotos">📸 Cargar fotos rápido</button>
       <button class="b b--sec" id="btn-ajuste">％ Ajustar precios</button>
       <button class="b b--pri" id="btn-nuevo">＋ Nuevo producto</button>
     </div>
@@ -213,6 +214,39 @@
       <button type="submit" class="b b--pri">Aplicar</button>
     </div>
   </form>
+</dialog>
+
+<!-- ===== MODO FOTOS RÁPIDO ===== -->
+<dialog id="modal-fotos" class="modal">
+  <div class="fotos">
+    <div class="modal__head">
+      <h2>📸 Cargar fotos rápido <small id="fotos-prog"></small></h2>
+      <button type="button" class="x" id="fotos-cerrar">✕</button>
+    </div>
+    <div class="fotos__barra"><span id="fotos-barra"></span></div>
+    <div class="modal__body fotos__body">
+      <div class="fotos__info">
+        <span class="fotos__cat" id="fotos-cat"></span>
+        <h3 id="fotos-nombre"></h3>
+        <p class="fotos__cod" id="fotos-cod"></p>
+        <button type="button" class="b b--pri" id="fotos-buscar">🔍 Buscar este producto en Google</button>
+        <ol class="ayuda">
+          <li>Tocá <b>Buscar</b> (se abre en otra pestaña).</li>
+          <li>En la foto que te guste: clic derecho → <b>Copiar imagen</b>.</li>
+          <li>Volvé acá y apretá <b>Ctrl+V</b>. Se guarda y pasa al siguiente solo.</li>
+        </ol>
+      </div>
+      <div class="fotos__zona" id="fotos-zona" tabindex="0">
+        <span>📋<br>Pegá la foto acá<br><small>Ctrl+V · o arrastrala · o tocá para elegir un archivo</small></span>
+      </div>
+      <input type="file" accept="image/*" id="fotos-archivo" hidden>
+    </div>
+    <div class="modal__foot">
+      <button type="button" class="b b--sec" id="fotos-ant">← Anterior</button>
+      <span class="flex1"></span>
+      <button type="button" class="b b--sec" id="fotos-saltar">Saltar →</button>
+    </div>
+  </div>
 </dialog>
 
 <div class="toast glass" id="toast"></div>

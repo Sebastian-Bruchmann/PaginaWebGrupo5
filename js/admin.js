@@ -253,10 +253,15 @@
     });
   }
 
-  function renderLista() {
+  // La lista se dibuja de a partes (más fluido): 60 filas y se agregan más al bajar
+  const FILAS = 60;
+  let filasVisibles = FILAS;
+  function renderLista(reiniciar) {
+    if (reiniciar === true) filasVisibles = FILAS;
     const lista = filtrados();
     $("#resumen").textContent = `${lista.length} de ${datos.productos.length} productos`;
-    $("#lista").innerHTML = lista.map((p) => {
+    const resto = lista.length - filasVisibles;
+    $("#lista").innerHTML = lista.slice(0, filasVisibles).map((p) => {
       const cat = datos.categorias.find((c) => c.id === p.categoria);
       const st = stockTotal(p);
       const vars = p.variantes.length > 1 ? `<small>${p.variantes.length} modelos</small>` : `<small>Cód. ${escapar(p.variantes[0]?.codigo || "—")}</small>`;
@@ -276,10 +281,26 @@
         <td><input class="vis-in" type="checkbox" ${p.visible !== false ? "checked" : ""}></td>
         <td><button class="b b--sec b--chico" data-accion="editar">✏️ Editar</button></td>
       </tr>`;
-    }).join("");
+    }).join("") + (resto > 0
+      ? `<tr class="fila-mas"><td colspan="6"><button class="b b--sec" data-accion="mas-filas">Mostrar ${Math.min(resto, FILAS)} más (quedan ${resto})</button></td></tr>`
+      : "");
+    const mas = $("#lista .fila-mas");
+    if (mas && observadorFilas) observadorFilas.observe(mas);
   }
+  function masFilas() {
+    filasVisibles += FILAS;
+    const y = window.scrollY;
+    renderLista();
+    window.scrollTo(0, y);
+  }
+  // Al llegar al final de la lista se cargan más filas solas
+  const observadorFilas = "IntersectionObserver" in window
+    ? new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { observadorFilas.disconnect(); masFilas(); } }, { rootMargin: "300px" })
+    : null;
 
-  ["#f-buscar", "#f-cat", "#f-estado"].forEach((s) => $(s).addEventListener("input", renderLista));
+  let tFiltro;
+  $("#f-buscar").addEventListener("input", () => { clearTimeout(tFiltro); tFiltro = setTimeout(() => renderLista(true), 180); });
+  ["#f-cat", "#f-estado"].forEach((s) => $(s).addEventListener("input", () => renderLista(true)));
 
   const productoDeFila = (el) => datos.productos.find((p) => p.id === el.closest("tr").dataset.id);
 
@@ -306,6 +327,7 @@
     }
   });
   $("#lista").addEventListener("click", (e) => {
+    if (e.target.closest("[data-accion=mas-filas]")) { observadorFilas && observadorFilas.disconnect(); masFilas(); return; }
     if (e.target.closest("[data-accion=editar]")) abrirModal(productoDeFila(e.target));
   });
 
@@ -486,6 +508,94 @@
       renderImagenModal();
     }
   }
+
+  // ============ Modo fotos rápido ============
+  // Recorre los productos sin foto (con los filtros actuales) para pegarles una imagen uno tras otro.
+  const mf = $("#modal-fotos");
+  let colaFotos = [], posFoto = 0, guardandoFoto = false;
+
+  async function guardarFoto(p, blob) {
+    const dataUrl = await achicarImagen(blob);
+    const { token } = gh();
+    if (token) {
+      const ruta = `${RUTA_IMAGENES}${U.slug(p.nombre || p.id)}-${Date.now().toString(36)}.jpg`;
+      await subirArchivo(ruta, dataUrl.split(",")[1], `Foto: ${p.nombre}`);
+      imagenesLocales[ruta] = dataUrl;
+      p.imagen = ruta;
+    } else {
+      p.imagen = dataUrl;
+    }
+    marcarCambio();
+    return dataUrl;
+  }
+
+  function mostrarFoto() {
+    if (posFoto >= colaFotos.length) {
+      mf.close();
+      renderLista();
+      avisar(colaFotos.length ? "🎉 ¡Listo! Recorriste todos los productos sin foto." : "Todos los productos de la lista ya tienen foto.");
+      return;
+    }
+    const p = colaFotos[posFoto];
+    const cat = datos.categorias.find((c) => c.id === p.categoria);
+    $("#fotos-prog").textContent = `${posFoto + 1} de ${colaFotos.length}`;
+    $("#fotos-barra").style.width = `${(posFoto / colaFotos.length) * 100}%`;
+    $("#fotos-cat").textContent = cat ? `${cat.icono} ${cat.nombre}` : "";
+    $("#fotos-nombre").textContent = p.nombre;
+    const cods = p.variantes.map((v) => v.codigo).filter(Boolean);
+    $("#fotos-cod").textContent = cods.length ? `Cód. ${cods.slice(0, 4).join(", ")}${cods.length > 4 ? "…" : ""}` : "";
+    $("#fotos-zona").innerHTML = p.imagen
+      ? `<img src="${escapar(srcImagen(p.imagen))}" alt="">`
+      : `<span>📋<br>Pegá la foto acá<br><small>Ctrl+V · o arrastrala · o tocá para elegir un archivo</small></span>`;
+    $("#fotos-ant").disabled = posFoto === 0;
+    $("#fotos-zona").focus();
+  }
+
+  async function fotoRecibida(blob) {
+    if (guardandoFoto || !blob) return;
+    guardandoFoto = true;
+    const p = colaFotos[posFoto];
+    $("#fotos-zona").innerHTML = "<span>⏳ Guardando…</span>";
+    try {
+      const dataUrl = await guardarFoto(p, blob);
+      $("#fotos-zona").innerHTML = `<img src="${dataUrl}" alt=""><b class="fotos__ok">✔</b>`;
+      const r = $("#fotos-zona").getBoundingClientRect();
+      if (window.Efectos) Efectos.chispas(r.left + r.width / 2, r.top + r.height / 2, 18);
+      setTimeout(() => { posFoto++; guardandoFoto = false; mostrarFoto(); }, 700);
+    } catch (err) {
+      guardandoFoto = false;
+      avisar("No se pudo guardar la foto: " + err.message);
+      mostrarFoto();
+    }
+  }
+
+  $("#btn-fotos").onclick = () => {
+    colaFotos = filtrados().filter((p) => !p.imagen);
+    posFoto = 0;
+    if (!colaFotos.length) { avisar("Todos los productos de la lista ya tienen foto."); return; }
+    mf.showModal();
+    mostrarFoto();
+  };
+  $("#fotos-buscar").onclick = () => {
+    const p = colaFotos[posFoto];
+    // Siempre en la misma pestaña, así no se llena de pestañas
+    window.open("https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(p.nombre), "geo-fotos");
+  };
+  $("#fotos-saltar").onclick = () => { posFoto++; mostrarFoto(); };
+  $("#fotos-ant").onclick = () => { if (posFoto > 0) { posFoto--; mostrarFoto(); } };
+  $("#fotos-cerrar").onclick = () => { mf.close(); renderLista(); };
+  mf.addEventListener("cancel", () => renderLista());
+  mf.addEventListener("paste", (e) => {
+    const item = [...(e.clipboardData?.items || [])].find((i) => i.type.startsWith("image/"));
+    if (item) { e.preventDefault(); fotoRecibida(item.getAsFile()); }
+  });
+  $("#fotos-zona").addEventListener("click", () => $("#fotos-archivo").click());
+  $("#fotos-archivo").addEventListener("change", (e) => { fotoRecibida(e.target.files[0]); e.target.value = ""; });
+  $("#fotos-zona").addEventListener("dragover", (e) => e.preventDefault());
+  $("#fotos-zona").addEventListener("drop", (e) => {
+    e.preventDefault();
+    fotoRecibida([...e.dataTransfer.files].find((x) => x.type.startsWith("image/")));
+  });
 
   // ============ Ajuste masivo de precios ============
   $("#btn-ajuste").onclick = () => $("#modal-ajuste").showModal();

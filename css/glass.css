@@ -156,6 +156,15 @@ body {
 /* Selects oscuros legibles */
 select option { background: #13294b; color: #fff; }
 
+/* ---------- Modo liviano (panel): mismo look, mucho menos trabajo para la compu ---------- */
+.liviano .blob { animation: none; filter: blur(60px); }
+.liviano .glass {
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  background: linear-gradient(145deg, rgba(40, 72, 120, .55), rgba(16, 34, 64, .6));
+}
+.liviano .glass::before { background: radial-gradient(120% 60% at 50% -20%, rgba(255, 255, 255, .16), transparent 60%); mix-blend-mode: normal; }
+.liviano .texto-brillo { animation-duration: 10s; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
   .revelar { opacity: 1; }

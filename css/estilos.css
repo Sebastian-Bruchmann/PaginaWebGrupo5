@@ -260,7 +260,8 @@ a { color: #9fd0ff; }
 
 .card__body { padding: 12px 16px 16px; display: flex; flex-direction: column; flex: 1; position: relative; z-index: 1; }
 .card__cat { font-size: .7rem; color: #9fd0ff; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
-.card h3 { margin: 4px 0 6px; font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
+.card h3 { margin: 4px 0 2px; font-size: 1.02rem; font-weight: 700; line-height: 1.3; }
+.card__cod { display: block; margin-bottom: 6px; font-size: .72rem; color: var(--texto-3); letter-spacing: .03em; font-variant-numeric: tabular-nums; }
 .card__desc { margin: 0 0 10px; color: var(--texto-2); font-size: .86rem; flex: 1; }
 .card__precio { display: flex; align-items: baseline; gap: 4px; }
 .card__precio strong {
@@ -424,8 +425,6 @@ a { color: #9fd0ff; }
   transition: background .25s, transform .25s;
 }
 .pie__links a:hover { background: rgba(255, 255, 255, .16); transform: translateY(-2px); }
-.pie__nota { max-width: 1200px; margin: 16px auto 0; font-size: .8rem; color: var(--texto-3); text-align: center; }
-.pie__admin { color: var(--texto-3); margin-left: 8px; }
 
 /* ---------- Extras ---------- */
 .toast {
