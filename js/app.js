@@ -24,9 +24,14 @@
     .map((p) => ({ ...p, variantes: p.variantes.filter((v) => v.stock == null || v.stock > 0) }))
     .filter((p) => p.variantes.length);
 
-  const fmt = new Intl.NumberFormat("es-AR", { style: "currency", currency: CONFIG.moneda || "ARS", maximumFractionDigits: 0 });
-  const precio = (n) => fmt.format(n);
-  const tienePrecio = (p) => typeof p.precio === "number" && p.precio > 0;
+  const fmt = new Intl.NumberFormat("es-AR", { style: "currency", currency: CONFIG.moneda || "ARS", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const fmt2 = new Intl.NumberFormat("es-AR", { style: "currency", currency: CONFIG.moneda || "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const precio = (n) => { const r = Math.round(n * 100) / 100; return (r % 1 ? fmt2 : fmt).format(r); };
+  // Precio de una variante (o el general del producto en catálogos viejos)
+  const precioDe = (p, v) => {
+    const x = v && v.precio != null ? v.precio : p.precio;
+    return typeof x === "number" && x > 0 ? x : null;
+  };
 
   const porCodigo = {};
   PRODUCTOS.forEach((p) => p.variantes.forEach((v) => (porCodigo[v.codigo] = { p, v })));
@@ -153,9 +158,10 @@
     return mejor;
   }
 
-  function precioHTML(p) {
-    return tienePrecio(p)
-      ? `<div class="card__precio"><strong>${precio(p.precio)}</strong><span>c/u</span></div>`
+  function precioHTML(p, v) {
+    const pr = precioDe(p, v);
+    return pr
+      ? `<div class="card__precio"><strong>${precio(pr)}</strong><span>c/u</span></div>`
       : `<div class="card__precio card__precio--consultar"><strong>Consultar precio</strong></div>`;
   }
 
@@ -183,7 +189,7 @@
         <h3>${escapar(p.nombre)}</h3>
         ${p.descripcion ? `<p class="card__desc">${escapar(p.descripcion)}</p>` : '<p class="card__desc"></p>'}
         ${selector}
-        ${precioHTML(p)}
+        ${precioHTML(p, sel)}
         <small class="card__min">${min > 1 ? `Mínimo ${min} u.` : "&nbsp;"}${stockTxt}</small>
         <div class="card__acciones">
           <div class="cantidad">
@@ -213,7 +219,12 @@
   });
 
   $("#grilla").addEventListener("change", (e) => {
-    if (e.target.matches(".card select")) e.target.closest(".card").dataset.codigo = e.target.value;
+    if (e.target.matches(".card select")) {
+      const card = e.target.closest(".card");
+      card.dataset.codigo = e.target.value;
+      const { p, v } = porCodigo[e.target.value];
+      card.querySelector(".card__precio").outerHTML = precioHTML(p, v);
+    }
   });
 
   $("#grilla").addEventListener("click", (e) => {
@@ -252,7 +263,7 @@
     renderCarrito();
   }
   const itemsCarrito = () => Object.entries(carrito).map(([codigo, cant]) => ({ ...porCodigo[codigo], cant }));
-  const totalCarrito = () => itemsCarrito().reduce((s, { p, cant }) => s + (tienePrecio(p) ? p.precio * cant : 0), 0);
+  const totalCarrito = () => itemsCarrito().reduce((s, { p, v, cant }) => s + (precioDe(p, v) || 0) * cant, 0);
 
   function renderCarrito() {
     const items = itemsCarrito();
@@ -265,7 +276,7 @@
             <div class="item__img">${imagenHTML(p)}</div>
             <div class="item__info">
               <strong>${escapar(p.nombre)}</strong>
-              <small>${v.modelo ? escapar(v.modelo) + " · " : ""}${tienePrecio(p) ? precio(p.precio) + " c/u" : "Precio a consultar"}</small>
+              <small>${v.modelo ? escapar(v.modelo) + " · " : ""}${precioDe(p, v) ? precio(precioDe(p, v)) + " c/u" : "Precio a consultar"}</small>
               <div class="cantidad cantidad--chica">
                 <button data-accion="menos" aria-label="Menos">−</button>
                 <input type="number" min="${minimo(p)}" value="${cant}" aria-label="Cantidad">
@@ -273,7 +284,7 @@
               </div>
             </div>
             <div class="item__der">
-              <strong>${tienePrecio(p) ? precio(p.precio * cant) : "—"}</strong>
+              <strong>${precioDe(p, v) ? precio(precioDe(p, v) * cant) : "—"}</strong>
               <button class="btn-link" data-accion="quitar">Quitar</button>
             </div>
           </div>`).join("")
@@ -281,7 +292,7 @@
 
     const total = totalCarrito();
     $("#total").textContent = precio(total);
-    $("#nota-precio").hidden = !items.some(({ p }) => !tienePrecio(p));
+    $("#nota-precio").hidden = !items.some(({ p, v }) => !precioDe(p, v));
     const faltaMinimo = CONFIG.compraMinima > 0 && total < CONFIG.compraMinima;
     $("#aviso-minimo").hidden = !faltaMinimo || !items.length;
     $("#aviso-minimo").textContent = `La compra mínima es de ${precio(CONFIG.compraMinima)}. Te faltan ${precio(CONFIG.compraMinima - total)}.`;
@@ -340,14 +351,14 @@
     if (!items.length) return;
     const nombre = $("#cliente-nombre").value.trim();
     const nota = $("#cliente-nota").value.trim();
-    const sinPrecio = items.some(({ p }) => !tienePrecio(p));
+    const sinPrecio = items.some(({ p, v }) => !precioDe(p, v));
 
     const lineas = [
       `Hola ${CONFIG.nombreEmpresa}! Quiero hacer este pedido:`,
       "",
       ...items.map(({ p, v, cant }) =>
         `• ${cant} x ${nombreConModelo(p, v)} [cód. ${v.codigo}] — ` +
-        (tienePrecio(p) ? `${precio(p.precio)} c/u = ${precio(p.precio * cant)}` : "precio a confirmar")),
+        (precioDe(p, v) ? `${precio(precioDe(p, v))} c/u = ${precio(precioDe(p, v) * cant)}` : "precio a confirmar")),
       "",
       `*Total estimado: ${precio(totalCarrito())}*` + (sinPrecio ? " (+ productos a confirmar precio)" : ""),
     ];

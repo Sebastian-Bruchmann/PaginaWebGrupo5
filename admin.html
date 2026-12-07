@@ -86,7 +86,7 @@
     <div class="card">
       <h3>Actualizar desde el Excel de Caddis</h3>
       <p class="ayuda">Subí el Excel con las columnas <b>Codigo</b>, <b>Stock Caddis</b> y <b>Articulo</b>
-        (opcional: <b>Precio</b>). Se actualiza el stock de cada código, los artículos nuevos con stock se agregan
+        (opcional: <b>Precio</b> / <b>Precio Venta</b>). También sirve un Excel solo de precios (Codigo + Precio Venta). Se actualiza el stock de cada código, los artículos nuevos con stock se agregan
         y los que tienen stock 0 dejan de mostrarse. <b>No se pierden</b> las fotos, precios ni descripciones que ya cargaste.</p>
       <input type="file" id="archivo-excel" accept=".xlsx,.xls,.csv">
       <label class="check"><input type="checkbox" id="imp-cero" checked> Poner stock 0 a los códigos que no están en el Excel</label>
@@ -147,7 +147,7 @@
       <label>Descripción breve <textarea name="descripcion" rows="2"></textarea></label>
       <div class="fila">
         <label>Categoría <select name="categoria"></select></label>
-        <label>Precio por unidad ($) <input name="precio" type="number" min="0" step="1" placeholder="Consultar"></label>
+        <label>Precio por unidad ($) — para todos los modelos <input name="precio" type="text" inputmode="decimal" placeholder="Consultar"></label>
         <label>Cantidad mínima <input name="minimo" type="number" min="1" step="1"></label>
       </div>
       <div class="fila">
@@ -156,7 +156,7 @@
       </div>
       <h4>Modelos / variantes <small>(si tiene uno solo, dejá "Modelo" vacío)</small></h4>
       <table class="tabla tabla--var">
-        <thead><tr><th>Modelo</th><th>Código</th><th>Stock</th><th></th></tr></thead>
+        <thead><tr><th>Modelo</th><th>Código</th><th>Precio</th><th>Stock</th><th></th></tr></thead>
         <tbody id="variantes"></tbody>
       </table>
       <button type="button" class="b b--sec" id="btn-add-var">＋ Agregar modelo</button>

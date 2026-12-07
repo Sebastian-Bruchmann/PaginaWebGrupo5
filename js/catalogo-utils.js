@@ -223,12 +223,11 @@
         nombre,
         categoria: "fundas",
         descripcion: describir(diseno, "fundas", items.length),
-        precio: null,
         minimo: 1,
         imagen: "",
         visible: true,
         destacado: false,
-        variantes: items.map((it) => ({ codigo: it.codigo, modelo: it.modeloLindo, stock: it.stock })),
+        variantes: items.map((it) => ({ codigo: it.codigo, modelo: it.modeloLindo, stock: it.stock, precio: it.precio ?? null })),
       });
     }
 
@@ -247,14 +246,13 @@
         nombre,
         categoria: cat,
         descripcion: describir(f.nombre, cat, 1),
-        precio: null,
         minimo: 1,
         imagen: "",
         visible: true,
         destacado: false,
         variantes: lista.length === 1
-          ? [{ codigo: f.codigo, modelo: "", stock: f.stock }]
-          : lista.map((x, i) => ({ codigo: x.codigo, modelo: "Opción " + (i + 1), stock: x.stock })),
+          ? [{ codigo: f.codigo, modelo: "", stock: f.stock, precio: f.precio ?? null }]
+          : lista.map((x, i) => ({ codigo: x.codigo, modelo: "Opción " + (i + 1), stock: x.stock, precio: x.precio ?? null })),
       });
     }
 
@@ -263,32 +261,57 @@
     return productos;
   }
 
-  /* Lee filas de una hoja (array de objetos con los encabezados del Excel)
-     y devuelve [{codigo, nombre, stock, precio?}] */
+  /* Convierte "1.104,30", "1,104.30", "$ 1104.3" o 1104.3 en número */
+  function parseNumero(x) {
+    if (typeof x === "number") return x;
+    if (x == null) return NaN;
+    let t = String(x).replace(/[^\d.,-]/g, "");
+    if (!t) return NaN;
+    const ultPunto = t.lastIndexOf("."), ultComa = t.lastIndexOf(",");
+    if (ultPunto >= 0 && ultComa >= 0) {
+      t = ultComa > ultPunto ? t.replace(/\./g, "").replace(",", ".") : t.replace(/,/g, "");
+    } else if (ultComa >= 0) {
+      t = /^\d{1,3}(,\d{3})+$/.test(t) ? t.replace(/,/g, "") : t.replace(",", ".");
+    } else if (/^\d{1,3}(\.\d{3})+$/.test(t)) {
+      t = t.replace(/\./g, "");
+    }
+    return parseFloat(t);
+  }
+
+  /* Lee filas de una hoja (array de objetos con los encabezados del Excel, leída con raw:true)
+     y devuelve [{codigo, nombre, stock, precio}]. stock/precio quedan en null si la columna no existe;
+     precio 0 o vacío = null (consultar). */
   function leerFilasCaddis(filasHoja) {
-    const clave = (obj, re) => Object.keys(obj).find((k) => re.test(sinAcentos(k).toLowerCase()));
+    const clave = (obj, re) => Object.keys(obj).find((k) => re.test(sinAcentos(k).trim().toLowerCase()));
     if (!filasHoja.length) return [];
-    const ej = filasHoja[0];
+    const ej = Object.assign({}, ...filasHoja.slice(0, 20));
     const kCod = clave(ej, /^cod/);
     const kStock = clave(ej, /stock|cantidad/);
     const kNom = clave(ej, /articulo|nombre|descrip|producto/);
     const kVar = clave(ej, /variante/);
     const kPrecio = clave(ej, /precio/);
-    if (!kCod || !kNom) throw new Error("No encontré las columnas 'Codigo' y 'Articulo' en el Excel.");
+    if (!kCod) throw new Error("No encontré la columna 'Codigo' en el Excel.");
     return filasHoja
       .filter((r) => r[kCod] != null && String(r[kCod]).trim() !== "")
       .map((r) => {
-        const precio = kPrecio ? parseFloat(String(r[kPrecio]).replace(/[^\d.,-]/g, "").replace(/\.(?=\d{3}\b)/g, "").replace(",", ".")) : NaN;
+        const precio = kPrecio ? parseNumero(r[kPrecio]) : NaN;
         return {
           codigo: String(r[kCod]).trim(),
-          nombre: limpiarTexto([r[kNom], kVar ? r[kVar] : ""].filter(Boolean).join(" ")),
-          stock: kStock ? Number(r[kStock]) || 0 : null,
-          precio: isFinite(precio) && precio > 0 ? Math.round(precio) : null,
+          nombre: kNom ? limpiarTexto([r[kNom], kVar ? r[kVar] : ""].filter(Boolean).join(" ")) : "",
+          stock: kStock ? parseNumero(r[kStock]) || 0 : null,
+          precio: kPrecio ? (isFinite(precio) && precio > 0 ? Math.round(precio * 100) / 100 : null) : undefined,
+          tienePrecio: !!kPrecio,
         };
       });
   }
 
-  const api = { CATEGORIAS_BASE, limpiarTexto, sinAcentos, categorizar, nombreBonito, separarModelo, modeloBonito, describir, armarProductos, leerFilasCaddis, slug };
+  /* Precio de una variante (con compatibilidad para catálogos viejos con precio por producto) */
+  function precioDe(p, v) {
+    const x = v && v.precio != null ? v.precio : p.precio;
+    return typeof x === "number" && x > 0 ? x : null;
+  }
+
+  const api = { CATEGORIAS_BASE, limpiarTexto, sinAcentos, categorizar, nombreBonito, separarModelo, modeloBonito, parseNumero, precioDe, describir, armarProductos, leerFilasCaddis, slug };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.CatalogoUtils = api;
 })(typeof window !== "undefined" ? window : globalThis);

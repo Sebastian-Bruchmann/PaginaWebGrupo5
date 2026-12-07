@@ -116,3 +116,5 @@ label.check { flex-direction: row; align-items: center; gap: 8px; font-weight: 5
   .tabla th:nth-child(3), .tabla td:nth-child(3) { display: none; }
   .precio-in { width: 90px; }
 }
+.varios { color: var(--pri); cursor: pointer; font-size: .88rem; text-decoration: underline dotted; }
+.tabla--var .v-precio { width: 110px; }

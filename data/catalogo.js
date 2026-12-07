@@ -104,7 +104,6 @@ window.CATALOGO = {
    "nombre": "Cover Case iPhone + Cargador",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -113,7 +112,8 @@ window.CATALOGO = {
     {
      "codigo": "10125",
      "modelo": "",
-     "stock": 49
+     "stock": 49,
+     "precio": 4577.85
     }
    ]
   },
@@ -122,7 +122,6 @@ window.CATALOGO = {
    "nombre": "Funda Animal Print Moto G85",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -131,7 +130,8 @@ window.CATALOGO = {
     {
      "codigo": "12010",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 4725
     }
    ]
   },
@@ -140,7 +140,6 @@ window.CATALOGO = {
    "nombre": "Funda Argentina Bandera",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -149,7 +148,8 @@ window.CATALOGO = {
     {
      "codigo": "19001",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -158,7 +158,6 @@ window.CATALOGO = {
    "nombre": "Funda Argentina Camiseta",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -167,7 +166,8 @@ window.CATALOGO = {
     {
      "codigo": "19002",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": null
     }
    ]
   },
@@ -176,7 +176,6 @@ window.CATALOGO = {
    "nombre": "Funda Armor",
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -185,32 +184,38 @@ window.CATALOGO = {
     {
      "codigo": "17022",
      "modelo": "iPhone 13",
-     "stock": 1
+     "stock": 1,
+     "precio": 5177.25
     },
     {
      "codigo": "17023",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": 5177.25
     },
     {
      "codigo": "17015",
      "modelo": "Motorola G05",
-     "stock": 3
+     "stock": 3,
+     "precio": 5177.25
     },
     {
      "codigo": "17002",
      "modelo": "Samsung A06",
-     "stock": 1
+     "stock": 1,
+     "precio": 5177.25
     },
     {
      "codigo": "17007",
      "modelo": "Samsung A26",
-     "stock": 1
+     "stock": 1,
+     "precio": 5177.25
     },
     {
      "codigo": "17019",
      "modelo": "Samsung S25",
-     "stock": 1
+     "stock": 1,
+     "precio": 5177.25
     }
    ]
   },
@@ -219,7 +224,6 @@ window.CATALOGO = {
    "nombre": "Funda Astronauta iPhone 16",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -228,7 +232,8 @@ window.CATALOGO = {
     {
      "codigo": "14311",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 5094.9
     }
    ]
   },
@@ -237,7 +242,6 @@ window.CATALOGO = {
    "nombre": "Funda Astros c/ tarjetero",
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 9 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -246,47 +250,56 @@ window.CATALOGO = {
     {
      "codigo": "15405",
      "modelo": "iPhone 13",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15406",
      "modelo": "iPhone 13 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15408",
      "modelo": "iPhone 15",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15409",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15410",
      "modelo": "iPhone 17 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15404",
      "modelo": "Motorola G24",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15400",
      "modelo": "Samsung A06",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15401",
      "modelo": "Samsung A15",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15402",
      "modelo": "Samsung A16",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -295,7 +308,6 @@ window.CATALOGO = {
    "nombre": "Funda Aura",
    "categoria": "fundas",
    "descripcion": "Disponible para 4 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -304,22 +316,26 @@ window.CATALOGO = {
     {
      "codigo": "14210",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": 4185
     },
     {
      "codigo": "14201",
      "modelo": "Motorola G14",
-     "stock": 1
+     "stock": 1,
+     "precio": 4185
     },
     {
      "codigo": "14202",
      "modelo": "Motorola G24",
-     "stock": 1
+     "stock": 1,
+     "precio": 4185
     },
     {
      "codigo": "14205",
      "modelo": "Samsung A05",
-     "stock": 1
+     "stock": 1,
+     "precio": 4185
     }
    ]
   },
@@ -328,7 +344,6 @@ window.CATALOGO = {
    "nombre": "Funda Botánico iPhone 16 Pro Max",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -337,7 +352,8 @@ window.CATALOGO = {
     {
      "codigo": "15208",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -346,7 +362,6 @@ window.CATALOGO = {
    "nombre": "Funda Celular Alto Impacto Diseño Nike iPhone",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -355,7 +370,8 @@ window.CATALOGO = {
     {
      "codigo": "10920",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": null
     }
    ]
   },
@@ -364,7 +380,6 @@ window.CATALOGO = {
    "nombre": "Funda Celular Alto Impacto Liso",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -373,7 +388,8 @@ window.CATALOGO = {
     {
      "codigo": "10200",
      "modelo": "",
-     "stock": 213
+     "stock": 213,
+     "precio": 1525.5
     }
    ]
   },
@@ -382,7 +398,6 @@ window.CATALOGO = {
    "nombre": "Funda Celular Flip Cover Liso Dash/Axer",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -391,7 +406,8 @@ window.CATALOGO = {
     {
      "codigo": "10562",
      "modelo": "",
-     "stock": 1028
+     "stock": 1028,
+     "precio": 3877.42
     }
    ]
   },
@@ -400,7 +416,6 @@ window.CATALOGO = {
    "nombre": "Funda Celular iPhone Magnético para Carga",
    "categoria": "fundas",
    "descripcion": "Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -409,7 +424,8 @@ window.CATALOGO = {
     {
      "codigo": "10921",
      "modelo": "",
-     "stock": 614
+     "stock": 614,
+     "precio": 4599.38
     }
    ]
   },
@@ -418,7 +434,6 @@ window.CATALOGO = {
    "nombre": "Funda Celular Silicone Case sin Logo Nuevos",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -427,7 +442,8 @@ window.CATALOGO = {
     {
      "codigo": "10840",
      "modelo": "",
-     "stock": 2216
+     "stock": 2216,
+     "precio": 3172.5
     }
    ]
   },
@@ -436,7 +452,6 @@ window.CATALOGO = {
    "nombre": "Funda Celular Sumergible",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -445,7 +460,8 @@ window.CATALOGO = {
     {
      "codigo": "10531",
      "modelo": "",
-     "stock": 27
+     "stock": 27,
+     "precio": 1609.2
     }
    ]
   },
@@ -454,7 +470,6 @@ window.CATALOGO = {
    "nombre": "Funda Celular TPU Transparente Antishock",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -463,7 +478,8 @@ window.CATALOGO = {
     {
      "codigo": "10507",
      "modelo": "",
-     "stock": 3832
+     "stock": 3832,
+     "precio": 1775.25
     }
    ]
   },
@@ -472,7 +488,6 @@ window.CATALOGO = {
    "nombre": "Funda Celular Variedad Alto Impacto",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -481,7 +496,8 @@ window.CATALOGO = {
     {
      "codigo": "10869",
      "modelo": "",
-     "stock": 1323
+     "stock": 1323,
+     "precio": 2007.13
     }
    ]
   },
@@ -490,7 +506,6 @@ window.CATALOGO = {
    "nombre": "Funda Charm Estrellas",
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -499,32 +514,38 @@ window.CATALOGO = {
     {
      "codigo": "14070",
      "modelo": "iPhone 13",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14071",
      "modelo": "iPhone 14",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14073",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14076",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14077",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14079",
      "modelo": "Samsung A07",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -533,7 +554,6 @@ window.CATALOGO = {
    "nombre": "Funda Charm Mariposas",
    "categoria": "fundas",
    "descripcion": "Disponible para 8 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -542,42 +562,50 @@ window.CATALOGO = {
     {
      "codigo": "14050",
      "modelo": "iPhone 13",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14051",
      "modelo": "iPhone 14",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14053",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14054",
      "modelo": "iPhone 16 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14055",
      "modelo": "iPhone 16 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14058",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14059",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14063",
      "modelo": "Samsung A16",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -586,7 +614,6 @@ window.CATALOGO = {
    "nombre": "Funda Clear Case",
    "categoria": "fundas",
    "descripcion": "Disponible para 10 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -595,52 +622,62 @@ window.CATALOGO = {
     {
      "codigo": "14321",
      "modelo": "iPhone 13",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14320",
      "modelo": "iPhone 15",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14313",
      "modelo": "iPhone 16",
-     "stock": 10
+     "stock": 10,
+     "precio": 5400
     },
     {
      "codigo": "14315",
      "modelo": "iPhone 16 Pro Max",
-     "stock": 3
+     "stock": 3,
+     "precio": 5400
     },
     {
      "codigo": "14316",
      "modelo": "iPhone 17",
-     "stock": 2
+     "stock": 2,
+     "precio": 5400
     },
     {
      "codigo": "14317",
      "modelo": "iPhone 17 Pro",
-     "stock": 3
+     "stock": 3,
+     "precio": 5400
     },
     {
      "codigo": "14318",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 2
+     "stock": 2,
+     "precio": 5400
     },
     {
      "codigo": "14330",
      "modelo": "Motorola G05",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14325",
      "modelo": "Samsung A17",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14326",
      "modelo": "Samsung A37",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -649,7 +686,6 @@ window.CATALOGO = {
    "nombre": "Funda Colección Tesoro",
    "categoria": "fundas",
    "descripcion": "Disponible para 4 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -658,22 +694,26 @@ window.CATALOGO = {
     {
      "codigo": "12302",
      "modelo": "iPhone",
-     "stock": 15
+     "stock": 15,
+     "precio": null
     },
     {
      "codigo": "12301",
      "modelo": "Motorola",
-     "stock": 11
+     "stock": 11,
+     "precio": null
     },
     {
      "codigo": "12300",
      "modelo": "Samsung",
-     "stock": 27
+     "stock": 27,
+     "precio": null
     },
     {
      "codigo": "12303",
      "modelo": "Xiaomi",
-     "stock": 15
+     "stock": 15,
+     "precio": null
     }
    ]
   },
@@ -682,7 +722,6 @@ window.CATALOGO = {
    "nombre": "Funda Collage",
    "categoria": "fundas",
    "descripcion": "Disponible para 5 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -691,27 +730,32 @@ window.CATALOGO = {
     {
      "codigo": "15317",
      "modelo": "iPhone 13 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15319",
      "modelo": "iPhone 15",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15320",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15322",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15312",
      "modelo": "Samsung A06",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -720,7 +764,6 @@ window.CATALOGO = {
    "nombre": "Funda con Aplique Importación",
    "categoria": "fundas",
    "descripcion": "Disponible para 3 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -729,17 +772,20 @@ window.CATALOGO = {
     {
      "codigo": "14026",
      "modelo": "Motorola G35",
-     "stock": 1
+     "stock": 1,
+     "precio": 4455
     },
     {
      "codigo": "14027",
      "modelo": "Motorola G54",
-     "stock": 1
+     "stock": 1,
+     "precio": 4455
     },
     {
      "codigo": "14020",
      "modelo": "Samsung A26",
-     "stock": 2
+     "stock": 2,
+     "precio": 4455
     }
    ]
   },
@@ -748,7 +794,6 @@ window.CATALOGO = {
    "nombre": "Funda Coquette Samsung A56 Diseño",
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -757,7 +802,8 @@ window.CATALOGO = {
     {
      "codigo": "14103",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3226.5
     }
    ]
   },
@@ -766,7 +812,6 @@ window.CATALOGO = {
    "nombre": "Funda Corazón Samsung A55",
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -775,7 +820,8 @@ window.CATALOGO = {
     {
      "codigo": "13401",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -784,7 +830,6 @@ window.CATALOGO = {
    "nombre": "Funda Crystal Cherry Strap",
    "categoria": "fundas",
    "descripcion": "Disponible para 8 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -793,42 +838,50 @@ window.CATALOGO = {
     {
      "codigo": "13201",
      "modelo": "iPhone 14",
-     "stock": 3
+     "stock": 3,
+     "precio": 5265
     },
     {
      "codigo": "13202",
      "modelo": "iPhone 15",
-     "stock": 1
+     "stock": 1,
+     "precio": 5265
     },
     {
      "codigo": "13204",
      "modelo": "iPhone 16 Pro",
-     "stock": 3
+     "stock": 3,
+     "precio": 5265
     },
     {
      "codigo": "13205",
      "modelo": "iPhone 16 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": 5265
     },
     {
      "codigo": "13206",
      "modelo": "iPhone 17",
-     "stock": 1
+     "stock": 1,
+     "precio": 5265
     },
     {
      "codigo": "13214",
      "modelo": "Samsung A07",
-     "stock": 1
+     "stock": 1,
+     "precio": 5265
     },
     {
      "codigo": "13215",
      "modelo": "Samsung A15",
-     "stock": 2
+     "stock": 2,
+     "precio": 5265
     },
     {
      "codigo": "13217",
      "modelo": "Samsung A17",
-     "stock": 1
+     "stock": 1,
+     "precio": 5265
     }
    ]
   },
@@ -837,7 +890,6 @@ window.CATALOGO = {
    "nombre": "Funda Cuero Motorola G15",
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -846,7 +898,8 @@ window.CATALOGO = {
     {
      "codigo": "11007",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4725
     }
    ]
   },
@@ -855,7 +908,6 @@ window.CATALOGO = {
    "nombre": "Funda Día de la Madre",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -864,7 +916,8 @@ window.CATALOGO = {
     {
      "codigo": "MAMA",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -873,7 +926,6 @@ window.CATALOGO = {
    "nombre": "Funda Diamante/Citrus",
    "categoria": "fundas",
    "descripcion": "Disponible para 3 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -882,17 +934,20 @@ window.CATALOGO = {
     {
      "codigo": "13100",
      "modelo": "Samsung A07",
-     "stock": 1
+     "stock": 1,
+     "precio": 5265
     },
     {
      "codigo": "13101",
      "modelo": "Samsung A15",
-     "stock": 1
+     "stock": 1,
+     "precio": 5265
     },
     {
      "codigo": "13119",
      "modelo": "Samsung S20 FE",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -901,7 +956,6 @@ window.CATALOGO = {
    "nombre": "Funda Diseño Camufladas A15",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -910,7 +964,8 @@ window.CATALOGO = {
     {
      "codigo": "13002",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3915
     }
    ]
   },
@@ -919,7 +974,6 @@ window.CATALOGO = {
    "nombre": "Funda Diseño Estrellas Motorola",
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -928,7 +982,8 @@ window.CATALOGO = {
     {
      "codigo": "16300",
      "modelo": "",
-     "stock": 17
+     "stock": 17,
+     "precio": 4725
     }
    ]
   },
@@ -937,7 +992,6 @@ window.CATALOGO = {
    "nombre": "Funda Diseño iPhone",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -946,7 +1000,8 @@ window.CATALOGO = {
     {
      "codigo": "16400",
      "modelo": "",
-     "stock": 30
+     "stock": 30,
+     "precio": 5400
     }
    ]
   },
@@ -955,7 +1010,6 @@ window.CATALOGO = {
    "nombre": "Funda Ensueño Cuadrille",
    "categoria": "fundas",
    "descripcion": "Disponible para 8 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -964,42 +1018,50 @@ window.CATALOGO = {
     {
      "codigo": "15304",
      "modelo": "iPhone 13",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     },
     {
      "codigo": "15305",
      "modelo": "iPhone 13 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": 10000
     },
     {
      "codigo": "15306",
      "modelo": "iPhone 14 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15307",
      "modelo": "iPhone 15",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     },
     {
      "codigo": "15308",
      "modelo": "iPhone 16",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15309",
      "modelo": "iPhone 17",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15310",
      "modelo": "iPhone 17 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15311",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -1008,7 +1070,6 @@ window.CATALOGO = {
    "nombre": "Funda Flor de Loto",
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1017,32 +1078,38 @@ window.CATALOGO = {
     {
      "codigo": "15246",
      "modelo": "iPhone 16",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15254",
      "modelo": "iPhone 16 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15262",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15266",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15222",
      "modelo": "Samsung A15",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15234",
      "modelo": "Samsung A56",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1051,7 +1118,6 @@ window.CATALOGO = {
    "nombre": "Funda Flores c/ tarjetero",
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 7 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1060,37 +1126,44 @@ window.CATALOGO = {
     {
      "codigo": "15453",
      "modelo": "iPhone 13",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15454",
      "modelo": "iPhone 13 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15456",
      "modelo": "iPhone 15",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15457",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15458",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15459",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15449",
      "modelo": "Samsung A15",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -1099,7 +1172,6 @@ window.CATALOGO = {
    "nombre": "Funda Fórmula 1",
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1108,32 +1180,38 @@ window.CATALOGO = {
     {
      "codigo": "15330",
      "modelo": "iPhone 14 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15331",
      "modelo": "iPhone 15",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15332",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15333",
      "modelo": "iPhone 17",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15335",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15327",
      "modelo": "Samsung A17",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1142,7 +1220,6 @@ window.CATALOGO = {
    "nombre": "Funda Globos c/ tarjetero",
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 5 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1151,27 +1228,32 @@ window.CATALOGO = {
     {
      "codigo": "15441",
      "modelo": "iPhone 13",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15442",
      "modelo": "iPhone 13 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15444",
      "modelo": "iPhone 15",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15446",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15436",
      "modelo": "Samsung A06",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1180,7 +1262,6 @@ window.CATALOGO = {
    "nombre": "Funda Jardín Secreto",
    "categoria": "fundas",
    "descripcion": "Disponible para 4 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1189,22 +1270,26 @@ window.CATALOGO = {
     {
      "codigo": "15241",
      "modelo": "iPhone 13",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15249",
      "modelo": "iPhone 16 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15265",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15233",
      "modelo": "Samsung A56",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1213,7 +1298,6 @@ window.CATALOGO = {
    "nombre": "Funda MagSafe Brillo Soporte A56",
    "categoria": "fundas",
    "descripcion": "Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1222,7 +1306,8 @@ window.CATALOGO = {
     {
      "codigo": "14003",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 5535
     }
    ]
   },
@@ -1231,7 +1316,6 @@ window.CATALOGO = {
    "nombre": "Funda MagSafe Colores Samsung A05",
    "categoria": "fundas",
    "descripcion": "Marca Samsung · Magnético · Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1240,7 +1324,8 @@ window.CATALOGO = {
     {
      "codigo": "14500",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 5400
     }
    ]
   },
@@ -1249,7 +1334,6 @@ window.CATALOGO = {
    "nombre": "Funda Mariposa",
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1258,12 +1342,14 @@ window.CATALOGO = {
     {
      "codigo": "17109",
      "modelo": "Samsung A34",
-     "stock": 1
+     "stock": 1,
+     "precio": 3915
     },
     {
      "codigo": "17121",
      "modelo": "Xiaomi Note 14",
-     "stock": 1
+     "stock": 1,
+     "precio": 3915
     }
    ]
   },
@@ -1272,7 +1358,6 @@ window.CATALOGO = {
    "nombre": "Funda Moñitos c/ tarjetero",
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 3 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1281,17 +1366,20 @@ window.CATALOGO = {
     {
      "codigo": "15429",
      "modelo": "iPhone 13",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15430",
      "modelo": "iPhone 13 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15434",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1300,7 +1388,6 @@ window.CATALOGO = {
    "nombre": "Funda Nueva Colección Shiny Dot",
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1309,12 +1396,14 @@ window.CATALOGO = {
     {
      "codigo": "13025",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": 4590
     },
     {
      "codigo": "13030",
      "modelo": "Samsung A17",
-     "stock": 1
+     "stock": 1,
+     "precio": 4590
     }
    ]
   },
@@ -1323,7 +1412,6 @@ window.CATALOGO = {
    "nombre": "Funda Océano Azul",
    "categoria": "fundas",
    "descripcion": "Disponible para 5 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1332,27 +1420,32 @@ window.CATALOGO = {
     {
      "codigo": "15255",
      "modelo": "iPhone 16 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15259",
      "modelo": "iPhone 17",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15263",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15267",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15235",
      "modelo": "Samsung A56",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1361,7 +1454,6 @@ window.CATALOGO = {
    "nombre": "Funda Ojos c/ tarjetero",
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 5 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1370,27 +1462,32 @@ window.CATALOGO = {
     {
      "codigo": "15417",
      "modelo": "iPhone 13",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15418",
      "modelo": "iPhone 13 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15420",
      "modelo": "iPhone 15",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15423",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "15416",
      "modelo": "Motorola G24",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1399,7 +1496,6 @@ window.CATALOGO = {
    "nombre": "Funda Original",
    "categoria": "fundas",
    "descripcion": "Disponible para 7 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1408,37 +1504,44 @@ window.CATALOGO = {
     {
      "codigo": "17200",
      "modelo": "iPhone 11/11 Pro/ 11 Pro Max",
-     "stock": 3
+     "stock": 3,
+     "precio": 4590
     },
     {
      "codigo": "17201",
      "modelo": "iPhone 12/ 12 Pro/ 12 Pro Max",
-     "stock": 5
+     "stock": 5,
+     "precio": 4590
     },
     {
      "codigo": "17202",
      "modelo": "iPhone 13/ 13 Pro/ 13 Pro Max",
-     "stock": 15
+     "stock": 15,
+     "precio": 4590
     },
     {
      "codigo": "17203",
      "modelo": "iPhone 14/ 14 Pro/ 14 Pro Max",
-     "stock": 17
+     "stock": 17,
+     "precio": 4590
     },
     {
      "codigo": "17204",
      "modelo": "iPhone 15/ 15 Pro/ 15 Pro Max",
-     "stock": 27
+     "stock": 27,
+     "precio": 4590
     },
     {
      "codigo": "17205",
      "modelo": "iPhone 16/ 16 Pro/ 16 Pro Max",
-     "stock": 24
+     "stock": 24,
+     "precio": 4590
     },
     {
      "codigo": "17206",
      "modelo": "iPhone 17/ 17 Pro/ 17 Pro Max/ 17 Air",
-     "stock": 35
+     "stock": 35,
+     "precio": 7290
     }
    ]
   },
@@ -1447,7 +1550,6 @@ window.CATALOGO = {
    "nombre": "Funda Original Silicona",
    "categoria": "fundas",
    "descripcion": "Disponible para 41 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1456,207 +1558,248 @@ window.CATALOGO = {
     {
      "codigo": "15006",
      "modelo": "Motorola E14",
-     "stock": 7
+     "stock": 7,
+     "precio": 5940
     },
     {
      "codigo": "15001",
      "modelo": "Motorola E15/G05/G06",
-     "stock": 8
+     "stock": 8,
+     "precio": 5940
     },
     {
      "codigo": "15012",
      "modelo": "Motorola Edge 50 Pro",
-     "stock": 3
+     "stock": 3,
+     "precio": 5130
     },
     {
      "codigo": "15011",
      "modelo": "Motorola Edge 50 Ultra",
-     "stock": 9
+     "stock": 9,
+     "precio": 5130
     },
     {
      "codigo": "15043",
      "modelo": "Motorola Edge 60 Fusion",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15029",
      "modelo": "Motorola Edge 60 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": 5940
     },
     {
      "codigo": "15005",
      "modelo": "Motorola G04",
-     "stock": 2
+     "stock": 2,
+     "precio": 5940
     },
     {
      "codigo": "15004",
      "modelo": "Motorola G13",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15007",
      "modelo": "Motorola G15",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15026",
      "modelo": "Motorola G24",
-     "stock": 2
+     "stock": 2,
+     "precio": 5940
     },
     {
      "codigo": "15002",
      "modelo": "Motorola G31",
-     "stock": 2
+     "stock": 2,
+     "precio": 5130
     },
     {
      "codigo": "15003",
      "modelo": "Motorola G55",
-     "stock": 13
+     "stock": 13,
+     "precio": 5130
     },
     {
      "codigo": "15028",
      "modelo": "Motorola G56",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15027",
      "modelo": "Motorola G84",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15042",
      "modelo": "Motorola G86",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     },
     {
      "codigo": "15044",
      "modelo": "Samsung A06",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15038",
      "modelo": "Samsung A07",
-     "stock": 9
+     "stock": 9,
+     "precio": 5940
     },
     {
      "codigo": "15039",
      "modelo": "Samsung A14",
-     "stock": 7
+     "stock": 7,
+     "precio": 5940
     },
     {
      "codigo": "15018",
      "modelo": "Samsung A17",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15036",
      "modelo": "Samsung A24",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15009",
      "modelo": "Samsung A25",
-     "stock": 25
+     "stock": 25,
+     "precio": 5940
     },
     {
      "codigo": "15008",
      "modelo": "Samsung A26",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15010",
      "modelo": "Samsung A33 5G",
-     "stock": 2
+     "stock": 2,
+     "precio": 5130
     },
     {
      "codigo": "15019",
      "modelo": "Samsung A34",
-     "stock": 1
+     "stock": 1,
+     "precio": 5130
     },
     {
      "codigo": "15037",
      "modelo": "Samsung A35/A36",
-     "stock": 7
+     "stock": 7,
+     "precio": 5940
     },
     {
      "codigo": "15020",
      "modelo": "Samsung A37",
-     "stock": 4
+     "stock": 4,
+     "precio": 5940
     },
     {
      "codigo": "15022",
      "modelo": "Samsung A57",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15023",
      "modelo": "Samsung A73",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15035",
      "modelo": "Samsung S22 Plus",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15013",
      "modelo": "Samsung S23",
-     "stock": 3
+     "stock": 3,
+     "precio": 5130
     },
     {
      "codigo": "15014",
      "modelo": "Samsung S23 FE",
-     "stock": 2
+     "stock": 2,
+     "precio": 5130
     },
     {
      "codigo": "15015",
      "modelo": "Samsung S23 Plus",
-     "stock": 2
+     "stock": 2,
+     "precio": 5130
     },
     {
      "codigo": "15016",
      "modelo": "Samsung S24",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "15017",
      "modelo": "Samsung S24 Plus",
-     "stock": 4
+     "stock": 4,
+     "precio": 5130
     },
     {
      "codigo": "15034",
      "modelo": "Samsung S24 Ultra",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15024",
      "modelo": "Samsung S25 FE",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15025",
      "modelo": "Samsung S25 Ultra",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15033",
      "modelo": "Samsung S26 Ultra",
-     "stock": 3
+     "stock": 3,
+     "precio": 5940
     },
     {
      "codigo": "15031",
      "modelo": "Xiaomi Poco X6",
-     "stock": 3
+     "stock": 3,
+     "precio": 5130
     },
     {
      "codigo": "15032",
      "modelo": "Xiaomi Redmi 15C",
-     "stock": 4
+     "stock": 4,
+     "precio": 5130
     },
     {
      "codigo": "15030",
      "modelo": "Xiaomi Redmi A3",
-     "stock": 4
+     "stock": 4,
+     "precio": 5130
     }
    ]
   },
@@ -1665,7 +1808,6 @@ window.CATALOGO = {
    "nombre": "Funda Renacer",
    "categoria": "fundas",
    "descripcion": "Disponible para 7 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1674,37 +1816,44 @@ window.CATALOGO = {
     {
      "codigo": "14361",
      "modelo": "iPhone 15",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "14364",
      "modelo": "iPhone 16 Pro Max",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     },
     {
      "codigo": "14366",
      "modelo": "iPhone 17 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14367",
      "modelo": "iPhone 17 Pro Max",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "14353",
      "modelo": "Samsung A16",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14355",
      "modelo": "Samsung A56",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "14358",
      "modelo": "Samsung S26 Ultra",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1713,7 +1862,6 @@ window.CATALOGO = {
    "nombre": "Funda Ring Super",
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1722,12 +1870,14 @@ window.CATALOGO = {
     {
      "codigo": "17031",
      "modelo": "Samsung A37",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "17032",
      "modelo": "Samsung A57",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1736,7 +1886,6 @@ window.CATALOGO = {
    "nombre": "Funda Samsung Brillo A24",
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1745,7 +1894,8 @@ window.CATALOGO = {
     {
      "codigo": "13316",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1754,7 +1904,6 @@ window.CATALOGO = {
    "nombre": "Funda Silicona sin Logo Motorola G35",
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1763,7 +1912,8 @@ window.CATALOGO = {
     {
      "codigo": "12207",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": null
     }
    ]
   },
@@ -1772,7 +1922,6 @@ window.CATALOGO = {
    "nombre": "Funda Tablet 7\" Liso (tipo Librito)",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1781,7 +1930,8 @@ window.CATALOGO = {
     {
      "codigo": "10704",
      "modelo": "",
-     "stock": 35
+     "stock": 35,
+     "precio": 3712.5
     }
    ]
   },
@@ -1790,7 +1940,6 @@ window.CATALOGO = {
    "nombre": "Funda Tablet 7\" Silicona Adaptable",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1799,7 +1948,8 @@ window.CATALOGO = {
     {
      "codigo": "10001",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 1636.88
     }
    ]
   },
@@ -1808,7 +1958,6 @@ window.CATALOGO = {
    "nombre": "Funda Tablet 8\" Diseño (tipo Librito)",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1817,7 +1966,8 @@ window.CATALOGO = {
     {
      "codigo": "10371",
      "modelo": "",
-     "stock": 20
+     "stock": 20,
+     "precio": 5806.35
     }
    ]
   },
@@ -1826,7 +1976,6 @@ window.CATALOGO = {
    "nombre": "Funda Tablet 10\" Liso (tipo Librito)",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1835,7 +1984,8 @@ window.CATALOGO = {
     {
      "codigo": "10366",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 5763.15
     }
    ]
   },
@@ -1844,7 +1994,6 @@ window.CATALOGO = {
    "nombre": "Funda Transparente MagSafe",
    "categoria": "fundas",
    "descripcion": "Magnético · Disponible para 10 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1853,52 +2002,62 @@ window.CATALOGO = {
     {
      "codigo": "14407",
      "modelo": "iPhone 13 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     },
     {
      "codigo": "14408",
      "modelo": "iPhone 14",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     },
     {
      "codigo": "14409",
      "modelo": "iPhone 14 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     },
     {
      "codigo": "14411",
      "modelo": "iPhone 15 Pro",
-     "stock": 2
+     "stock": 2,
+     "precio": 4050
     },
     {
      "codigo": "14412",
      "modelo": "iPhone 15 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     },
     {
      "codigo": "14413",
      "modelo": "iPhone 16",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     },
     {
      "codigo": "14414",
      "modelo": "iPhone 16 E",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     },
     {
      "codigo": "14415",
      "modelo": "iPhone 16 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     },
     {
      "codigo": "14416",
      "modelo": "iPhone 16 Pro Max",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     },
     {
      "codigo": "14417",
      "modelo": "iPhone 17",
-     "stock": 1
+     "stock": 1,
+     "precio": 4050
     }
    ]
   },
@@ -1907,7 +2066,6 @@ window.CATALOGO = {
    "nombre": "Funda Vuelo Diseño",
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1916,12 +2074,14 @@ window.CATALOGO = {
     {
      "codigo": "14116",
      "modelo": "iPhone 14",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     },
     {
      "codigo": "14119",
      "modelo": "iPhone 16 Pro",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -1930,7 +2090,6 @@ window.CATALOGO = {
    "nombre": "Fundas Artiko",
    "categoria": "fundas",
    "descripcion": "Marca Artiko",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1939,7 +2098,8 @@ window.CATALOGO = {
     {
      "codigo": "10850",
      "modelo": "",
-     "stock": 114
+     "stock": 114,
+     "precio": 3175.88
     }
    ]
   },
@@ -1948,7 +2108,6 @@ window.CATALOGO = {
    "nombre": "Fundas Lisas Samsung Varias",
    "categoria": "fundas",
    "descripcion": "Marca Samsung · Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1957,7 +2116,8 @@ window.CATALOGO = {
     {
      "codigo": "16100",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -1966,7 +2126,6 @@ window.CATALOGO = {
    "nombre": "Fundas Reforzadas/con Correa/Anillo",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1975,7 +2134,8 @@ window.CATALOGO = {
     {
      "codigo": "10916",
      "modelo": "",
-     "stock": 390
+     "stock": 390,
+     "precio": 4523.76
     }
    ]
   },
@@ -1984,7 +2144,6 @@ window.CATALOGO = {
    "nombre": "Fundas Silicone MagSafe iPhone",
    "categoria": "fundas",
    "descripcion": "Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -1993,7 +2152,8 @@ window.CATALOGO = {
     {
      "codigo": "10440",
      "modelo": "",
-     "stock": 175
+     "stock": 175,
+     "precio": 6116.85
     }
    ]
   },
@@ -2002,7 +2162,6 @@ window.CATALOGO = {
    "nombre": "Silicone Case Original iPhone",
    "categoria": "fundas",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2011,7 +2170,8 @@ window.CATALOGO = {
     {
      "codigo": "10439",
      "modelo": "",
-     "stock": 309
+     "stock": 309,
+     "precio": 4117.5
     }
    ]
   },
@@ -2020,7 +2180,6 @@ window.CATALOGO = {
    "nombre": "Hidrogel Común",
    "categoria": "protectores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2029,7 +2188,8 @@ window.CATALOGO = {
     {
      "codigo": "10882",
      "modelo": "",
-     "stock": 169
+     "stock": 169,
+     "precio": 4194.61
     }
    ]
   },
@@ -2038,7 +2198,6 @@ window.CATALOGO = {
    "nombre": "Hidrogel Matte",
    "categoria": "protectores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2047,7 +2206,8 @@ window.CATALOGO = {
     {
      "codigo": "10904",
      "modelo": "",
-     "stock": 82
+     "stock": 82,
+     "precio": 4799.25
     }
    ]
   },
@@ -2056,7 +2216,6 @@ window.CATALOGO = {
    "nombre": "Infinity Glass",
    "categoria": "protectores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2065,7 +2224,8 @@ window.CATALOGO = {
     {
      "codigo": "INFINITY",
      "modelo": "",
-     "stock": 130
+     "stock": 130,
+     "precio": 2791.8
     }
    ]
   },
@@ -2074,7 +2234,6 @@ window.CATALOGO = {
    "nombre": "Nano Glass",
    "categoria": "protectores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2083,7 +2242,8 @@ window.CATALOGO = {
     {
      "codigo": "10885",
      "modelo": "",
-     "stock": 494
+     "stock": 494,
+     "precio": 1907.55
     }
    ]
   },
@@ -2092,7 +2252,6 @@ window.CATALOGO = {
    "nombre": "Protector Glass Antiespía 9D",
    "categoria": "protectores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2101,7 +2260,8 @@ window.CATALOGO = {
     {
      "codigo": "10635",
      "modelo": "",
-     "stock": 259
+     "stock": 259,
+     "precio": 1510.99
     }
    ]
   },
@@ -2110,7 +2270,6 @@ window.CATALOGO = {
    "nombre": "Protector Vidrio Templado 5D-9D Xiaomi",
    "categoria": "protectores",
    "descripcion": "Marca Xiaomi",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2119,7 +2278,8 @@ window.CATALOGO = {
     {
      "codigo": "10753",
      "modelo": "",
-     "stock": 2311
+     "stock": 2311,
+     "precio": 1106.99
     }
    ]
   },
@@ -2128,7 +2288,6 @@ window.CATALOGO = {
    "nombre": "Protector Vidrio Templado F2 Marca y Modelo Varios",
    "categoria": "protectores",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2137,7 +2296,8 @@ window.CATALOGO = {
     {
      "codigo": "10208",
      "modelo": "",
-     "stock": 237
+     "stock": 237,
+     "precio": 826.88
     }
    ]
   },
@@ -2146,7 +2306,6 @@ window.CATALOGO = {
    "nombre": "Vidrio Cámara Completa iPhone",
    "categoria": "protectores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2155,7 +2314,8 @@ window.CATALOGO = {
     {
      "codigo": "10938",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1358.61
     }
    ]
   },
@@ -2164,7 +2324,6 @@ window.CATALOGO = {
    "nombre": "Vidrio Líquido Titanium",
    "categoria": "protectores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2173,7 +2332,8 @@ window.CATALOGO = {
     {
      "codigo": "7449681293661",
      "modelo": "",
-     "stock": 120
+     "stock": 120,
+     "precio": 715.5
     }
    ]
   },
@@ -2182,7 +2342,6 @@ window.CATALOGO = {
    "nombre": "Vidrios Individual Cámara iPhone",
    "categoria": "protectores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2191,7 +2350,8 @@ window.CATALOGO = {
     {
      "codigo": "10918",
      "modelo": "",
-     "stock": 643
+     "stock": 643,
+     "precio": 2160
     }
    ]
   },
@@ -2200,7 +2360,6 @@ window.CATALOGO = {
    "nombre": "Adaptador Internacional",
    "categoria": "cargadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2209,7 +2368,8 @@ window.CATALOGO = {
     {
      "codigo": "10895",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 3267
     }
    ]
   },
@@ -2218,7 +2378,6 @@ window.CATALOGO = {
    "nombre": "Aro MagSafe Carga Inalámbrica",
    "categoria": "cargadores",
    "descripcion": "Inalámbrico · Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2227,7 +2386,8 @@ window.CATALOGO = {
     {
      "codigo": "AROMAGSAFE",
      "modelo": "",
-     "stock": 28
+     "stock": 28,
+     "precio": 3766.5
     }
    ]
   },
@@ -2236,7 +2396,6 @@ window.CATALOGO = {
    "nombre": "Base de Carga Inalámbrica 3 en 1",
    "categoria": "cargadores",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2245,7 +2404,8 @@ window.CATALOGO = {
     {
      "codigo": "58236589658",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 23085
     }
    ]
   },
@@ -2254,7 +2414,6 @@ window.CATALOGO = {
    "nombre": "Cabezal iPhone 20W Tipo C Certificado",
    "categoria": "cargadores",
    "descripcion": "20W · Lightning (iPhone) · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2263,7 +2422,8 @@ window.CATALOGO = {
     {
      "codigo": "190198889966",
      "modelo": "",
-     "stock": 28
+     "stock": 28,
+     "precio": 8105.4
     }
    ]
   },
@@ -2272,7 +2432,6 @@ window.CATALOGO = {
    "nombre": "Cabezal Samsung 25W Tipo C",
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 25W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2281,12 +2440,14 @@ window.CATALOGO = {
     {
      "codigo": "18011",
      "modelo": "Opción 1",
-     "stock": 29
+     "stock": 29,
+     "precio": null
     },
     {
      "codigo": "8806090134654",
      "modelo": "Opción 2",
-     "stock": 2
+     "stock": 2,
+     "precio": 6315.3
     }
    ]
   },
@@ -2295,7 +2456,6 @@ window.CATALOGO = {
    "nombre": "Cargador 4.8A Tipo C Royalcell RC5004800A",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 4.8A · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2304,7 +2464,8 @@ window.CATALOGO = {
     {
      "codigo": "7799635050339",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 2784.46
     }
    ]
   },
@@ -2313,7 +2474,6 @@ window.CATALOGO = {
    "nombre": "Cargador 5A Doble USB Royalcell Micro",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 5A · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2322,7 +2482,8 @@ window.CATALOGO = {
     {
      "codigo": "7799635050337",
      "modelo": "",
-     "stock": 40
+     "stock": 40,
+     "precio": 3048.84
     }
    ]
   },
@@ -2331,7 +2492,6 @@ window.CATALOGO = {
    "nombre": "Cargador 5A Doble USB Royalcell Tipo C",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 5A · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2340,7 +2500,8 @@ window.CATALOGO = {
     {
      "codigo": "7799635050336",
      "modelo": "",
-     "stock": 48
+     "stock": 48,
+     "precio": 3048.84
     }
    ]
   },
@@ -2349,7 +2510,6 @@ window.CATALOGO = {
    "nombre": "Cargador Base Inalámbrica Royalcell Ventosa RP9602",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2358,7 +2518,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350509487",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 9787.5
     }
    ]
   },
@@ -2367,7 +2528,6 @@ window.CATALOGO = {
    "nombre": "Cargador CLD Tipo C 25W Carga Rápida",
    "categoria": "cargadores",
    "descripcion": "Marca CLD · 25W · Tipo C · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2376,7 +2536,8 @@ window.CATALOGO = {
     {
      "codigo": "6966030800659",
      "modelo": "",
-     "stock": 12
+     "stock": 12,
+     "precio": 10687
     }
    ]
   },
@@ -2385,7 +2546,6 @@ window.CATALOGO = {
    "nombre": "Cargador Flux Tipo C 5.8A",
    "categoria": "cargadores",
    "descripcion": "5.8A · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2394,7 +2554,8 @@ window.CATALOGO = {
     {
      "codigo": "8140123166039",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -2403,7 +2564,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Energy Flux 15W iPhone",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 15W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2412,7 +2572,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079824",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 7926.82
     }
    ]
   },
@@ -2421,7 +2582,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Energy Flux 15W Tipo C",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 15W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2430,7 +2590,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079831",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 7926.82
     }
    ]
   },
@@ -2439,7 +2600,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Energy Flux 20W iPhone",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 20W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2448,7 +2608,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079886",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 13604.69
     }
    ]
   },
@@ -2457,7 +2618,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Energy Flux 20W iPhone Negro",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 20W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2466,7 +2626,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079916",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     }
    ]
   },
@@ -2475,7 +2636,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Mega 30W con Cable iPhone Blanco",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 30W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2484,7 +2644,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079947",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 25878.33
     }
    ]
   },
@@ -2493,7 +2654,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Mega 30W con Cable iPhone Negro",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 30W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2502,7 +2662,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079978",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": 25878.33
     }
    ]
   },
@@ -2511,7 +2672,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Mega 30W Fuente Blanco",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 30W",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2520,7 +2680,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079930",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 22263.98
     }
    ]
   },
@@ -2529,7 +2690,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Mega 30W Fuente Negro",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 30W",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2538,7 +2698,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079961",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 22262.85
     }
    ]
   },
@@ -2547,7 +2708,6 @@ window.CATALOGO = {
    "nombre": "Cargador Foxbox Mega 65W Tipo C Negro",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 65W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2556,7 +2716,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240080103",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 33262.65
     }
    ]
   },
@@ -2565,7 +2726,6 @@ window.CATALOGO = {
    "nombre": "Cargador Fuente Foxbox Flux 20W Blanco",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 20W",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2574,7 +2734,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079879",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 15177.37
     }
    ]
   },
@@ -2583,7 +2744,6 @@ window.CATALOGO = {
    "nombre": "Cargador Fuente Foxbox Flux 20W Negro",
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 20W",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2592,7 +2752,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240079909",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": 15177.37
     }
    ]
   },
@@ -2601,7 +2762,6 @@ window.CATALOGO = {
    "nombre": "Cargador Fuente Rápido 55W Legatus",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 55W · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2610,7 +2770,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350510827",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 5566.32
     }
    ]
   },
@@ -2619,7 +2780,6 @@ window.CATALOGO = {
    "nombre": "Cargador iPhone 4.8 RC504800E Legatus",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2628,7 +2788,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350512784",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 2859.3
     }
    ]
   },
@@ -2637,7 +2798,6 @@ window.CATALOGO = {
    "nombre": "Cargador iPhone 20W Royalcell RC12002800B",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 20W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2646,7 +2806,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350508329",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1919.36
     }
    ]
   },
@@ -2655,7 +2816,6 @@ window.CATALOGO = {
    "nombre": "Cargador iPhone Legatus RC12003800C 45W",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 45W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2664,7 +2824,8 @@ window.CATALOGO = {
     {
      "codigo": "7799635051220",
      "modelo": "",
-     "stock": 19
+     "stock": 19,
+     "precio": 7074
     }
    ]
   },
@@ -2673,7 +2834,6 @@ window.CATALOGO = {
    "nombre": "Cargador Karsen 2.1 CAR-2101",
    "categoria": "cargadores",
    "descripcion": "Marca Karsen",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2682,7 +2842,8 @@ window.CATALOGO = {
     {
      "codigo": "001316",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -2691,7 +2852,6 @@ window.CATALOGO = {
    "nombre": "Cargador Legatus 2.4A Micro",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 2.4A · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2700,7 +2860,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516188",
      "modelo": "",
-     "stock": 27
+     "stock": 27,
+     "precio": 1566.54
     }
    ]
   },
@@ -2709,7 +2870,6 @@ window.CATALOGO = {
    "nombre": "Cargador Micro 2.4 Royalcell RC5002400A",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2718,7 +2878,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350501467",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1896.05
     }
    ]
   },
@@ -2727,7 +2888,6 @@ window.CATALOGO = {
    "nombre": "Cargador Micro USB -Tipo C Legatus 3.4A RC5003400C",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 3.4A · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2736,7 +2896,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350510667",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 2430
     }
    ]
   },
@@ -2745,7 +2906,6 @@ window.CATALOGO = {
    "nombre": "Cargador Micro USB Yexa Rush",
    "categoria": "cargadores",
    "descripcion": "Marca Yexa · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2754,7 +2914,8 @@ window.CATALOGO = {
     {
      "codigo": "00WY9400FO002",
      "modelo": "",
-     "stock": 34
+     "stock": 34,
+     "precio": 5316
     }
    ]
   },
@@ -2763,7 +2924,6 @@ window.CATALOGO = {
    "nombre": "Cargador Motorola 50W + Cable C a C",
    "categoria": "cargadores",
    "descripcion": "Marca Motorola · 50W · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2772,7 +2932,8 @@ window.CATALOGO = {
     {
      "codigo": "7892545231300",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -2781,7 +2942,6 @@ window.CATALOGO = {
    "nombre": "Cargador Motorola Turbo Power 30+ V8",
    "categoria": "cargadores",
    "descripcion": "Marca Motorola · Micro USB · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2790,7 +2950,8 @@ window.CATALOGO = {
     {
      "codigo": "7890512364317",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3105
     }
    ]
   },
@@ -2799,7 +2960,6 @@ window.CATALOGO = {
    "nombre": "Cargador Pared Datacell iPhone 5G",
    "categoria": "cargadores",
    "descripcion": "Marca Datacell · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2808,7 +2968,8 @@ window.CATALOGO = {
     {
      "codigo": "10160",
      "modelo": "",
-     "stock": 18
+     "stock": 18,
+     "precio": 1130.62
     }
    ]
   },
@@ -2817,7 +2978,6 @@ window.CATALOGO = {
    "nombre": "Cargador Pared iPhone 3.6A QC Blanco Aló",
    "categoria": "cargadores",
    "descripcion": "Marca Aló · 3.6A · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2826,7 +2986,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240055804",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 3526.87
     }
    ]
   },
@@ -2835,7 +2996,6 @@ window.CATALOGO = {
    "nombre": "Cargador Pared iPhone 3.6A QC Negro Aló",
    "categoria": "cargadores",
    "descripcion": "Marca Aló · 3.6A · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2844,7 +3004,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240055811",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3526.87
     }
    ]
   },
@@ -2853,7 +3014,6 @@ window.CATALOGO = {
    "nombre": "Cargador Rápido 5.0A Tipo C Legatus 2USB",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 5.0A · Tipo C · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2862,7 +3022,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350518144",
      "modelo": "",
-     "stock": 36
+     "stock": 36,
+     "precio": null
     }
    ]
   },
@@ -2871,7 +3032,6 @@ window.CATALOGO = {
    "nombre": "Cargador Rápido Legatus 55W USB A+c",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 55W · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2880,7 +3040,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350517079",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 6100.92
     }
    ]
   },
@@ -2889,7 +3050,6 @@ window.CATALOGO = {
    "nombre": "Cargador Rápido Lightning Legatus 45W",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 45W · Lightning (iPhone) · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2898,7 +3058,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350510766",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 7074
     }
    ]
   },
@@ -2907,7 +3068,6 @@ window.CATALOGO = {
    "nombre": "Cargador Rápido Royalcell 55W Tipo C",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 55W · Tipo C · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2916,7 +3076,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350515310",
      "modelo": "",
-     "stock": 42
+     "stock": 42,
+     "precio": null
     }
    ]
   },
@@ -2925,7 +3086,6 @@ window.CATALOGO = {
    "nombre": "Cargador Royalcell 2.4A Micro",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 2.4A · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2934,7 +3094,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516591",
      "modelo": "",
-     "stock": 31
+     "stock": 31,
+     "precio": 2182.95
     }
    ]
   },
@@ -2943,7 +3104,6 @@ window.CATALOGO = {
    "nombre": "Cargador Royalcell 6A Tipo C a C 55W",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 55W · 6A · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2952,7 +3112,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516676",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -2961,7 +3122,6 @@ window.CATALOGO = {
    "nombre": "Cargador Royalcell 35W Tipo C",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 35W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2970,7 +3130,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350510735",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 5388.93
     }
    ]
   },
@@ -2979,7 +3140,6 @@ window.CATALOGO = {
    "nombre": "Cargador Royalcell 55W Lightning",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 55W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -2988,7 +3148,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516683",
      "modelo": "",
-     "stock": 26
+     "stock": 26,
+     "precio": 6100.92
     }
    ]
   },
@@ -2997,7 +3158,6 @@ window.CATALOGO = {
    "nombre": "Cargador Royalcell Carga Rápida Tipo C a C 20W",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 20W · Tipo C a Tipo C · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3006,7 +3166,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350517956",
      "modelo": "",
-     "stock": 51
+     "stock": 51,
+     "precio": 4103.39
     }
    ]
   },
@@ -3015,7 +3176,6 @@ window.CATALOGO = {
    "nombre": "Cargador Royalcell iPhone 45W",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 45W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3024,7 +3184,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350510704",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 5692.68
     }
    ]
   },
@@ -3033,7 +3194,6 @@ window.CATALOGO = {
    "nombre": "Cargador Samsung 45W + Cable Tipo C",
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 45W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3042,7 +3202,8 @@ window.CATALOGO = {
     {
      "codigo": "10218",
      "modelo": "",
-     "stock": 21
+     "stock": 21,
+     "precio": 6075
     }
    ]
   },
@@ -3051,7 +3212,6 @@ window.CATALOGO = {
    "nombre": "Cargador Samsung 45W USB-C c/ cable",
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 45W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3060,7 +3220,8 @@ window.CATALOGO = {
     {
      "codigo": "6984521230679",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 5910.3
     }
    ]
   },
@@ -3069,7 +3230,6 @@ window.CATALOGO = {
    "nombre": "Cargador Samsung Travel Adapter QAS-45",
    "categoria": "cargadores",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3078,7 +3238,8 @@ window.CATALOGO = {
     {
      "codigo": "8806071564876",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -3087,7 +3248,6 @@ window.CATALOGO = {
    "nombre": "Cargador Soporte Inalámbrico con Carga P4",
    "categoria": "cargadores",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3096,7 +3256,8 @@ window.CATALOGO = {
     {
      "codigo": "6972520250347",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 10027.8
     }
    ]
   },
@@ -3105,7 +3266,6 @@ window.CATALOGO = {
    "nombre": "Cargador Tipo C C2302 3.1",
    "categoria": "cargadores",
    "descripcion": "Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3114,7 +3274,8 @@ window.CATALOGO = {
     {
      "codigo": "6902130638501",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -3123,7 +3284,6 @@ window.CATALOGO = {
    "nombre": "Cargador Turbo 20W Legatus 5A iPhone",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 20W · 5A · Lightning (iPhone) · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3132,7 +3292,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350506165",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -3141,7 +3302,6 @@ window.CATALOGO = {
    "nombre": "Cargador USB Inalámbrico para Escritorio",
    "categoria": "cargadores",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3150,7 +3310,8 @@ window.CATALOGO = {
     {
      "codigo": "700306605984",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 14337
     }
    ]
   },
@@ -3159,7 +3320,6 @@ window.CATALOGO = {
    "nombre": "Cargador Viajero Tipo C Varios Modelos",
    "categoria": "cargadores",
    "descripcion": "Tipo C · Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3168,7 +3328,8 @@ window.CATALOGO = {
     {
      "codigo": "10167",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -3177,7 +3338,6 @@ window.CATALOGO = {
    "nombre": "Enchufe Adaptador",
    "categoria": "cargadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3186,7 +3346,8 @@ window.CATALOGO = {
     {
      "codigo": "ENCHUFE",
      "modelo": "",
-     "stock": 21
+     "stock": 21,
+     "precio": 953.21
     }
    ]
   },
@@ -3195,7 +3356,6 @@ window.CATALOGO = {
    "nombre": "Fuente 5W Certificado iPhone",
    "categoria": "cargadores",
    "descripcion": "5W · Lightning (iPhone) · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3204,17 +3364,20 @@ window.CATALOGO = {
     {
      "codigo": "885909464227",
      "modelo": "Opción 1",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     },
     {
      "codigo": "885909627301",
      "modelo": "Opción 2",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     },
     {
      "codigo": "885909627363",
      "modelo": "Opción 3",
-     "stock": 1
+     "stock": 1,
+     "precio": 5196.15
     }
    ]
   },
@@ -3223,7 +3386,6 @@ window.CATALOGO = {
    "nombre": "Fuente 35W iPhone Certificada",
    "categoria": "cargadores",
    "descripcion": "35W · Lightning (iPhone) · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3232,7 +3394,8 @@ window.CATALOGO = {
     {
      "codigo": "190199040670",
      "modelo": "",
-     "stock": 48
+     "stock": 48,
+     "precio": null
     }
    ]
   },
@@ -3241,7 +3404,6 @@ window.CATALOGO = {
    "nombre": "Fuente 55W Royalcell A+c 6A",
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 55W · 6A",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3250,7 +3412,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350515327",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4419.36
     }
    ]
   },
@@ -3259,7 +3422,6 @@ window.CATALOGO = {
    "nombre": "Fuente Carga Rápida Legatus 6A 55W Tipo C",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 55W · 6A · Tipo C · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3268,7 +3430,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350515358",
      "modelo": "",
-     "stock": 55
+     "stock": 55,
+     "precio": 4676.94
     }
    ]
   },
@@ -3277,7 +3440,6 @@ window.CATALOGO = {
    "nombre": "Fuente Flux 20W USB + C 5.8A",
    "categoria": "cargadores",
    "descripcion": "20W · 5.8A",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3286,7 +3448,8 @@ window.CATALOGO = {
     {
      "codigo": "7821234166088",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 2849.26
     }
    ]
   },
@@ -3295,7 +3458,6 @@ window.CATALOGO = {
    "nombre": "Fuente Motorola 50W 3.0",
    "categoria": "cargadores",
    "descripcion": "Marca Motorola · 50W",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3304,7 +3466,8 @@ window.CATALOGO = {
     {
      "codigo": "7892545231352",
      "modelo": "",
-     "stock": 24
+     "stock": 24,
+     "precio": 5103
     }
    ]
   },
@@ -3313,7 +3476,6 @@ window.CATALOGO = {
    "nombre": "Fuente Samsung 25W Tipo C",
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 25W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3322,7 +3484,8 @@ window.CATALOGO = {
     {
      "codigo": "10739",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -3331,7 +3494,6 @@ window.CATALOGO = {
    "nombre": "Fuente Samsung 25W Turbo Power Tipo C Negro",
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 25W · Tipo C · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3340,7 +3502,8 @@ window.CATALOGO = {
     {
      "codigo": "8806092064348",
      "modelo": "",
-     "stock": 9
+     "stock": 9,
+     "precio": null
     }
    ]
   },
@@ -3349,7 +3512,6 @@ window.CATALOGO = {
    "nombre": "Fuente USB a + C 55W Legatus",
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 55W",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3358,7 +3520,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350515334",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 4676.94
     }
    ]
   },
@@ -3367,7 +3530,6 @@ window.CATALOGO = {
    "nombre": "Fuente USB C+c 50W (certificado)",
    "categoria": "cargadores",
    "descripcion": "50W · Tipo C a Tipo C · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3376,7 +3538,8 @@ window.CATALOGO = {
     {
      "codigo": "CC50W",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 17448.75
     }
    ]
   },
@@ -3385,7 +3548,6 @@ window.CATALOGO = {
    "nombre": "Fuente Xiaomi 67W",
    "categoria": "cargadores",
    "descripcion": "Marca Xiaomi · 67W",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3394,7 +3556,8 @@ window.CATALOGO = {
     {
      "codigo": "6934177733659",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 6210.11
     }
    ]
   },
@@ -3403,7 +3566,6 @@ window.CATALOGO = {
    "nombre": "Fuente Xiaomi 120W",
    "categoria": "cargadores",
    "descripcion": "Marca Xiaomi · 120W",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3412,7 +3574,8 @@ window.CATALOGO = {
     {
      "codigo": "6934177733666",
      "modelo": "",
-     "stock": 23
+     "stock": 23,
+     "precio": 6973.94
     }
    ]
   },
@@ -3421,7 +3584,6 @@ window.CATALOGO = {
    "nombre": "MagSafe Charger",
    "categoria": "cargadores",
    "descripcion": "Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3430,7 +3592,8 @@ window.CATALOGO = {
     {
      "codigo": "194252192399",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 8927.55
     }
    ]
   },
@@ -3439,7 +3602,6 @@ window.CATALOGO = {
    "nombre": "MagSafe Charger Certificada",
    "categoria": "cargadores",
    "descripcion": "Certificado · Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3448,7 +3610,8 @@ window.CATALOGO = {
     {
      "codigo": "194252192467",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -3457,7 +3620,6 @@ window.CATALOGO = {
    "nombre": "Cable Aló Line 3A C a C",
    "categoria": "cables",
    "descripcion": "Marca Aló · 3A · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3466,7 +3628,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240083395",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 2249.37
     }
    ]
   },
@@ -3475,7 +3638,6 @@ window.CATALOGO = {
    "nombre": "Cable Aló Line 3A USB a C",
    "categoria": "cables",
    "descripcion": "Marca Aló · 3A",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3484,7 +3646,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240083371",
      "modelo": "",
-     "stock": 31
+     "stock": 31,
+     "precio": 2088.99
     }
    ]
   },
@@ -3493,7 +3656,6 @@ window.CATALOGO = {
    "nombre": "Cable Audio y Video 2 RCA a 3.5 1 m",
    "categoria": "cables",
    "descripcion": "1 m",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3502,7 +3664,8 @@ window.CATALOGO = {
     {
      "codigo": "10514",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": 1046.25
     }
    ]
   },
@@ -3511,7 +3674,6 @@ window.CATALOGO = {
    "nombre": "Cable Audio y Video 2 RCA a 3.5 1.5 M",
    "categoria": "cables",
    "descripcion": "1.5 m",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3520,7 +3682,8 @@ window.CATALOGO = {
     {
      "codigo": "10771",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1620
     }
    ]
   },
@@ -3529,7 +3692,6 @@ window.CATALOGO = {
    "nombre": "Cable Audio y Video 3 RCA / 3 RCA Procel",
    "categoria": "cables",
    "descripcion": "Marca Procel",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3538,7 +3700,8 @@ window.CATALOGO = {
     {
      "codigo": "10770",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 1620
     }
    ]
   },
@@ -3547,7 +3710,6 @@ window.CATALOGO = {
    "nombre": "Cable Audio y Video 3 RCA a 3.5 3 M",
    "categoria": "cables",
    "descripcion": "3 m",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3556,7 +3718,8 @@ window.CATALOGO = {
     {
      "codigo": "10515",
      "modelo": "",
-     "stock": 24
+     "stock": 24,
+     "precio": 1383.75
     }
    ]
   },
@@ -3565,7 +3728,6 @@ window.CATALOGO = {
    "nombre": "Cable Audio y Video Extensor 1 M sin Marca",
    "categoria": "cables",
    "descripcion": "1 m",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3574,7 +3736,8 @@ window.CATALOGO = {
     {
      "codigo": "10664",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     }
    ]
   },
@@ -3583,7 +3746,6 @@ window.CATALOGO = {
    "nombre": "Cable Auxiliar 3.5 Bolsita",
    "categoria": "cables",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3592,7 +3754,8 @@ window.CATALOGO = {
     {
      "codigo": "CABLEAUX",
      "modelo": "",
-     "stock": 66
+     "stock": 66,
+     "precio": 944.33
     }
    ]
   },
@@ -3601,7 +3764,6 @@ window.CATALOGO = {
    "nombre": "Cable Auxiliar Mallado Karsen Dorado",
    "categoria": "cables",
    "descripcion": "Marca Karsen",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3610,7 +3772,8 @@ window.CATALOGO = {
     {
      "codigo": "7244",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": null
     }
    ]
   },
@@ -3619,7 +3782,6 @@ window.CATALOGO = {
    "nombre": "Cable C a C 1 m iPhone Certificado",
    "categoria": "cables",
    "descripcion": "1 m · Tipo C a Tipo C · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3628,7 +3790,8 @@ window.CATALOGO = {
     {
      "codigo": "194252750612",
      "modelo": "",
-     "stock": 22
+     "stock": 22,
+     "precio": 2484.67
     }
    ]
   },
@@ -3637,7 +3800,6 @@ window.CATALOGO = {
    "nombre": "Cable Certificado USB a Lightning 2 m",
    "categoria": "cables",
    "descripcion": "2 m · Lightning (iPhone) · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3646,7 +3808,8 @@ window.CATALOGO = {
     {
      "codigo": "454759815526",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 2848.5
     }
    ]
   },
@@ -3655,7 +3818,6 @@ window.CATALOGO = {
    "nombre": "Cable Datos USB Magnético Tipo iPhone/C/Micro",
    "categoria": "cables",
    "descripcion": "Lightning (iPhone) · Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3664,7 +3826,8 @@ window.CATALOGO = {
     {
      "codigo": "10134",
      "modelo": "",
-     "stock": 21
+     "stock": 21,
+     "precio": null
     }
    ]
   },
@@ -3673,7 +3836,6 @@ window.CATALOGO = {
    "nombre": "Cable Datos USB Riing V8/T.C/IPH",
    "categoria": "cables",
    "descripcion": "Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3682,7 +3844,8 @@ window.CATALOGO = {
     {
      "codigo": "10867",
      "modelo": "",
-     "stock": 37
+     "stock": 37,
+     "precio": 860.62
     }
    ]
   },
@@ -3691,7 +3854,6 @@ window.CATALOGO = {
    "nombre": "Cable Datos USB Tipo C a iPhone",
    "categoria": "cables",
    "descripcion": "Tipo C a Lightning",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3700,7 +3862,8 @@ window.CATALOGO = {
     {
      "codigo": "10828",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 968.62
     }
    ]
   },
@@ -3709,7 +3872,6 @@ window.CATALOGO = {
    "nombre": "Cable Foxbox Axon Blanco",
    "categoria": "cables",
    "descripcion": "Marca Foxbox",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3718,7 +3880,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240087300",
      "modelo": "",
-     "stock": 11
+     "stock": 11,
+     "precio": 2818.8
     }
    ]
   },
@@ -3727,7 +3890,6 @@ window.CATALOGO = {
    "nombre": "Cable Foxbox Axon Negro",
    "categoria": "cables",
    "descripcion": "Marca Foxbox",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3736,7 +3898,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240087294",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 2818.8
     }
    ]
   },
@@ -3745,7 +3908,6 @@ window.CATALOGO = {
    "nombre": "Cable Foxbox Prism iPhone Blanco",
    "categoria": "cables",
    "descripcion": "Marca Foxbox · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3754,7 +3916,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240021915",
      "modelo": "",
-     "stock": 18
+     "stock": 18,
+     "precio": 5033.68
     }
    ]
   },
@@ -3763,7 +3926,6 @@ window.CATALOGO = {
    "nombre": "Cable Foxbox Prism iPhone Negro",
    "categoria": "cables",
    "descripcion": "Marca Foxbox · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3772,7 +3934,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240021922",
      "modelo": "",
-     "stock": 11
+     "stock": 11,
+     "precio": 4151.25
     }
    ]
   },
@@ -3781,7 +3944,6 @@ window.CATALOGO = {
    "nombre": "Cable Foxbox Prism iPhone Verde",
    "categoria": "cables",
    "descripcion": "Marca Foxbox · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3790,7 +3952,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240021946",
      "modelo": "",
-     "stock": 15
+     "stock": 15,
+     "precio": 4151.25
     }
    ]
   },
@@ -3799,7 +3962,6 @@ window.CATALOGO = {
    "nombre": "Cable Foxbox Prism Tipo C 1.25 m Blanco",
    "categoria": "cables",
    "descripcion": "Marca Foxbox · 1.25 m · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3808,7 +3970,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240028228",
      "modelo": "",
-     "stock": 11
+     "stock": 11,
+     "precio": 4173.93
     }
    ]
   },
@@ -3817,7 +3980,6 @@ window.CATALOGO = {
    "nombre": "Cable Foxbox Round 20W Azul Tipo C",
    "categoria": "cables",
    "descripcion": "Marca Foxbox · 20W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3826,7 +3988,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240049735",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 3973.05
     }
    ]
   },
@@ -3835,7 +3998,6 @@ window.CATALOGO = {
    "nombre": "Cable Foxbox Round iPhone Negro 20W",
    "categoria": "cables",
    "descripcion": "Marca Foxbox · 20W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3844,12 +4006,14 @@ window.CATALOGO = {
     {
      "codigo": "8804240049667",
      "modelo": "Opción 1",
-     "stock": 1
+     "stock": 1,
+     "precio": 6313.95
     },
     {
      "codigo": "8804240069566",
      "modelo": "Opción 2",
-     "stock": 11
+     "stock": 11,
+     "precio": null
     }
    ]
   },
@@ -3858,7 +4022,6 @@ window.CATALOGO = {
    "nombre": "Cable HDMI - Multi HDMI Mod. RH006",
    "categoria": "cables",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3867,7 +4030,8 @@ window.CATALOGO = {
     {
      "codigo": "7794348501628",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 3200.78
     }
    ]
   },
@@ -3876,7 +4040,6 @@ window.CATALOGO = {
    "nombre": "Cable HDMI 1.5 M",
    "categoria": "cables",
    "descripcion": "1.5 m",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3885,7 +4048,8 @@ window.CATALOGO = {
     {
      "codigo": "10863",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 2558.78
     }
    ]
   },
@@ -3894,7 +4058,6 @@ window.CATALOGO = {
    "nombre": "Cable HDMI 3 M",
    "categoria": "cables",
    "descripcion": "3 m",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3903,7 +4066,8 @@ window.CATALOGO = {
     {
      "codigo": "10141",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3146.17
     }
    ]
   },
@@ -3912,7 +4076,6 @@ window.CATALOGO = {
    "nombre": "Cable HDMI 5 M",
    "categoria": "cables",
    "descripcion": "5 m",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3921,7 +4084,8 @@ window.CATALOGO = {
     {
      "codigo": "6993765051087",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 7397.61
     }
    ]
   },
@@ -3930,7 +4094,6 @@ window.CATALOGO = {
    "nombre": "Cable Ibek Tipo C Pastel",
    "categoria": "cables",
    "descripcion": "Marca Ibek · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3939,7 +4102,8 @@ window.CATALOGO = {
     {
      "codigo": "7790839914182",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -3948,7 +4112,6 @@ window.CATALOGO = {
    "nombre": "Cable Imega C a C",
    "categoria": "cables",
    "descripcion": "Marca Imega · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3957,7 +4120,8 @@ window.CATALOGO = {
     {
      "codigo": "6984521223619",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 1502.55
     }
    ]
   },
@@ -3966,7 +4130,6 @@ window.CATALOGO = {
    "nombre": "Cable iPhone C a C 2 M Certificado",
    "categoria": "cables",
    "descripcion": "2 m · Tipo C a Tipo C · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3975,7 +4138,8 @@ window.CATALOGO = {
     {
      "codigo": "190198496265",
      "modelo": "",
-     "stock": 9
+     "stock": 9,
+     "precio": 2914.99
     }
    ]
   },
@@ -3984,7 +4148,6 @@ window.CATALOGO = {
    "nombre": "Cable iPhone Lightning a USB 1 M. Certificado",
    "categoria": "cables",
    "descripcion": "1 m · Lightning (iPhone) · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -3993,7 +4156,8 @@ window.CATALOGO = {
     {
      "codigo": "885909627424",
      "modelo": "",
-     "stock": 21
+     "stock": 21,
+     "precio": 2521.13
     }
    ]
   },
@@ -4002,7 +4166,6 @@ window.CATALOGO = {
    "nombre": "Cable Lambotech USB a C 5.1A LT-26118",
    "categoria": "cables",
    "descripcion": "Marca Lambotech · 5.1A",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4011,7 +4174,8 @@ window.CATALOGO = {
     {
      "codigo": "6598956635369",
      "modelo": "",
-     "stock": 68
+     "stock": 68,
+     "precio": 2349
     }
    ]
   },
@@ -4020,7 +4184,6 @@ window.CATALOGO = {
    "nombre": "Cable Legatus Carga Rápida 5A USB-Tipo C RC-5008",
    "categoria": "cables",
    "descripcion": "Marca Legatus · 5A · Tipo C · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4029,7 +4192,8 @@ window.CATALOGO = {
     {
      "codigo": "5008TC",
      "modelo": "",
-     "stock": 10
+     "stock": 10,
+     "precio": null
     }
    ]
   },
@@ -4038,7 +4202,6 @@ window.CATALOGO = {
    "nombre": "Cable Legatus USB Micro 5A RC-5008",
    "categoria": "cables",
    "descripcion": "Marca Legatus · 5A · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4047,7 +4210,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350507810",
      "modelo": "",
-     "stock": 15
+     "stock": 15,
+     "precio": 1160
     }
    ]
   },
@@ -4056,7 +4220,6 @@ window.CATALOGO = {
    "nombre": "Cable Lightning y C 27W 4 en 1",
    "categoria": "cables",
    "descripcion": "27W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4065,7 +4228,8 @@ window.CATALOGO = {
     {
      "codigo": "6975465454511",
      "modelo": "",
-     "stock": 66
+     "stock": 66,
+     "precio": null
     }
    ]
   },
@@ -4074,7 +4238,6 @@ window.CATALOGO = {
    "nombre": "Cable Micro Dinax Power 5.1A",
    "categoria": "cables",
    "descripcion": "Marca Dinax · 5.1A · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4083,7 +4246,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145009936",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1408.98
     }
    ]
   },
@@ -4092,7 +4256,6 @@ window.CATALOGO = {
    "nombre": "Cable Micro Ibek 6 a",
    "categoria": "cables",
    "descripcion": "Marca Ibek · 6A · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4101,7 +4264,8 @@ window.CATALOGO = {
     {
      "codigo": "7884515646617",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1383.75
     }
    ]
   },
@@ -4110,7 +4274,6 @@ window.CATALOGO = {
    "nombre": "Cable Micro V8 Turbo",
    "categoria": "cables",
    "descripcion": "Micro USB · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4119,7 +4282,8 @@ window.CATALOGO = {
     {
      "codigo": "DY-CA-245M",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1263.6
     }
    ]
   },
@@ -4128,7 +4292,6 @@ window.CATALOGO = {
    "nombre": "Cable Pro 21 Tipo C a C 65W Mallado",
    "categoria": "cables",
    "descripcion": "65W · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4137,7 +4300,8 @@ window.CATALOGO = {
     {
      "codigo": "7793473055006",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     }
    ]
   },
@@ -4146,7 +4310,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell 2 m Tipo C - iPhone",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 2 m · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4155,7 +4318,8 @@ window.CATALOGO = {
     {
      "codigo": "6850456930000",
      "modelo": "",
-     "stock": 10
+     "stock": 10,
+     "precio": 2813.62
     }
    ]
   },
@@ -4164,7 +4328,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell 5A RC-5023 45W C-iPhone",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 45W · 5A · Tipo C a Lightning",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4173,7 +4336,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350520529",
      "modelo": "",
-     "stock": 32
+     "stock": 32,
+     "precio": null
     }
    ]
   },
@@ -4182,7 +4346,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell 5A RC-5053 45W C-C",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 45W · 5A · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4191,7 +4354,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350520512",
      "modelo": "",
-     "stock": 52
+     "stock": 52,
+     "precio": null
     }
    ]
   },
@@ -4200,7 +4364,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell 5A Tipo C a C 2 m RC-5018",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 5A · 2 m · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4209,7 +4372,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350517949",
      "modelo": "",
-     "stock": 84
+     "stock": 84,
+     "precio": 2698.92
     }
    ]
   },
@@ -4218,7 +4382,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell Carga Rápida 5A Lightning RC-5009",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 5A · Lightning (iPhone) · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4227,7 +4390,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350512135",
      "modelo": "",
-     "stock": 20
+     "stock": 20,
+     "precio": null
     }
    ]
   },
@@ -4236,7 +4400,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell Carga Rápida Tipo C a C RC-5015",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Tipo C a Tipo C · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4245,7 +4408,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350517123",
      "modelo": "",
-     "stock": 28
+     "stock": 28,
+     "precio": 2387.88
     }
    ]
   },
@@ -4254,7 +4418,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell RC-5006 USB-Micro",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4263,7 +4426,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350507827",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": null
     }
    ]
   },
@@ -4272,7 +4436,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell RC-5017 C-iPhone 2 M",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 2 m · Tipo C a Lightning",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4281,7 +4444,8 @@ window.CATALOGO = {
     {
      "codigo": "RC5017IPH",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": null
     }
    ]
   },
@@ -4290,7 +4454,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell RC-5019 USB-Micro",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4299,7 +4462,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350518779",
      "modelo": "",
-     "stock": 62
+     "stock": 62,
+     "precio": 1736
     }
    ]
   },
@@ -4308,7 +4472,6 @@ window.CATALOGO = {
    "nombre": "Cable Royalcell RC5009 Micro",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4317,7 +4480,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350512210",
      "modelo": "",
-     "stock": 57
+     "stock": 57,
+     "precio": 1330.34
     }
    ]
   },
@@ -4326,7 +4490,6 @@ window.CATALOGO = {
    "nombre": "Cable Samsung Tipo C 3.0 35W",
    "categoria": "cables",
    "descripcion": "Marca Samsung · 35W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4335,7 +4498,8 @@ window.CATALOGO = {
     {
      "codigo": "8945637653477",
      "modelo": "",
-     "stock": 15
+     "stock": 15,
+     "precio": 0.82
     }
    ]
   },
@@ -4344,7 +4508,6 @@ window.CATALOGO = {
    "nombre": "Cable Samsung Tipo C a C",
    "categoria": "cables",
    "descripcion": "Marca Samsung · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4353,12 +4516,14 @@ window.CATALOGO = {
     {
      "codigo": "7848456025450",
      "modelo": "Opción 1",
-     "stock": 4
+     "stock": 4,
+     "precio": 1932.66
     },
     {
      "codigo": "CABLESMCAC",
      "modelo": "Opción 2",
-     "stock": 18
+     "stock": 18,
+     "precio": 2112.75
     }
    ]
   },
@@ -4367,7 +4532,6 @@ window.CATALOGO = {
    "nombre": "Cable Seisa 2 en 1 USB Micro-iPhone",
    "categoria": "cables",
    "descripcion": "Marca Seisa · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4376,7 +4540,8 @@ window.CATALOGO = {
     {
      "codigo": "10154",
      "modelo": "",
-     "stock": 19
+     "stock": 19,
+     "precio": 573.75
     }
    ]
   },
@@ -4385,7 +4550,6 @@ window.CATALOGO = {
    "nombre": "Cable Tipo C a C CLD 4 en 1 (65W/PD27W)",
    "categoria": "cables",
    "descripcion": "Marca CLD · 65W · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4394,7 +4558,8 @@ window.CATALOGO = {
     {
      "codigo": "6902303301010",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 4252.5
     }
    ]
   },
@@ -4403,7 +4568,6 @@ window.CATALOGO = {
    "nombre": "Cable Tipo C a C Otawa 30W",
    "categoria": "cables",
    "descripcion": "Marca Otawa · 30W · Tipo C a Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4412,7 +4576,8 @@ window.CATALOGO = {
     {
      "codigo": "8862910251482",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1080
     }
    ]
   },
@@ -4421,7 +4586,6 @@ window.CATALOGO = {
    "nombre": "Cable Tipo C a Lightning 1 m Certificado",
    "categoria": "cables",
    "descripcion": "1 m · Tipo C a Lightning · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4430,7 +4594,8 @@ window.CATALOGO = {
     {
      "codigo": "195949085611",
      "modelo": "",
-     "stock": 14
+     "stock": 14,
+     "precio": 3896
     }
    ]
   },
@@ -4439,7 +4604,6 @@ window.CATALOGO = {
    "nombre": "Cable Tipo C Macaron",
    "categoria": "cables",
    "descripcion": "Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4448,7 +4612,8 @@ window.CATALOGO = {
     {
      "codigo": "6917492169501",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1424.25
     }
    ]
   },
@@ -4457,7 +4622,6 @@ window.CATALOGO = {
    "nombre": "Cable Tipo C Samsung 25W",
    "categoria": "cables",
    "descripcion": "Marca Samsung · 25W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4466,7 +4630,8 @@ window.CATALOGO = {
     {
      "codigo": "7899584658928",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -4475,7 +4640,6 @@ window.CATALOGO = {
    "nombre": "Cable USB + Tipo C Samsung/ Motorola 3.0",
    "categoria": "cables",
    "descripcion": "Marca Samsung · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4484,7 +4648,8 @@ window.CATALOGO = {
     {
      "codigo": "44658472",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 1636.31
     }
    ]
   },
@@ -4493,7 +4658,6 @@ window.CATALOGO = {
    "nombre": "Cable USB 2.4A Tipo C LED Fox Box Celeste",
    "categoria": "cables",
    "descripcion": "Marca Foxbox · 2.4A · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4502,7 +4666,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240064844",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -4511,7 +4676,6 @@ window.CATALOGO = {
    "nombre": "Cable USB Legatus 5005 iPhone",
    "categoria": "cables",
    "descripcion": "Marca Legatus · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4520,7 +4684,8 @@ window.CATALOGO = {
     {
      "codigo": "5005IPH",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 1150.52
     }
    ]
   },
@@ -4529,7 +4694,6 @@ window.CATALOGO = {
    "nombre": "Cable USB Legatus 5005 Micro USB",
    "categoria": "cables",
    "descripcion": "Marca Legatus · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4538,7 +4702,8 @@ window.CATALOGO = {
     {
      "codigo": "5005MICRO",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1264.25
     }
    ]
   },
@@ -4547,7 +4712,6 @@ window.CATALOGO = {
    "nombre": "Cable USB Micro Samsung/Motorola 3.0",
    "categoria": "cables",
    "descripcion": "Marca Samsung · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4556,7 +4720,8 @@ window.CATALOGO = {
     {
      "codigo": "10335",
      "modelo": "",
-     "stock": 78
+     "stock": 78,
+     "precio": 1430.01
     }
    ]
   },
@@ -4565,7 +4730,6 @@ window.CATALOGO = {
    "nombre": "Cable USB Micro USB",
    "categoria": "cables",
    "descripcion": "Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4574,7 +4738,8 @@ window.CATALOGO = {
     {
      "codigo": "10184",
      "modelo": "",
-     "stock": 26
+     "stock": 26,
+     "precio": 610.2
     }
    ]
   },
@@ -4583,7 +4748,6 @@ window.CATALOGO = {
    "nombre": "Cable USB Tipo C a Lightning 1 m (certificado)",
    "categoria": "cables",
    "descripcion": "1 m · Tipo C a Lightning · Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4592,7 +4756,8 @@ window.CATALOGO = {
     {
      "codigo": "888462496988",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -4601,7 +4766,6 @@ window.CATALOGO = {
    "nombre": "Cable USB Tipo C Royalcell RC-5013",
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4610,7 +4774,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516652",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -4619,7 +4784,6 @@ window.CATALOGO = {
    "nombre": "Cables Datos y Carga Micro USB 3.1 Spot Negro",
    "categoria": "cables",
    "descripcion": "Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4628,7 +4792,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240066701",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1890
     }
    ]
   },
@@ -4637,7 +4802,6 @@ window.CATALOGO = {
    "nombre": "Cables Datos y Carga Micro USB 3.1 Spot Rosa",
    "categoria": "cables",
    "descripcion": "Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4646,7 +4810,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240066749",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1890
     }
    ]
   },
@@ -4655,7 +4820,6 @@ window.CATALOGO = {
    "nombre": "Cables USB Tipo C RC-5006",
    "categoria": "cables",
    "descripcion": "Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4664,7 +4828,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350507834",
      "modelo": "",
-     "stock": 59
+     "stock": 59,
+     "precio": 1480.95
     }
    ]
   },
@@ -4673,7 +4838,6 @@ window.CATALOGO = {
    "nombre": "Extensor USB Macho a Hembra",
    "categoria": "cables",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4682,7 +4846,8 @@ window.CATALOGO = {
     {
      "codigo": "10131",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -4691,7 +4856,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto 3.6A Entrada Tipo C + USB Legatus LC-5002",
    "categoria": "auto",
    "descripcion": "Marca Legatus · 3.6A",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4700,7 +4864,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350508633",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 5783.4
     }
    ]
   },
@@ -4709,7 +4874,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto 12V Micro USB LC-5001 Legatus",
    "categoria": "auto",
    "descripcion": "Marca Legatus · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4718,7 +4882,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350508619",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 2058.41
     }
    ]
   },
@@ -4727,7 +4892,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto 12V Royalcell Micro 4.8A",
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 4.8A · Micro USB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4736,7 +4900,8 @@ window.CATALOGO = {
     {
      "codigo": "7790600304815",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -4745,7 +4910,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto Legatus 3.8A Lightning",
    "categoria": "auto",
    "descripcion": "Marca Legatus · 3.8A · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4754,7 +4918,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350519769",
      "modelo": "",
-     "stock": 14
+     "stock": 14,
+     "precio": 2264.08
     }
    ]
   },
@@ -4763,7 +4928,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto Legatus 3.8A Tipo C",
    "categoria": "auto",
    "descripcion": "Marca Legatus · 3.8A · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4772,7 +4936,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350519752",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 2264.08
     }
    ]
   },
@@ -4781,7 +4946,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto Power 2.1 iPhone",
    "categoria": "auto",
    "descripcion": "Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4790,7 +4954,8 @@ window.CATALOGO = {
     {
      "codigo": "6920467900061",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 1896.75
     }
    ]
   },
@@ -4799,7 +4964,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto Royalcell 4.8A Lightning RC-4803",
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 4.8A · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4808,7 +4972,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350519813",
      "modelo": "",
-     "stock": 14
+     "stock": 14,
+     "precio": null
     }
    ]
   },
@@ -4817,7 +4982,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto Royalcell iPhone 30W RC4804",
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 30W · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4826,7 +4990,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350519837",
      "modelo": "",
-     "stock": 23
+     "stock": 23,
+     "precio": 5644.35
     }
    ]
   },
@@ -4835,7 +5000,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto USB 3.1A Imax",
    "categoria": "auto",
    "descripcion": "Marca Imax · 3.1A",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4844,7 +5008,8 @@ window.CATALOGO = {
     {
      "codigo": "6971469290117",
      "modelo": "",
-     "stock": 15
+     "stock": 15,
+     "precio": 1974.38
     }
    ]
   },
@@ -4853,7 +5018,6 @@ window.CATALOGO = {
    "nombre": "Cargador Auto USB 12 Vts Gen Blanco",
    "categoria": "auto",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4862,7 +5026,8 @@ window.CATALOGO = {
     {
      "codigo": "10136",
      "modelo": "",
-     "stock": 335
+     "stock": 335,
+     "precio": 580.5
     }
    ]
   },
@@ -4871,7 +5036,6 @@ window.CATALOGO = {
    "nombre": "Cargador de Auto 3.1 Dinax",
    "categoria": "auto",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4880,7 +5044,8 @@ window.CATALOGO = {
     {
      "codigo": "10963",
      "modelo": "",
-     "stock": 17
+     "stock": 17,
+     "precio": 899.1
     }
    ]
   },
@@ -4889,7 +5054,6 @@ window.CATALOGO = {
    "nombre": "Cargador de Auto Legatus LC-5017 5A a + C iPhone",
    "categoria": "auto",
    "descripcion": "Marca Legatus · 5A · Lightning (iPhone)",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4898,7 +5062,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350517789",
      "modelo": "",
-     "stock": 28
+     "stock": 28,
+     "precio": 4370.76
     }
    ]
   },
@@ -4907,7 +5072,6 @@ window.CATALOGO = {
    "nombre": "Cargador de Auto Royalcell 30W USB-C",
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 30W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4916,7 +5080,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350519820",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     }
    ]
   },
@@ -4925,7 +5090,6 @@ window.CATALOGO = {
    "nombre": "Cargador de Auto Royalcell 38W RC4806 Tipo C",
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 38W · Tipo C",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4934,7 +5098,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350519691",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 6353.64
     }
    ]
   },
@@ -4943,7 +5108,6 @@ window.CATALOGO = {
    "nombre": "In-Car Wireless FM Transmisor",
    "categoria": "auto",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4952,7 +5116,8 @@ window.CATALOGO = {
     {
      "codigo": "6942007634304",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -4961,7 +5126,6 @@ window.CATALOGO = {
    "nombre": "Reproductor de FM Legatus G7",
    "categoria": "auto",
    "descripcion": "Marca Legatus",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4970,7 +5134,8 @@ window.CATALOGO = {
     {
      "codigo": "BT53G7",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 3709.8
     }
    ]
   },
@@ -4979,7 +5144,6 @@ window.CATALOGO = {
    "nombre": "Transmisor FM/Encendedor Promo",
    "categoria": "auto",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -4988,7 +5152,8 @@ window.CATALOGO = {
     {
      "codigo": "TRANSMISOR",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 1755
     }
    ]
   },
@@ -4997,7 +5162,6 @@ window.CATALOGO = {
    "nombre": "Cargador Portátil Hytoshi 20000 mAh PB-40 con Cables",
    "categoria": "powerbanks",
    "descripcion": "Marca Hytoshi · 20000 mAh",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5006,7 +5170,8 @@ window.CATALOGO = {
     {
      "codigo": "8320250421113",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5015,7 +5180,6 @@ window.CATALOGO = {
    "nombre": "Cargador Portátil Hytoshi 20000 mAh Wireless PB-50 con Cables",
    "categoria": "powerbanks",
    "descripcion": "Marca Hytoshi · 20000 mAh · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5024,7 +5188,8 @@ window.CATALOGO = {
     {
      "codigo": "PB50",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5033,7 +5198,6 @@ window.CATALOGO = {
    "nombre": "Cargador Portátil Ibek 10.000 mAh PD-150",
    "categoria": "powerbanks",
    "descripcion": "Marca Ibek · 10000 mAh",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5042,7 +5206,8 @@ window.CATALOGO = {
     {
      "codigo": "7790839912386",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 9440.55
     }
    ]
   },
@@ -5051,7 +5216,6 @@ window.CATALOGO = {
    "nombre": "Cargador Portátil Lambotech 20.000 mAh 4 Puertos",
    "categoria": "powerbanks",
    "descripcion": "Marca Lambotech · 20000 mAh",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5060,7 +5224,8 @@ window.CATALOGO = {
     {
      "codigo": "6918882660103",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5069,7 +5234,6 @@ window.CATALOGO = {
    "nombre": "Cargador Portátil Lambotech 20.000 mAh PL21-22",
    "categoria": "powerbanks",
    "descripcion": "Marca Lambotech · 20000 mAh",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5078,7 +5242,8 @@ window.CATALOGO = {
     {
      "codigo": "6918882660042",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 14647
     }
    ]
   },
@@ -5087,7 +5252,6 @@ window.CATALOGO = {
    "nombre": "Cargador Portátil Lambotech 20000 mAh con Cables PL-40",
    "categoria": "powerbanks",
    "descripcion": "Marca Lambotech · 20000 mAh",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5096,7 +5260,8 @@ window.CATALOGO = {
     {
      "codigo": "6918882660073",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5105,7 +5270,6 @@ window.CATALOGO = {
    "nombre": "Power Bank Samsung 12000",
    "categoria": "powerbanks",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5114,7 +5278,8 @@ window.CATALOGO = {
     {
      "codigo": "10445",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5123,7 +5288,6 @@ window.CATALOGO = {
    "nombre": "Powerbank Super Fast 20000 mAh",
    "categoria": "powerbanks",
    "descripcion": "20000 mAh · Carga rápida",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5132,7 +5296,8 @@ window.CATALOGO = {
     {
      "codigo": "2400000480129",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 13905
     }
    ]
   },
@@ -5141,7 +5306,6 @@ window.CATALOGO = {
    "nombre": "Auricular AirPods 4 Generación Certificado",
    "categoria": "auriculares",
    "descripcion": "Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5150,7 +5314,8 @@ window.CATALOGO = {
     {
      "codigo": "195949689871",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -5159,7 +5324,6 @@ window.CATALOGO = {
    "nombre": "Auricular Aló Sharp",
    "categoria": "auriculares",
    "descripcion": "Marca Aló",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5168,7 +5332,8 @@ window.CATALOGO = {
     {
      "codigo": "AURISHARP",
      "modelo": "",
-     "stock": 384
+     "stock": 384,
+     "precio": 1558.89
     }
    ]
   },
@@ -5177,7 +5342,6 @@ window.CATALOGO = {
    "nombre": "Auricular Bht RW-P060 Royalcell",
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5186,7 +5350,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350509883",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 7860.24
     }
    ]
   },
@@ -5195,7 +5360,6 @@ window.CATALOGO = {
    "nombre": "Auricular BT Personaje",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5204,7 +5368,8 @@ window.CATALOGO = {
     {
      "codigo": "10518",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5213,7 +5378,6 @@ window.CATALOGO = {
    "nombre": "Auricular con Cable Bass Earphones L29",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5222,7 +5386,8 @@ window.CATALOGO = {
     {
      "codigo": "4412636520177",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 1451.25
     }
    ]
   },
@@ -5231,7 +5396,6 @@ window.CATALOGO = {
    "nombre": "Auricular con Cable Infantil",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5240,7 +5404,8 @@ window.CATALOGO = {
     {
      "codigo": "6897854848414",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 2852.55
     }
    ]
   },
@@ -5249,7 +5414,6 @@ window.CATALOGO = {
    "nombre": "Auricular con Cable RE-D21 Arcoíris Royalcell",
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5258,7 +5422,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350501733",
      "modelo": "",
-     "stock": 12
+     "stock": 12,
+     "precio": 1218.08
     }
    ]
   },
@@ -5267,7 +5432,6 @@ window.CATALOGO = {
    "nombre": "Auricular con Cable U19/U24/XO",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5276,7 +5440,8 @@ window.CATALOGO = {
     {
      "codigo": "10765",
      "modelo": "",
-     "stock": 12
+     "stock": 12,
+     "precio": 1333.75
     }
    ]
   },
@@ -5285,7 +5450,6 @@ window.CATALOGO = {
    "nombre": "Auricular D21",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5294,7 +5458,8 @@ window.CATALOGO = {
     {
      "codigo": "6992056352858",
      "modelo": "",
-     "stock": 13
+     "stock": 13,
+     "precio": 1175.9
     }
    ]
   },
@@ -5303,7 +5468,6 @@ window.CATALOGO = {
    "nombre": "Auricular EarPods Certificado con Entrada C",
    "categoria": "auriculares",
    "descripcion": "Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5312,7 +5476,8 @@ window.CATALOGO = {
     {
      "codigo": "195949121487",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 11743.65
     }
    ]
   },
@@ -5321,7 +5486,6 @@ window.CATALOGO = {
    "nombre": "Auricular EarPods Lightning BT (certificado)",
    "categoria": "auriculares",
    "descripcion": "Certificado · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5330,7 +5494,8 @@ window.CATALOGO = {
     {
      "codigo": "190198001733",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 9477
     }
    ]
   },
@@ -5339,7 +5504,6 @@ window.CATALOGO = {
    "nombre": "Auricular Gamer GM001 GM002 GM011 GM012 GM014",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5348,7 +5512,8 @@ window.CATALOGO = {
     {
      "codigo": "10827",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -5357,7 +5522,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico A6S",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5366,7 +5530,8 @@ window.CATALOGO = {
     {
      "codigo": "10999",
      "modelo": "",
-     "stock": 22
+     "stock": 22,
+     "precio": 5439.96
     }
    ]
   },
@@ -5375,7 +5540,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico A6S Legatus",
    "categoria": "auriculares",
    "descripcion": "Marca Legatus · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5384,7 +5548,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516430",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5393,7 +5558,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico Airdots Pro con Visor",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5402,7 +5566,8 @@ window.CATALOGO = {
     {
      "codigo": "7867866138550",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 8900.28
     }
    ]
   },
@@ -5411,7 +5576,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico AURIFLY6",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5420,7 +5584,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145008113",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -5429,7 +5594,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico Certificado AirPods Pro 2",
    "categoria": "auriculares",
    "descripcion": "Certificado · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5438,12 +5602,14 @@ window.CATALOGO = {
     {
      "codigo": "194253397823",
      "modelo": "Opción 1",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     },
     {
      "codigo": "195949052507",
      "modelo": "Opción 2",
-     "stock": 1
+     "stock": 1,
+     "precio": 20587.5
     }
    ]
   },
@@ -5452,7 +5618,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico INPODS12",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5461,7 +5626,8 @@ window.CATALOGO = {
     {
      "codigo": "INPODS12",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 5514.63
     }
    ]
   },
@@ -5470,7 +5636,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico Royalcell RM-700",
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5479,7 +5644,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516515",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 11796.84
     }
    ]
   },
@@ -5488,7 +5654,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico Ultrapods Max Negro",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5497,7 +5662,8 @@ window.CATALOGO = {
     {
      "codigo": "9678142473313",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 5349.38
     }
    ]
   },
@@ -5506,7 +5672,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico Ultrapods Max Verde",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5515,7 +5680,8 @@ window.CATALOGO = {
     {
      "codigo": "9678142434758",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 5349.38
     }
    ]
   },
@@ -5524,7 +5690,6 @@ window.CATALOGO = {
    "nombre": "Auricular Inalámbrico Ultrapods Pro",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5533,7 +5698,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145011564",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5542,7 +5708,6 @@ window.CATALOGO = {
    "nombre": "Auricular JBL Buds Metal 630 Original",
    "categoria": "auriculares",
    "descripcion": "Marca JBL",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5551,7 +5716,8 @@ window.CATALOGO = {
     {
      "codigo": "6520250430630",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 27145
     }
    ]
   },
@@ -5560,7 +5726,6 @@ window.CATALOGO = {
    "nombre": "Auricular JBL T760 BT Replica",
    "categoria": "auriculares",
    "descripcion": "Marca JBL · Inalámbrico · Réplica",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5569,7 +5734,8 @@ window.CATALOGO = {
     {
      "codigo": "2400000249214",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 18960.75
     }
    ]
   },
@@ -5578,7 +5744,6 @@ window.CATALOGO = {
    "nombre": "Auricular JBL Wave 380 Réplica",
    "categoria": "auriculares",
    "descripcion": "Marca JBL · Réplica",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5587,7 +5752,8 @@ window.CATALOGO = {
     {
      "codigo": "6925281959202",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 22512.96
     }
    ]
   },
@@ -5596,7 +5762,6 @@ window.CATALOGO = {
    "nombre": "Auricular Royalcell Inalámbrico RW-P070",
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5605,7 +5770,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350509876",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 9548.55
     }
    ]
   },
@@ -5614,7 +5780,6 @@ window.CATALOGO = {
    "nombre": "Auricular Royalcell RE-1002 Celeste",
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5623,7 +5788,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350504659",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1330.34
     }
    ]
   },
@@ -5632,7 +5798,6 @@ window.CATALOGO = {
    "nombre": "Auricular Royalcell RE-1002 Violeta",
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5641,7 +5806,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350504642",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1330.34
     }
    ]
   },
@@ -5650,7 +5816,6 @@ window.CATALOGO = {
    "nombre": "Auricular Samsung AKG Tipo C",
    "categoria": "auriculares",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5659,7 +5824,8 @@ window.CATALOGO = {
     {
      "codigo": "8806088843452",
      "modelo": "",
-     "stock": 24
+     "stock": 24,
+     "precio": 3.33
     }
    ]
   },
@@ -5668,7 +5834,6 @@ window.CATALOGO = {
    "nombre": "Auricular Samsung S10+ AKG",
    "categoria": "auriculares",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5677,7 +5842,8 @@ window.CATALOGO = {
     {
      "codigo": "6999969795666",
      "modelo": "",
-     "stock": 21
+     "stock": 21,
+     "precio": 2220.75
     }
    ]
   },
@@ -5686,7 +5852,6 @@ window.CATALOGO = {
    "nombre": "Auricular Ultrapods Pro Colores Varios",
    "categoria": "auriculares",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5695,7 +5860,8 @@ window.CATALOGO = {
     {
      "codigo": "6917492457721",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 6566.4
     }
    ]
   },
@@ -5704,7 +5870,6 @@ window.CATALOGO = {
    "nombre": "Auricular Vincha Bluetooth Gatito P47 M",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5713,7 +5878,8 @@ window.CATALOGO = {
     {
      "codigo": "6954774700472",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 6399
     }
    ]
   },
@@ -5722,7 +5888,6 @@ window.CATALOGO = {
    "nombre": "Auricular Vincha Bluetooth Noga Inalámbrico Mod. NG-BT05",
    "categoria": "auriculares",
    "descripcion": "Marca Noga · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5731,7 +5896,8 @@ window.CATALOGO = {
     {
      "codigo": "7798137709011",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -5740,7 +5906,6 @@ window.CATALOGO = {
    "nombre": "Auricular Vincha Bluetooth para Televisión",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5749,7 +5914,8 @@ window.CATALOGO = {
     {
      "codigo": "6936308200450",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5758,7 +5924,6 @@ window.CATALOGO = {
    "nombre": "Auricular Vincha Cable HD-088",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5767,7 +5932,8 @@ window.CATALOGO = {
     {
      "codigo": "10853",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 2403
     }
    ]
   },
@@ -5776,7 +5942,6 @@ window.CATALOGO = {
    "nombre": "Auricular Vincha Cable Keeka Mod. U8",
    "categoria": "auriculares",
    "descripcion": "Marca Keeka",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5785,7 +5950,8 @@ window.CATALOGO = {
     {
      "codigo": "6921515602425A",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5794,7 +5960,6 @@ window.CATALOGO = {
    "nombre": "Auricular Vincha JBL Harman Tune 520 BT",
    "categoria": "auriculares",
    "descripcion": "Marca JBL · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5803,7 +5968,8 @@ window.CATALOGO = {
     {
      "codigo": "6982023105204",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -5812,7 +5978,6 @@ window.CATALOGO = {
    "nombre": "Auricular Vincha Malibu Extreme 2961",
    "categoria": "auriculares",
    "descripcion": "Marca Malibu",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5821,7 +5986,8 @@ window.CATALOGO = {
     {
      "codigo": "9760560054202",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5830,7 +5996,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Certificados EarPods Lightning",
    "categoria": "auriculares",
    "descripcion": "Certificado",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5839,7 +6004,8 @@ window.CATALOGO = {
     {
      "codigo": "195949506123",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 7762.5
     }
    ]
   },
@@ -5848,7 +6014,6 @@ window.CATALOGO = {
    "nombre": "Auriculares con Cable Deportivos Dinax DX-44INEAUR",
    "categoria": "auriculares",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5857,7 +6022,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145007352",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": null
     }
    ]
   },
@@ -5866,7 +6032,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Dinax Inear Colores Varios",
    "categoria": "auriculares",
    "descripcion": "Marca Dinax · Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5875,7 +6040,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145011069",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1337.28
     }
    ]
   },
@@ -5884,7 +6050,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Gamer Vincha Cable para PC GM-007",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5893,7 +6058,8 @@ window.CATALOGO = {
     {
      "codigo": "305541800073",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3526.87
     }
    ]
   },
@@ -5902,7 +6068,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Inalámbricos Colores VTO17",
    "categoria": "auriculares",
    "descripcion": "Inalámbrico · Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5911,7 +6076,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145013049",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 6142.14
     }
    ]
   },
@@ -5920,7 +6086,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Pop It Vincha",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5929,7 +6094,8 @@ window.CATALOGO = {
     {
      "codigo": "10908",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 6491.48
     }
    ]
   },
@@ -5938,7 +6104,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Samsung Galaxy Buds 2 Pro",
    "categoria": "auriculares",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5947,7 +6112,8 @@ window.CATALOGO = {
     {
      "codigo": "8806094613421",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 19694.34
     }
    ]
   },
@@ -5956,7 +6122,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Vincha Bluetooth LH-47 Legatus",
    "categoria": "auriculares",
    "descripcion": "Marca Legatus · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5965,7 +6130,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350501306",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -5974,7 +6140,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Vincha Cat LED STN-28",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -5983,7 +6148,8 @@ window.CATALOGO = {
     {
      "codigo": "10909",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -5992,7 +6158,6 @@ window.CATALOGO = {
    "nombre": "Auriculares Vincha Inalámbrico LH-08 Legatus",
    "categoria": "auriculares",
    "descripcion": "Marca Legatus · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6001,7 +6166,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350510551",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4349.2
     }
    ]
   },
@@ -6010,7 +6176,6 @@ window.CATALOGO = {
    "nombre": "Correa Silicona AirPods",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6019,7 +6184,8 @@ window.CATALOGO = {
     {
      "codigo": "10315",
      "modelo": "",
-     "stock": 18
+     "stock": 18,
+     "precio": 1291.76
     }
    ]
   },
@@ -6028,7 +6194,6 @@ window.CATALOGO = {
    "nombre": "Funda Auricular AirPods 1/2 Animados",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6037,7 +6202,8 @@ window.CATALOGO = {
     {
      "codigo": "100000000000012",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4876.87
     }
    ]
   },
@@ -6046,7 +6212,6 @@ window.CATALOGO = {
    "nombre": "Funda Auricular AirPods 1/2 Violeta",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6055,7 +6220,8 @@ window.CATALOGO = {
     {
      "codigo": "100000000000011",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4269.38
     }
    ]
   },
@@ -6064,7 +6230,6 @@ window.CATALOGO = {
    "nombre": "Funda Auricular AirPods Pro 2 Rosa",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6073,7 +6238,8 @@ window.CATALOGO = {
     {
      "codigo": "100000000000003",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4269.38
     }
    ]
   },
@@ -6082,7 +6248,6 @@ window.CATALOGO = {
    "nombre": "Funda para AirPods Pro 2/4 Eco Cuero",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6091,7 +6256,8 @@ window.CATALOGO = {
     {
      "codigo": "18004",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -6100,7 +6266,6 @@ window.CATALOGO = {
    "nombre": "Gomitas para Auriculares",
    "categoria": "auriculares",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6109,7 +6274,8 @@ window.CATALOGO = {
     {
      "codigo": "GOMITAS",
      "modelo": "",
-     "stock": 55
+     "stock": 55,
+     "precio": null
     }
    ]
   },
@@ -6118,7 +6284,6 @@ window.CATALOGO = {
    "nombre": "Lámpara Parlante G",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6127,7 +6292,8 @@ window.CATALOGO = {
     {
      "codigo": "G63",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 11407.5
     }
    ]
   },
@@ -6136,7 +6302,6 @@ window.CATALOGO = {
    "nombre": "Micrófono Corbatero Doble K9 iPhone",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6145,7 +6310,8 @@ window.CATALOGO = {
     {
      "codigo": "MICIPH",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 10154.16
     }
    ]
   },
@@ -6154,7 +6320,6 @@ window.CATALOGO = {
    "nombre": "Micrófono Corbatero K8 Malibu Tipo C",
    "categoria": "parlantes",
    "descripcion": "Marca Malibu",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6163,7 +6328,8 @@ window.CATALOGO = {
     {
      "codigo": "K8",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 8829
     }
    ]
   },
@@ -6172,7 +6338,6 @@ window.CATALOGO = {
    "nombre": "Micrófono Parlante Karaoke",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6181,7 +6346,8 @@ window.CATALOGO = {
     {
      "codigo": "7799145021607",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 8144.55
     }
    ]
   },
@@ -6190,7 +6356,6 @@ window.CATALOGO = {
    "nombre": "Parlante 6.5\" QL-602 con Micrófono",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6199,7 +6364,8 @@ window.CATALOGO = {
     {
      "codigo": "11260308QL601",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 24691.5
     }
    ]
   },
@@ -6208,7 +6374,6 @@ window.CATALOGO = {
    "nombre": "Parlante con Mic Oryx Neptuno 8\"",
    "categoria": "parlantes",
    "descripcion": "Marca Oryx",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6217,7 +6382,8 @@ window.CATALOGO = {
     {
      "codigo": "ORYX8NEP",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 37665
     }
    ]
   },
@@ -6226,7 +6392,6 @@ window.CATALOGO = {
    "nombre": "Parlante con Micrófono Om",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6235,7 +6400,8 @@ window.CATALOGO = {
     {
      "codigo": "6958456555114",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 9347.4
     }
    ]
   },
@@ -6244,7 +6410,6 @@ window.CATALOGO = {
    "nombre": "Parlante JBL Flip 6 Réplica",
    "categoria": "parlantes",
    "descripcion": "Marca JBL · Réplica",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6253,7 +6418,8 @@ window.CATALOGO = {
     {
      "codigo": "PARLANTEJBLFLIP",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 35503.65
     }
    ]
   },
@@ -6262,7 +6428,6 @@ window.CATALOGO = {
    "nombre": "Parlante Mini Redondo Music S100",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6271,7 +6436,8 @@ window.CATALOGO = {
     {
      "codigo": "727373373172",
      "modelo": "",
-     "stock": 12
+     "stock": 12,
+     "precio": null
     }
    ]
   },
@@ -6280,7 +6446,6 @@ window.CATALOGO = {
    "nombre": "Parlante Netmak Flow",
    "categoria": "parlantes",
    "descripcion": "Marca Netmak",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6289,7 +6454,8 @@ window.CATALOGO = {
     {
      "codigo": "NETFLOW",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 19426.5
     }
    ]
   },
@@ -6298,7 +6464,6 @@ window.CATALOGO = {
    "nombre": "Parlante Portable Mini GTS-2201",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6307,7 +6472,8 @@ window.CATALOGO = {
     {
      "codigo": "727373376852",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": null
     }
    ]
   },
@@ -6316,7 +6482,6 @@ window.CATALOGO = {
    "nombre": "Parlante Portátil SH-309",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6325,7 +6490,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145017078",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -6334,7 +6500,6 @@ window.CATALOGO = {
    "nombre": "Parlante Royalcell RS-AC75",
    "categoria": "parlantes",
    "descripcion": "Marca Royalcell",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6343,7 +6508,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350521304",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -6352,7 +6518,6 @@ window.CATALOGO = {
    "nombre": "Parlante Sopapa para Ducha",
    "categoria": "parlantes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6361,7 +6526,8 @@ window.CATALOGO = {
     {
      "codigo": "PARSOPAPA",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": null
     }
    ]
   },
@@ -6370,7 +6536,6 @@ window.CATALOGO = {
    "nombre": "Combo Infantil Reloj + Auriculares Inalámbrico",
    "categoria": "relojes",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6379,7 +6544,8 @@ window.CATALOGO = {
     {
      "codigo": "4842025031715",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 17953.65
     }
    ]
   },
@@ -6388,7 +6554,6 @@ window.CATALOGO = {
    "nombre": "Malla Band 8-9",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6397,7 +6562,8 @@ window.CATALOGO = {
     {
      "codigo": "581540",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 3240
     }
    ]
   },
@@ -6406,7 +6572,6 @@ window.CATALOGO = {
    "nombre": "Malla Mi Band Xiaomi Universal",
    "categoria": "relojes",
    "descripcion": "Marca Xiaomi",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6415,7 +6580,8 @@ window.CATALOGO = {
     {
      "codigo": "10834",
      "modelo": "",
-     "stock": 78
+     "stock": 78,
+     "precio": 1755
     }
    ]
   },
@@ -6424,7 +6590,6 @@ window.CATALOGO = {
    "nombre": "Malla Velcro 38-40 Mm",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6433,7 +6598,8 @@ window.CATALOGO = {
     {
      "codigo": "8235BL6073840",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 4752
     }
    ]
   },
@@ -6442,7 +6608,6 @@ window.CATALOGO = {
    "nombre": "Malla Velcro 42-44 Mm",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6451,7 +6616,8 @@ window.CATALOGO = {
     {
      "codigo": "8235BL6074244",
      "modelo": "",
-     "stock": 16
+     "stock": 16,
+     "precio": 4752
     }
    ]
   },
@@ -6460,7 +6626,6 @@ window.CATALOGO = {
    "nombre": "Mallas Reloj 42/44/45/49 mm Metálicas",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6469,7 +6634,8 @@ window.CATALOGO = {
     {
      "codigo": "6902024022775",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4455
     }
    ]
   },
@@ -6478,7 +6644,6 @@ window.CATALOGO = {
    "nombre": "Mallas Reloj 42/44/45/49 mm Silicona",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6487,7 +6652,8 @@ window.CATALOGO = {
     {
      "codigo": "6902024022782",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 3105
     }
    ]
   },
@@ -6496,7 +6662,6 @@ window.CATALOGO = {
    "nombre": "Mallas Universal Smart Watch",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6505,7 +6670,8 @@ window.CATALOGO = {
     {
      "codigo": "10897",
      "modelo": "",
-     "stock": 28
+     "stock": 28,
+     "precio": 2891.7
     }
    ]
   },
@@ -6514,7 +6680,6 @@ window.CATALOGO = {
    "nombre": "Protector Reloj Watch 4/5/6 44 mm",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6523,7 +6688,8 @@ window.CATALOGO = {
     {
      "codigo": "WATHC456",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 1755
     }
    ]
   },
@@ -6532,7 +6698,6 @@ window.CATALOGO = {
    "nombre": "Reloj Digital Dinax",
    "categoria": "relojes",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6541,7 +6706,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145005853",
      "modelo": "",
-     "stock": 14
+     "stock": 14,
+     "precio": 2199.15
     }
    ]
   },
@@ -6550,7 +6716,6 @@ window.CATALOGO = {
    "nombre": "Reloj Dinax Smart Cuadrado",
    "categoria": "relojes",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6559,7 +6724,8 @@ window.CATALOGO = {
     {
      "codigo": "RELOJDNXSM",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     }
    ]
   },
@@ -6568,7 +6734,6 @@ window.CATALOGO = {
    "nombre": "Reloj Haylou Watch 2 Pro",
    "categoria": "relojes",
    "descripcion": "Marca Haylou",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6577,7 +6742,8 @@ window.CATALOGO = {
     {
      "codigo": "6971664934052",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -6586,7 +6752,6 @@ window.CATALOGO = {
    "nombre": "Reloj Macaron Watch D20",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6595,7 +6760,8 @@ window.CATALOGO = {
     {
      "codigo": "10896",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 6092.55
     }
    ]
   },
@@ -6604,7 +6770,6 @@ window.CATALOGO = {
    "nombre": "Reloj S9 Max",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6613,7 +6778,8 @@ window.CATALOGO = {
     {
      "codigo": "6982462310092",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -6622,7 +6788,6 @@ window.CATALOGO = {
    "nombre": "Reloj Smartwatch Sport Negro y Blanco",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6631,7 +6796,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240082206",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 8169.53
     }
    ]
   },
@@ -6640,7 +6806,6 @@ window.CATALOGO = {
    "nombre": "Reloj T500 Ultra Flux Azul",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6649,7 +6814,8 @@ window.CATALOGO = {
     {
      "codigo": "T500UAZUL",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -6658,7 +6824,6 @@ window.CATALOGO = {
    "nombre": "Reloj T500 Ultra Flux Naranja",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6667,7 +6832,8 @@ window.CATALOGO = {
     {
      "codigo": "T500UNARANJA",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 8465.58
     }
    ]
   },
@@ -6676,7 +6842,6 @@ window.CATALOGO = {
    "nombre": "Smartwatch Doble Big 2.1",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6685,7 +6850,8 @@ window.CATALOGO = {
     {
      "codigo": "BIG",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 39109.5
     }
    ]
   },
@@ -6694,7 +6860,6 @@ window.CATALOGO = {
    "nombre": "Smartwatch Foxbox Neutron 3.0 Negro",
    "categoria": "relojes",
    "descripcion": "Marca Foxbox",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6703,7 +6868,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240081698",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 76429.85
     }
    ]
   },
@@ -6712,7 +6878,6 @@ window.CATALOGO = {
    "nombre": "Smartwatch W26+",
    "categoria": "relojes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6721,7 +6886,8 @@ window.CATALOGO = {
     {
      "codigo": "SW26PLUS",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 17950.95
     }
    ]
   },
@@ -6730,7 +6896,6 @@ window.CATALOGO = {
    "nombre": "Aro de Luz 16 cm con Clip para Agarre",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6739,7 +6904,8 @@ window.CATALOGO = {
     {
      "codigo": "8432451584129",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 16429.5
     }
    ]
   },
@@ -6748,7 +6914,6 @@ window.CATALOGO = {
    "nombre": "Aro Luz 12\" Colores",
    "categoria": "soportes",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6757,7 +6922,8 @@ window.CATALOGO = {
     {
      "codigo": "MJ30KA",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 18907.02
     }
    ]
   },
@@ -6766,7 +6932,6 @@ window.CATALOGO = {
    "nombre": "Bastón Selfie con Cable Mini",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6775,7 +6940,8 @@ window.CATALOGO = {
     {
      "codigo": "10213",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 1704.38
     }
    ]
   },
@@ -6784,7 +6950,6 @@ window.CATALOGO = {
    "nombre": "Luz para Trípode 360° H-Lamp",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6793,7 +6958,8 @@ window.CATALOGO = {
     {
      "codigo": "44001",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -6802,7 +6968,6 @@ window.CATALOGO = {
    "nombre": "Ojo de Pez para Selfie WD556",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6811,7 +6976,8 @@ window.CATALOGO = {
     {
      "codigo": "10741",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 945
     }
    ]
   },
@@ -6820,7 +6986,6 @@ window.CATALOGO = {
    "nombre": "Sopapa Apoya Celular",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6829,7 +6994,8 @@ window.CATALOGO = {
     {
      "codigo": "10285",
      "modelo": "",
-     "stock": 29
+     "stock": 29,
+     "precio": 1620
     }
    ]
   },
@@ -6838,7 +7004,6 @@ window.CATALOGO = {
    "nombre": "Soporte Auto Sopapa Car Holder",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6847,7 +7012,8 @@ window.CATALOGO = {
     {
      "codigo": "10643",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 2335.5
     }
    ]
   },
@@ -6856,7 +7022,6 @@ window.CATALOGO = {
    "nombre": "Soporte Auto Sopapa Universal p/ tablet",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6865,7 +7030,8 @@ window.CATALOGO = {
     {
      "codigo": "10382",
      "modelo": "",
-     "stock": 17
+     "stock": 17,
+     "precio": 1771.87
     }
    ]
   },
@@ -6874,7 +7040,6 @@ window.CATALOGO = {
    "nombre": "Soporte Bici Porta Gps sin Marca",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6883,7 +7048,8 @@ window.CATALOGO = {
     {
      "codigo": "10181",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 1518.75
     }
    ]
   },
@@ -6892,7 +7058,6 @@ window.CATALOGO = {
    "nombre": "Soporte de Auto Legatus LS-902",
    "categoria": "soportes",
    "descripcion": "Marca Legatus",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6901,7 +7066,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350517819",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3308.85
     }
    ]
   },
@@ -6910,7 +7076,6 @@ window.CATALOGO = {
    "nombre": "Soporte de Auto Legatus Magnético LJ-028",
    "categoria": "soportes",
    "descripcion": "Marca Legatus · Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6919,7 +7084,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350517963",
      "modelo": "",
-     "stock": 20
+     "stock": 20,
+     "precio": 7524.9
     }
    ]
   },
@@ -6928,7 +7094,6 @@ window.CATALOGO = {
    "nombre": "Soporte de Auto RA123",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6937,7 +7102,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350512265",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 7160.4
     }
    ]
   },
@@ -6946,7 +7112,6 @@ window.CATALOGO = {
    "nombre": "Soporte de Auto Royalcell RB059",
    "categoria": "soportes",
    "descripcion": "Marca Royalcell",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6955,7 +7120,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350518243",
      "modelo": "",
-     "stock": 43
+     "stock": 43,
+     "precio": 3709.8
     }
    ]
   },
@@ -6964,7 +7130,6 @@ window.CATALOGO = {
    "nombre": "Soporte de Bici/Moto Royalcell",
    "categoria": "soportes",
    "descripcion": "Marca Royalcell",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6973,7 +7138,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516621",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 5163.91
     }
    ]
   },
@@ -6982,7 +7148,6 @@ window.CATALOGO = {
    "nombre": "Soporte de Celular Carga Automática Dinax",
    "categoria": "soportes",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -6991,7 +7156,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145009226",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 9727.83
     }
    ]
   },
@@ -7000,7 +7166,6 @@ window.CATALOGO = {
    "nombre": "Soporte de Celular Inclinable",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7009,7 +7174,8 @@ window.CATALOGO = {
     {
      "codigo": "10332",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 1332.04
     }
    ]
   },
@@ -7018,7 +7184,6 @@ window.CATALOGO = {
    "nombre": "Soporte Holder Magnético Air",
    "categoria": "soportes",
    "descripcion": "Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7027,7 +7192,8 @@ window.CATALOGO = {
     {
      "codigo": "CARHOLDER",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3476.25
     }
    ]
   },
@@ -7036,7 +7202,6 @@ window.CATALOGO = {
    "nombre": "Soporte Holder Magnético para Auto",
    "categoria": "soportes",
    "descripcion": "Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7045,7 +7210,8 @@ window.CATALOGO = {
     {
      "codigo": "10830",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 2470.5
     }
    ]
   },
@@ -7054,7 +7220,6 @@ window.CATALOGO = {
    "nombre": "Soporte Magnético para Auto Dinax",
    "categoria": "soportes",
    "descripcion": "Marca Dinax · Magnético",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7063,7 +7228,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145009776",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 3633.52
     }
    ]
   },
@@ -7072,7 +7238,6 @@ window.CATALOGO = {
    "nombre": "Soporte para Espejo Retrovisor",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7081,7 +7246,8 @@ window.CATALOGO = {
     {
      "codigo": "8806090134690",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4482
     }
    ]
   },
@@ -7090,7 +7256,6 @@ window.CATALOGO = {
    "nombre": "Soporte para Moto y Bici Weather",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7099,7 +7264,8 @@ window.CATALOGO = {
     {
      "codigo": "6916954873017",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 6142.5
     }
    ]
   },
@@ -7108,7 +7274,6 @@ window.CATALOGO = {
    "nombre": "Soporte Universal para Auto Dinax",
    "categoria": "soportes",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7117,7 +7282,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145009448",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -7126,7 +7292,6 @@ window.CATALOGO = {
    "nombre": "Soporte Vacuum Flex CLD",
    "categoria": "soportes",
    "descripcion": "Marca CLD",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7135,7 +7300,8 @@ window.CATALOGO = {
     {
      "codigo": "18126",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 8842.5
     }
    ]
   },
@@ -7144,7 +7310,6 @@ window.CATALOGO = {
    "nombre": "Soportes Auto Hold Aló Negro",
    "categoria": "soportes",
    "descripcion": "Marca Aló",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7153,7 +7318,8 @@ window.CATALOGO = {
     {
      "codigo": "8804240070142",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": 1675.01
     }
    ]
   },
@@ -7162,7 +7328,6 @@ window.CATALOGO = {
    "nombre": "Soportes Escritorio Animalitos",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7171,7 +7336,8 @@ window.CATALOGO = {
     {
      "codigo": "10900",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 607.5
     }
    ]
   },
@@ -7180,7 +7346,6 @@ window.CATALOGO = {
    "nombre": "Soportes Trípode Escritorio para Celular DX-3PHOL",
    "categoria": "soportes",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7189,7 +7354,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145007307",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -7198,7 +7364,6 @@ window.CATALOGO = {
    "nombre": "Soportes Universal Escritorio S059 Legatus",
    "categoria": "soportes",
    "descripcion": "Marca Legatus",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7207,7 +7372,8 @@ window.CATALOGO = {
     {
      "codigo": "10925",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 863.78
     }
    ]
   },
@@ -7216,7 +7382,6 @@ window.CATALOGO = {
    "nombre": "Tarjetero Magnético con Soporte CLD",
    "categoria": "soportes",
    "descripcion": "Marca CLD · Magnético · Con tarjetero",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7225,7 +7390,8 @@ window.CATALOGO = {
     {
      "codigo": "18127",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 9382.5
     }
    ]
   },
@@ -7234,7 +7400,6 @@ window.CATALOGO = {
    "nombre": "Trípode CLD con Seguimiento por +IA",
    "categoria": "soportes",
    "descripcion": "Marca CLD",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7243,7 +7408,8 @@ window.CATALOGO = {
     {
      "codigo": "18128",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 43713
     }
    ]
   },
@@ -7252,7 +7418,6 @@ window.CATALOGO = {
    "nombre": "Anillo",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7261,7 +7426,8 @@ window.CATALOGO = {
     {
      "codigo": "10838",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 931.5
     }
    ]
   },
@@ -7270,7 +7436,6 @@ window.CATALOGO = {
    "nombre": "Banda Ring Kikigo",
    "categoria": "popsockets",
    "descripcion": "Marca Kikigo",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7279,7 +7444,8 @@ window.CATALOGO = {
     {
      "codigo": "10364",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -7288,7 +7454,6 @@ window.CATALOGO = {
    "nombre": "Brazalete Deportivo Uvah/Cdl 6.5",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7297,7 +7462,8 @@ window.CATALOGO = {
     {
      "codigo": "6239569089094",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 5332.5
     }
    ]
   },
@@ -7306,7 +7472,6 @@ window.CATALOGO = {
    "nombre": "Colgante Largo",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7315,7 +7480,8 @@ window.CATALOGO = {
     {
      "codigo": "COLGANTEL",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1755
     }
    ]
   },
@@ -7324,7 +7490,6 @@ window.CATALOGO = {
    "nombre": "Colgante y Correa para Celular Brillos",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7333,7 +7498,8 @@ window.CATALOGO = {
     {
      "codigo": "10879",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": 1215
     }
    ]
   },
@@ -7342,7 +7508,6 @@ window.CATALOGO = {
    "nombre": "Comecable",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7351,7 +7516,8 @@ window.CATALOGO = {
     {
      "codigo": "6902024023505",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1755
     }
    ]
   },
@@ -7360,7 +7526,6 @@ window.CATALOGO = {
    "nombre": "Correa con Clip Kikigo",
    "categoria": "popsockets",
    "descripcion": "Marca Kikigo",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7369,7 +7534,8 @@ window.CATALOGO = {
     {
      "codigo": "10444",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 3608.55
     }
    ]
   },
@@ -7378,7 +7544,6 @@ window.CATALOGO = {
    "nombre": "Correa Corta de Tela para Celular",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7387,7 +7552,8 @@ window.CATALOGO = {
     {
      "codigo": "10657",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1966.95
     }
    ]
   },
@@ -7396,7 +7562,6 @@ window.CATALOGO = {
    "nombre": "Correa Corta para Celular",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7405,7 +7570,8 @@ window.CATALOGO = {
     {
      "codigo": "10931",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1012.5
     }
    ]
   },
@@ -7414,7 +7580,6 @@ window.CATALOGO = {
    "nombre": "Correa Larga Trenza",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7423,7 +7588,8 @@ window.CATALOGO = {
     {
      "codigo": "10721",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 2902.5
     }
    ]
   },
@@ -7432,7 +7598,6 @@ window.CATALOGO = {
    "nombre": "Correa Pulserita Corta",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7441,7 +7606,8 @@ window.CATALOGO = {
     {
      "codigo": "10110",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 1620
     }
    ]
   },
@@ -7450,7 +7616,6 @@ window.CATALOGO = {
    "nombre": "Correa Trenza",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7459,7 +7624,8 @@ window.CATALOGO = {
     {
      "codigo": "10480",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 2430
     }
    ]
   },
@@ -7468,7 +7634,6 @@ window.CATALOGO = {
    "nombre": "Correas Cortas/Largas Premium Loly",
    "categoria": "popsockets",
    "descripcion": "Marca Loly",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7477,7 +7642,8 @@ window.CATALOGO = {
     {
      "codigo": "18005",
      "modelo": "",
-     "stock": 22
+     "stock": 22,
+     "precio": null
     }
    ]
   },
@@ -7486,7 +7652,6 @@ window.CATALOGO = {
    "nombre": "Correas Largas Metálicas Lolypop",
    "categoria": "popsockets",
    "descripcion": "Marca Lolypop",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7495,7 +7660,8 @@ window.CATALOGO = {
     {
      "codigo": "18007",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": null
     }
    ]
   },
@@ -7504,7 +7670,6 @@ window.CATALOGO = {
    "nombre": "Correas/Strap Diseños Varios",
    "categoria": "popsockets",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7513,7 +7678,8 @@ window.CATALOGO = {
     {
      "codigo": "18001",
      "modelo": "",
-     "stock": 56
+     "stock": 56,
+     "precio": 4749
     }
    ]
   },
@@ -7522,7 +7688,6 @@ window.CATALOGO = {
    "nombre": "Estuche Cinto 6 \"",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7531,7 +7696,8 @@ window.CATALOGO = {
     {
      "codigo": "10889",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 6080.4
     }
    ]
   },
@@ -7540,7 +7706,6 @@ window.CATALOGO = {
    "nombre": "Estuche Cinto 6.5\"",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7549,7 +7714,8 @@ window.CATALOGO = {
     {
      "codigo": "10109",
      "modelo": "",
-     "stock": 41
+     "stock": 41,
+     "precio": 6574.5
     }
    ]
   },
@@ -7558,7 +7724,6 @@ window.CATALOGO = {
    "nombre": "Plancha Stickers Chica Varios Modelos",
    "categoria": "popsockets",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7567,7 +7732,8 @@ window.CATALOGO = {
     {
      "codigo": "19007",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1620
     }
    ]
   },
@@ -7576,7 +7742,6 @@ window.CATALOGO = {
    "nombre": "Plancha Stickers Grande Varios Modelos",
    "categoria": "popsockets",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7585,7 +7750,8 @@ window.CATALOGO = {
     {
      "codigo": "19008",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 2454
     }
    ]
   },
@@ -7594,7 +7760,6 @@ window.CATALOGO = {
    "nombre": "Pop Socket Conejos/Corazón/Fruta",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7603,7 +7768,8 @@ window.CATALOGO = {
     {
      "codigo": "MU&Ntilde;ECOS",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -7612,7 +7778,6 @@ window.CATALOGO = {
    "nombre": "Pop Socket Diamante",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7621,7 +7786,8 @@ window.CATALOGO = {
     {
      "codigo": "DIAMANTE",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 1069.29
     }
    ]
   },
@@ -7630,7 +7796,6 @@ window.CATALOGO = {
    "nombre": "Pop Socket Espejo/Anillos Formas Transparentes",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7639,7 +7804,8 @@ window.CATALOGO = {
     {
      "codigo": "589653258652",
      "modelo": "",
-     "stock": 10
+     "stock": 10,
+     "precio": 1750
     }
    ]
   },
@@ -7648,7 +7814,6 @@ window.CATALOGO = {
    "nombre": "Pop Socket Osito",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7657,7 +7822,8 @@ window.CATALOGO = {
     {
      "codigo": "OSO",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 4192.8
     }
    ]
   },
@@ -7666,7 +7832,6 @@ window.CATALOGO = {
    "nombre": "Pop Socket Premium",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7675,7 +7840,8 @@ window.CATALOGO = {
     {
      "codigo": "18003",
      "modelo": "",
-     "stock": 232
+     "stock": 232,
+     "precio": null
     }
    ]
   },
@@ -7684,7 +7850,6 @@ window.CATALOGO = {
    "nombre": "Popsocket Celular con Brillo",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7693,7 +7858,8 @@ window.CATALOGO = {
     {
      "codigo": "10363",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1755
     }
    ]
   },
@@ -7702,7 +7868,6 @@ window.CATALOGO = {
    "nombre": "Popsocket Tortuga-Nube-Corazón",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7711,7 +7876,8 @@ window.CATALOGO = {
     {
      "codigo": "10464",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 2207.25
     }
    ]
   },
@@ -7720,7 +7886,6 @@ window.CATALOGO = {
    "nombre": "Stickers Charms 3D",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7729,7 +7894,8 @@ window.CATALOGO = {
     {
      "codigo": "19005",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": 5062
     }
    ]
   },
@@ -7738,7 +7904,6 @@ window.CATALOGO = {
    "nombre": "Strap con Glitter y Corazón para Celular",
    "categoria": "popsockets",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7747,7 +7912,8 @@ window.CATALOGO = {
     {
      "codigo": "18008",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     }
    ]
   },
@@ -7756,7 +7922,6 @@ window.CATALOGO = {
    "nombre": "Adaptador Auricular c/ 2 Salidas 3.5 mm",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7765,7 +7930,8 @@ window.CATALOGO = {
     {
      "codigo": "10600",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 995.63
     }
    ]
   },
@@ -7774,7 +7940,6 @@ window.CATALOGO = {
    "nombre": "Adaptador Auricular iPhone",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7783,7 +7948,8 @@ window.CATALOGO = {
     {
      "codigo": "190198001795",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 2825.74
     }
    ]
   },
@@ -7792,7 +7958,6 @@ window.CATALOGO = {
    "nombre": "Adaptador Auricular PS4 3.5 a 2 Hembra",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7801,7 +7966,8 @@ window.CATALOGO = {
     {
      "codigo": "AC3084",
      "modelo": "",
-     "stock": 11
+     "stock": 11,
+     "precio": 1248.75
     }
    ]
   },
@@ -7810,7 +7976,6 @@ window.CATALOGO = {
    "nombre": "Adaptador Auxiliar a Tipo C Samsung",
    "categoria": "adaptadores",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7819,7 +7984,8 @@ window.CATALOGO = {
     {
      "codigo": "JACKADAPTER",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 2898.79
     }
    ]
   },
@@ -7828,7 +7994,6 @@ window.CATALOGO = {
    "nombre": "Adaptador OTG Micro USB iPhone Karsen",
    "categoria": "adaptadores",
    "descripcion": "Marca Karsen",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7837,7 +8002,8 @@ window.CATALOGO = {
     {
      "codigo": "006129",
      "modelo": "",
-     "stock": 15
+     "stock": 15,
+     "precio": 1104.3
     }
    ]
   },
@@ -7846,7 +8012,6 @@ window.CATALOGO = {
    "nombre": "Adaptador OTG USB Fichas Varias",
    "categoria": "adaptadores",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7855,7 +8020,8 @@ window.CATALOGO = {
     {
      "codigo": "10051",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -7864,7 +8030,6 @@ window.CATALOGO = {
    "nombre": "Adaptador USB - Tipo C - iPhone",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7873,7 +8038,8 @@ window.CATALOGO = {
     {
      "codigo": "10493",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -7882,7 +8048,6 @@ window.CATALOGO = {
    "nombre": "Adaptador USB WiFi 150 Mbps",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7891,7 +8056,8 @@ window.CATALOGO = {
     {
      "codigo": "700306601740",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 7889.4
     }
    ]
   },
@@ -7900,7 +8066,6 @@ window.CATALOGO = {
    "nombre": "Adaptador USB WiFi 150 Mbps Netmak",
    "categoria": "adaptadores",
    "descripcion": "Marca Netmak",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7909,7 +8074,8 @@ window.CATALOGO = {
     {
      "codigo": "700306601658",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": null
     }
    ]
   },
@@ -7918,7 +8084,6 @@ window.CATALOGO = {
    "nombre": "Adaptador USB WiFi 300 Mbps",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7927,7 +8092,8 @@ window.CATALOGO = {
     {
      "codigo": "10699",
      "modelo": "",
-     "stock": 14
+     "stock": 14,
+     "precio": null
     }
    ]
   },
@@ -7936,7 +8102,6 @@ window.CATALOGO = {
    "nombre": "Antena WiFi 802.IIN",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7945,12 +8110,14 @@ window.CATALOGO = {
     {
      "codigo": "8699258561108",
      "modelo": "Opción 1",
-     "stock": 1
+     "stock": 1,
+     "precio": 7408.8
     },
     {
      "codigo": "8699258561109",
      "modelo": "Opción 2",
-     "stock": 1
+     "stock": 1,
+     "precio": 3928.12
     }
    ]
   },
@@ -7959,7 +8126,6 @@ window.CATALOGO = {
    "nombre": "Antena WiFi USB 300 Mbps 24 GHz USB 2.0",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7968,7 +8134,8 @@ window.CATALOGO = {
     {
      "codigo": "891206081920",
      "modelo": "",
-     "stock": 14
+     "stock": 14,
+     "precio": null
     }
    ]
   },
@@ -7977,7 +8144,6 @@ window.CATALOGO = {
    "nombre": "Antena WiFi USB 1200 Mbps - 24 GHz - USB 2.0",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -7986,7 +8152,8 @@ window.CATALOGO = {
     {
      "codigo": "8699258561100",
      "modelo": "",
-     "stock": 7
+     "stock": 7,
+     "precio": null
     }
    ]
   },
@@ -7995,7 +8162,6 @@ window.CATALOGO = {
    "nombre": "Receptor Bluetooth 5.0 USB",
    "categoria": "adaptadores",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8004,7 +8170,8 @@ window.CATALOGO = {
     {
      "codigo": "10205",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     }
    ]
   },
@@ -8013,7 +8180,6 @@ window.CATALOGO = {
    "nombre": "Receptor Inalámbrico Dinax 3.5",
    "categoria": "adaptadores",
    "descripcion": "Marca Dinax · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8022,7 +8188,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145012462",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -8031,7 +8198,6 @@ window.CATALOGO = {
    "nombre": "Receptor Musical Inalámbrico Legatus",
    "categoria": "adaptadores",
    "descripcion": "Marca Legatus · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8040,7 +8206,8 @@ window.CATALOGO = {
     {
      "codigo": "10591",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 3734.1
     }
    ]
   },
@@ -8049,7 +8216,6 @@ window.CATALOGO = {
    "nombre": "Receptor WiFi 600 Mbps - USB 2.0",
    "categoria": "adaptadores",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8058,7 +8224,8 @@ window.CATALOGO = {
     {
      "codigo": "7898594120548",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": null
     }
    ]
   },
@@ -8067,7 +8234,6 @@ window.CATALOGO = {
    "nombre": "Combo Teclado + Mouse Inalámbrico Netmak",
    "categoria": "computacion",
    "descripcion": "Marca Netmak · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8076,7 +8242,8 @@ window.CATALOGO = {
     {
      "codigo": "700306605427",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -8085,7 +8252,6 @@ window.CATALOGO = {
    "nombre": "Hub Lambotech 4 Puertos",
    "categoria": "computacion",
    "descripcion": "Marca Lambotech",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8094,7 +8260,8 @@ window.CATALOGO = {
     {
      "codigo": "6972047919048",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 3778.65
     }
    ]
   },
@@ -8103,7 +8270,6 @@ window.CATALOGO = {
    "nombre": "Lapicera/Lápiz Óptico Varios Modelos",
    "categoria": "computacion",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8112,7 +8278,8 @@ window.CATALOGO = {
     {
      "codigo": "10468",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 978.75
     }
    ]
   },
@@ -8121,7 +8288,6 @@ window.CATALOGO = {
    "nombre": "Laptop Stand (soporte)",
    "categoria": "computacion",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8130,7 +8296,8 @@ window.CATALOGO = {
     {
      "codigo": "19006",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": null
     }
    ]
   },
@@ -8139,7 +8306,6 @@ window.CATALOGO = {
    "nombre": "Lector Memoria Micro USB sin Marca",
    "categoria": "computacion",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8148,7 +8314,8 @@ window.CATALOGO = {
     {
      "codigo": "6957619600012",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 793.12
     }
    ]
   },
@@ -8157,7 +8324,6 @@ window.CATALOGO = {
    "nombre": "Memoria 16 GB Kingston",
    "categoria": "computacion",
    "descripcion": "Marca Kingston · 16 GB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8166,7 +8332,8 @@ window.CATALOGO = {
     {
      "codigo": "10453",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -8175,7 +8342,6 @@ window.CATALOGO = {
    "nombre": "Memoria 32 GB Kingston",
    "categoria": "computacion",
    "descripcion": "Marca Kingston · 32 GB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8184,7 +8350,8 @@ window.CATALOGO = {
     {
      "codigo": "10452",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 8388.9
     }
    ]
   },
@@ -8193,7 +8360,6 @@ window.CATALOGO = {
    "nombre": "Mouse Gamer Dinax Xtreme DX-MG21",
    "categoria": "computacion",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8202,7 +8368,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145003989",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -8211,7 +8378,6 @@ window.CATALOGO = {
    "nombre": "Mouse Inalámbrico en Blister",
    "categoria": "computacion",
    "descripcion": "Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8220,7 +8386,8 @@ window.CATALOGO = {
     {
      "codigo": "8201206261376",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 4604.85
     }
    ]
   },
@@ -8229,7 +8396,6 @@ window.CATALOGO = {
    "nombre": "Mouse Inalámbrico Recargable Netmak",
    "categoria": "computacion",
    "descripcion": "Marca Netmak · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8238,7 +8404,8 @@ window.CATALOGO = {
     {
      "codigo": "700306605359",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 11137.5
     }
    ]
   },
@@ -8247,7 +8414,6 @@ window.CATALOGO = {
    "nombre": "Mouse Inalámbrico Royalcell RM-G136-2",
    "categoria": "computacion",
    "descripcion": "Marca Royalcell · Inalámbrico",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8256,7 +8422,8 @@ window.CATALOGO = {
     {
      "codigo": "7796350516058",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 4676.94
     }
    ]
   },
@@ -8265,7 +8432,6 @@ window.CATALOGO = {
    "nombre": "Mouse Pad Dinax",
    "categoria": "computacion",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8274,7 +8440,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145011106",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 1480.71
     }
    ]
   },
@@ -8283,7 +8450,6 @@ window.CATALOGO = {
    "nombre": "Mouse Pad Gtc",
    "categoria": "computacion",
    "descripcion": "Marca Gtc",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8292,7 +8458,8 @@ window.CATALOGO = {
     {
      "codigo": "6944881800660",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 1475.55
     }
    ]
   },
@@ -8301,7 +8468,6 @@ window.CATALOGO = {
    "nombre": "Pen Drive 128 GB Kingston",
    "categoria": "computacion",
    "descripcion": "Marca Kingston · 128 GB",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8310,7 +8476,8 @@ window.CATALOGO = {
     {
      "codigo": "10358",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 18360
     }
    ]
   },
@@ -8319,7 +8486,6 @@ window.CATALOGO = {
    "nombre": "Teclado Netmak NM-KB586U",
    "categoria": "computacion",
    "descripcion": "Marca Netmak",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8328,7 +8494,8 @@ window.CATALOGO = {
     {
      "codigo": "700306601221",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 6075
     }
    ]
   },
@@ -8337,7 +8504,6 @@ window.CATALOGO = {
    "nombre": "Teclado Netmak NM-KB592U",
    "categoria": "computacion",
    "descripcion": "Marca Netmak",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8346,7 +8512,8 @@ window.CATALOGO = {
     {
      "codigo": "700306605595",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 6885
     }
    ]
   },
@@ -8355,7 +8522,6 @@ window.CATALOGO = {
    "nombre": "Teclado Recargable Netmak para Tablet y Celular c/ soporte",
    "categoria": "computacion",
    "descripcion": "Marca Netmak",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8364,7 +8530,8 @@ window.CATALOGO = {
     {
      "codigo": "700306604482",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 28755
     }
    ]
   },
@@ -8373,7 +8540,6 @@ window.CATALOGO = {
    "nombre": "TV Stick Five TV 10K Amazon c/ Alexa",
    "categoria": "computacion",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8382,7 +8548,8 @@ window.CATALOGO = {
     {
      "codigo": "8456020210318",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 47588.58
     }
    ]
   },
@@ -8391,7 +8558,6 @@ window.CATALOGO = {
    "nombre": "Cable Play 3",
    "categoria": "gaming",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8400,7 +8566,8 @@ window.CATALOGO = {
     {
      "codigo": "7895848361528",
      "modelo": "",
-     "stock": 12
+     "stock": 12,
+     "precio": 2515.05
     }
    ]
   },
@@ -8409,7 +8576,6 @@ window.CATALOGO = {
    "nombre": "Consola G5S HBL-FG05",
    "categoria": "gaming",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8418,7 +8584,8 @@ window.CATALOGO = {
     {
      "codigo": "GS5",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 42255
     }
    ]
   },
@@ -8427,7 +8594,6 @@ window.CATALOGO = {
    "nombre": "Funda Joystick PS3 y PS4 sin Marca",
    "categoria": "gaming",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8436,7 +8602,8 @@ window.CATALOGO = {
     {
      "codigo": "10777",
      "modelo": "",
-     "stock": 18
+     "stock": 18,
+     "precio": 1181.25
     }
    ]
   },
@@ -8445,7 +8612,6 @@ window.CATALOGO = {
    "nombre": "Joystick Play 3",
    "categoria": "gaming",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8454,7 +8620,8 @@ window.CATALOGO = {
     {
      "codigo": "711719990048",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 10487.56
     }
    ]
   },
@@ -8463,7 +8630,6 @@ window.CATALOGO = {
    "nombre": "Joystick TV Dinax DN-XGP633",
    "categoria": "gaming",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8472,7 +8638,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145000711",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": null
     }
    ]
   },
@@ -8481,7 +8648,6 @@ window.CATALOGO = {
    "nombre": "Batería Samsung Grand Prime (EBBG530CBE)",
    "categoria": "baterias",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8490,7 +8656,8 @@ window.CATALOGO = {
     {
      "codigo": "10404",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 5805
     }
    ]
   },
@@ -8499,7 +8666,6 @@ window.CATALOGO = {
    "nombre": "Batería Samsung J7 (EB-BJ700BBC)",
    "categoria": "baterias",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8508,7 +8674,8 @@ window.CATALOGO = {
     {
      "codigo": "10412",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 8765.55
     }
    ]
   },
@@ -8517,7 +8684,6 @@ window.CATALOGO = {
    "nombre": "Batería Samsung J7 2016 * (EB-BJ710CBE)",
    "categoria": "baterias",
    "descripcion": "Marca Samsung",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8526,7 +8692,8 @@ window.CATALOGO = {
     {
      "codigo": "10413",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 8424
     }
    ]
   },
@@ -8535,7 +8702,6 @@ window.CATALOGO = {
    "nombre": "Cargador Universal Común Dinax",
    "categoria": "baterias",
    "descripcion": "Marca Dinax",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8544,7 +8710,8 @@ window.CATALOGO = {
     {
      "codigo": "7798145002166",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 1904.35
     }
    ]
   },
@@ -8553,7 +8720,6 @@ window.CATALOGO = {
    "nombre": "Cargador Universal Lcd+usb Malibu",
    "categoria": "baterias",
    "descripcion": "Marca Malibu",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8562,7 +8728,8 @@ window.CATALOGO = {
     {
      "codigo": "8946416945455",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -8571,7 +8738,6 @@ window.CATALOGO = {
    "nombre": "Cargador Universal para Baterías",
    "categoria": "baterias",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8580,7 +8746,8 @@ window.CATALOGO = {
     {
      "codigo": "7897373100689",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 1755
     }
    ]
   },
@@ -8589,7 +8756,6 @@ window.CATALOGO = {
    "nombre": "Abanico del Papá",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8598,7 +8764,8 @@ window.CATALOGO = {
     {
      "codigo": "19019",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -8607,7 +8774,6 @@ window.CATALOGO = {
    "nombre": "Cámara Infantil",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8616,7 +8782,8 @@ window.CATALOGO = {
     {
      "codigo": "7895452660215",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 14578.65
     }
    ]
   },
@@ -8625,7 +8792,6 @@ window.CATALOGO = {
    "nombre": "Foco Bolichero Doble",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8634,7 +8800,8 @@ window.CATALOGO = {
     {
      "codigo": "7790420026317",
      "modelo": "",
-     "stock": 3
+     "stock": 3,
+     "precio": 3947.4
     }
    ]
   },
@@ -8643,7 +8810,6 @@ window.CATALOGO = {
    "nombre": "Foco Luz Giratorio",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8652,7 +8818,8 @@ window.CATALOGO = {
     {
      "codigo": "10860",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 2118.15
     }
    ]
   },
@@ -8661,7 +8828,6 @@ window.CATALOGO = {
    "nombre": "Muñecos Sonny Angels Varios Modelos",
    "categoria": "varios",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8670,7 +8836,8 @@ window.CATALOGO = {
     {
      "codigo": "18006",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": null
     }
    ]
   },
@@ -8679,7 +8846,6 @@ window.CATALOGO = {
    "nombre": "Pizarra LED Colores",
    "categoria": "varios",
    "descripcion": "Modelos/colores surtidos",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8688,7 +8854,8 @@ window.CATALOGO = {
     {
      "codigo": "581541",
      "modelo": "",
-     "stock": 4
+     "stock": 4,
+     "precio": 11845.57
     }
    ]
   },
@@ -8697,7 +8864,6 @@ window.CATALOGO = {
    "nombre": "Pizarra Mágica 8.5 Lambotech",
    "categoria": "varios",
    "descripcion": "Marca Lambotech",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8706,7 +8872,8 @@ window.CATALOGO = {
     {
      "codigo": "6971399285863",
      "modelo": "",
-     "stock": 6
+     "stock": 6,
+     "precio": 3356.34
     }
    ]
   },
@@ -8715,7 +8882,6 @@ window.CATALOGO = {
    "nombre": "Pizarra Mágica 10\"",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8724,7 +8890,8 @@ window.CATALOGO = {
     {
      "codigo": "PIZARRA10",
      "modelo": "",
-     "stock": 10
+     "stock": 10,
+     "precio": 4028.4
     }
    ]
   },
@@ -8733,7 +8900,6 @@ window.CATALOGO = {
    "nombre": "Pop It Electrónico Promo",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8742,7 +8908,8 @@ window.CATALOGO = {
     {
      "codigo": "8435689585128",
      "modelo": "",
-     "stock": 5
+     "stock": 5,
+     "precio": 4050
     }
    ]
   },
@@ -8751,7 +8918,6 @@ window.CATALOGO = {
    "nombre": "Popit Didáctico Quick Push",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8760,7 +8926,8 @@ window.CATALOGO = {
     {
      "codigo": "POPIT",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": null
     }
    ]
   },
@@ -8769,7 +8936,6 @@ window.CATALOGO = {
    "nombre": "Popit Marvel/ Osos",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8778,7 +8944,8 @@ window.CATALOGO = {
     {
      "codigo": "6920240825024",
      "modelo": "",
-     "stock": 2
+     "stock": 2,
+     "precio": 6692.62
     }
    ]
   },
@@ -8787,7 +8954,6 @@ window.CATALOGO = {
    "nombre": "Proyector Estrellas",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8796,7 +8962,8 @@ window.CATALOGO = {
     {
      "codigo": "6933886247105",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 6853.46
     }
    ]
   },
@@ -8805,7 +8972,6 @@ window.CATALOGO = {
    "nombre": "Sonny Angel Labubu",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8814,7 +8980,8 @@ window.CATALOGO = {
     {
      "codigo": "6942024904213",
      "modelo": "",
-     "stock": 1
+     "stock": 1,
+     "precio": 4860
     }
    ]
   },
@@ -8823,7 +8990,6 @@ window.CATALOGO = {
    "nombre": "Sonny Angels Luz Smiski",
    "categoria": "varios",
    "descripcion": "",
-   "precio": null,
    "minimo": 1,
    "imagen": "",
    "visible": true,
@@ -8832,10 +8998,11 @@ window.CATALOGO = {
     {
      "codigo": "6962024102952",
      "modelo": "",
-     "stock": 8
+     "stock": 8,
+     "precio": 4455
     }
    ]
   }
  ],
- "actualizado": "2026-12-07T19:32:00.023Z"
+ "actualizado": "2026-12-07T19:47:29.849Z"
 };

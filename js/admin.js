@@ -18,7 +18,22 @@
   let editando = null;    // producto abierto en el modal
   let imagenModal = "";   // imagen elegida en el modal
 
-  const fmt = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
+  const fmt = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  const redondear2 = (n) => Math.round(n * 100) / 100;
+  const fmt2 = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtPrecio = (n) => (redondear2(n) % 1 ? fmt2 : fmt).format(redondear2(n));
+  const leerPrecio = (txt) => { const n = U.parseNumero(txt); return n > 0 ? redondear2(n) : null; };
+  const precioVar = (p, v) => U.precioDe(p, v);
+  const sinAlgunPrecio = (p) => p.variantes.some((v) => !precioVar(p, v));
+  // Precio único si todos los modelos valen lo mismo; undefined si hay distintos
+  function precioComun(p) {
+    const ps = [...new Set(p.variantes.map((v) => precioVar(p, v)))];
+    return ps.length <= 1 ? (ps[0] ?? null) : undefined;
+  }
+  function ponerPrecioATodos(p, valor) {
+    p.variantes.forEach((v) => (v.precio = valor));
+    delete p.precio;
+  }
 
   // ============ Utilidades ============
   const clonar = (o) => JSON.parse(JSON.stringify(o));
@@ -61,7 +76,7 @@
   }
 
   function actualizarEstado() {
-    const sinPrecio = datos.productos.filter((p) => !(p.precio > 0)).length;
+    const sinPrecio = datos.productos.filter(sinAlgunPrecio).length;
     $("#estado").innerHTML = (sucio ? '<span class="pill pill--warn">Cambios sin publicar</span>' : '<span class="pill pill--ok">Todo publicado</span>') +
       ` · ${datos.productos.length} productos · ${sinPrecio} sin precio`;
     $("#btn-publicar").disabled = !sucio;
@@ -195,7 +210,7 @@
     const est = $("#f-estado").value;
     return datos.productos.filter((p) => {
       if (cat && p.categoria !== cat) return false;
-      if (est === "sinprecio" && p.precio > 0) return false;
+      if (est === "sinprecio" && !sinAlgunPrecio(p)) return false;
       if (est === "sinimagen" && p.imagen) return false;
       if (est === "ocultos" && p.visible !== false) return false;
       if (est === "sinstock" && stockTotal(p) > 0) return false;
@@ -220,7 +235,14 @@
         <td class="nom" data-accion="editar"><strong>${escapar(p.nombre)}</strong>${vars}
           <small class="${st > 0 ? "" : "rojo"}">Stock: ${st}</small></td>
         <td>${cat ? cat.icono + " " + escapar(cat.nombre) : "—"}</td>
-        <td><input class="precio-in" type="number" min="0" step="1" value="${p.precio > 0 ? p.precio : ""}" placeholder="Consultar"></td>
+        <td>${(() => {
+          const pc = precioComun(p);
+          if (pc === undefined) {
+            const ps = p.variantes.map((v) => precioVar(p, v)).filter(Boolean);
+            return `<span class="varios" data-accion="editar" title="Cada modelo tiene su precio: editalo con ✏️">${ps.length ? fmtPrecio(Math.min(...ps)) + " – " + fmtPrecio(Math.max(...ps)) : "Varios"}</span>`;
+          }
+          return `<input class="precio-in" type="text" inputmode="decimal" value="${pc ? pc.toFixed(pc % 1 ? 2 : 0).replace(".", ",") : ""}" placeholder="Consultar">`;
+        })()}</td>
         <td><input class="vis-in" type="checkbox" ${p.visible !== false ? "checked" : ""}></td>
         <td><button class="b b--sec b--chico" data-accion="editar">✏️ Editar</button></td>
       </tr>`;
@@ -234,8 +256,7 @@
   $("#lista").addEventListener("change", (e) => {
     const p = productoDeFila(e.target);
     if (e.target.matches(".precio-in")) {
-      const v = parseFloat(e.target.value);
-      p.precio = v > 0 ? Math.round(v) : null;
+      ponerPrecioATodos(p, leerPrecio(e.target.value));
       marcarCambio();
     }
     if (e.target.matches(".vis-in")) {
@@ -268,7 +289,10 @@
     form.nombre.value = p.nombre;
     form.descripcion.value = p.descripcion || "";
     form.categoria.value = p.categoria;
-    form.precio.value = p.precio > 0 ? p.precio : "";
+    const pc = precioComun(p);
+    form.precio.value = pc ? pc.toFixed(pc % 1 ? 2 : 0).replace(".", ",") : "";
+    form.precio.placeholder = pc === undefined ? "Distinto por modelo (ver abajo)" : "Consultar";
+    form.precio.dataset.inicial = form.precio.value;
     form.minimo.value = p.minimo || 1;
     form.visible.checked = p.visible !== false;
     form.destacado.checked = !!p.destacado;
@@ -276,7 +300,7 @@
     $("#img-url").value = /^https?:/.test(imagenModal) ? imagenModal : "";
     renderImagenModal();
     $("#variantes").innerHTML = "";
-    (p.variantes.length ? p.variantes : [{ modelo: "", codigo: "", stock: 0 }]).forEach(agregarFilaVariante);
+    (p.variantes.length ? p.variantes.map((v) => ({ ...v, precio: precioVar(p, v) })) : [{ modelo: "", codigo: "", stock: 0, precio: null }]).forEach(agregarFilaVariante);
     $("#btn-eliminar").hidden = nuevo;
     modal.dataset.nuevo = nuevo ? "1" : "";
     modal.showModal();
@@ -292,12 +316,17 @@
     const tr = document.createElement("tr");
     tr.innerHTML = `<td><input class="v-modelo" value="${escapar(v.modelo || "")}" placeholder="(único)"></td>
       <td><input class="v-codigo" value="${escapar(v.codigo || "")}"></td>
+      <td><input class="v-precio" type="text" inputmode="decimal" value="${v.precio ? v.precio.toFixed(v.precio % 1 ? 2 : 0).replace(".", ",") : ""}" placeholder="Consultar"></td>
       <td><input class="v-stock" type="number" value="${v.stock ?? 0}"></td>
       <td><button type="button" class="x" title="Quitar">✕</button></td>`;
     tr.querySelector(".x").onclick = () => tr.remove();
     $("#variantes").appendChild(tr);
   }
-  $("#btn-add-var").onclick = () => agregarFilaVariante({ modelo: "", codigo: "", stock: 0 });
+  $("#btn-add-var").onclick = () => agregarFilaVariante({ modelo: "", codigo: "", stock: 0, precio: leerPrecio(form.precio.value) });
+  // Cambiar el precio general lo copia a todos los modelos
+  form.precio.addEventListener("input", () => {
+    $$("#variantes .v-precio").forEach((i) => (i.value = form.precio.value));
+  });
 
   const cerrarModal = () => modal.close();
   $("#modal-cerrar").onclick = cerrarModal;
@@ -310,6 +339,7 @@
       modelo: $(".v-modelo", tr).value.trim(),
       codigo: $(".v-codigo", tr).value.trim(),
       stock: parseInt($(".v-stock", tr).value, 10) || 0,
+      precio: leerPrecio($(".v-precio", tr).value),
     })).filter((v) => v.codigo || v.modelo);
     if (!variantes.length) { alert("Agregá al menos un modelo/código."); return; }
     // Códigos repetidos en otros productos
@@ -321,8 +351,7 @@
     p.nombre = form.nombre.value.trim();
     p.descripcion = form.descripcion.value.trim();
     p.categoria = form.categoria.value;
-    const pr = parseFloat(form.precio.value);
-    p.precio = pr > 0 ? Math.round(pr) : null;
+    delete p.precio;
     p.minimo = Math.max(1, parseInt(form.minimo.value, 10) || 1);
     p.visible = form.visible.checked;
     p.destacado = form.destacado.checked;
@@ -347,7 +376,7 @@
     const base = "nuevo-producto";
     let id = base, i = 2;
     while (datos.productos.some((p) => p.id === id)) id = base + "-" + i++;
-    abrirModal({ id, nombre: "", descripcion: "", categoria: $("#f-cat").value || datos.categorias[0].id, precio: null, minimo: 1, imagen: "", visible: true, destacado: false, variantes: [] }, true);
+    abrirModal({ id, nombre: "", descripcion: "", categoria: $("#f-cat").value || datos.categorias[0].id, minimo: 1, imagen: "", visible: true, destacado: false, variantes: [] }, true);
   };
 
   // ----- Imágenes -----
@@ -436,9 +465,15 @@
     const pct = parseFloat(f.pct.value);
     const red = parseInt(f.redondeo.value, 10);
     if (!pct) return;
-    const lista = (f.alcance.value === "todos" ? datos.productos : filtrados()).filter((p) => p.precio > 0);
-    if (!confirm(`Se van a modificar ${lista.length} precios un ${pct}%. ¿Continuar?`)) return;
-    lista.forEach((p) => { p.precio = Math.max(red, Math.round((p.precio * (1 + pct / 100)) / red) * red); });
+    const lista = (f.alcance.value === "todos" ? datos.productos : filtrados()).filter((p) => p.variantes.some((v) => precioVar(p, v)));
+    if (!confirm(`Se van a modificar los precios de ${lista.length} productos un ${pct}%. ¿Continuar?`)) return;
+    lista.forEach((p) => {
+      p.variantes.forEach((v) => {
+        const pr = precioVar(p, v);
+        v.precio = pr ? Math.max(red === 1 ? 0.01 : red, red === 1 ? redondear2(pr * (1 + pct / 100)) : Math.round((pr * (1 + pct / 100)) / red) * red) : null;
+      });
+      delete p.precio;
+    });
     marcarCambio();
     renderLista();
     $("#modal-ajuste").close();
@@ -625,14 +660,14 @@
     try {
       await cargarSheetJS();
       const wb = window.XLSX.read(await archivo.arrayBuffer());
-      const hoja = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: null, raw: false });
+      const hoja = window.XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: null, raw: true });
       const filas = U.leerFilasCaddis(hoja);
       const plan = planificarImportacion(filas, $("#imp-cero").checked, $("#imp-precios").checked);
       out.innerHTML = `<div class="imp-plan">
         <p><b>${filas.length}</b> filas leídas.</p>
         <ul>
           <li>🔄 Stock actualizado: <b>${plan.stockCambiado}</b> códigos</li>
-          <li>💲 Precios actualizados: <b>${plan.preciosCambiados}</b> productos</li>
+          <li>💲 Precios actualizados: <b>${plan.preciosCambiados}</b> códigos</li>
           <li>➕ Productos nuevos: <b>${plan.nuevos.length}</b> ${plan.variantesNuevas ? `(+ ${plan.variantesNuevas} modelos agregados a fundas existentes)` : ""}</li>
           <li>🚫 Quedan sin stock (no se muestran): <b>${plan.sinStock}</b> códigos</li>
         </ul>
@@ -652,13 +687,13 @@
 
   function planificarImportacion(filas, ponerCero, actualizarPrecios) {
     const tieneStock = filas.some((f) => f.stock != null);
+    const tienePrecio = actualizarPrecios && filas.some((f) => f.tienePrecio);
     const porCodigo = new Map(filas.map((f) => [f.codigo, f]));
-    const cambios = []; // funciones a ejecutar
+    const cambios = [];
     let stockCambiado = 0, preciosCambiados = 0, sinStock = 0;
     const existentes = new Set();
 
     for (const p of datos.productos) {
-      let precioNuevo = null;
       for (const v of p.variantes) {
         existentes.add(v.codigo);
         const f = porCodigo.get(v.codigo);
@@ -667,17 +702,20 @@
           if (nuevo !== v.stock) { stockCambiado++; cambios.push(() => (v.stock = nuevo)); }
           if (!(nuevo > 0)) sinStock++;
         }
-        if (f && f.precio && precioNuevo == null) precioNuevo = f.precio;
+        if (tienePrecio && f) {
+          const actual = precioVar(p, v);
+          if (f.precio !== actual) { preciosCambiados++; cambios.push(() => (v.precio = f.precio)); }
+          else if (v.precio == null && p.precio != null) cambios.push(() => (v.precio = f.precio));
+        }
       }
-      if (actualizarPrecios && precioNuevo && precioNuevo !== p.precio) {
-        preciosCambiados++;
-        cambios.push(() => (p.precio = precioNuevo));
-      }
+      if (tienePrecio) cambios.push(() => {
+        p.variantes.forEach((v) => { if (v.precio === undefined) v.precio = p.precio ?? null; });
+        delete p.precio;
+      });
     }
 
-    // Nuevos códigos con stock
-    const nuevasFilas = filas.filter((f) => !existentes.has(f.codigo) && (f.stock == null || f.stock > 0));
-    // ¿Encajan como modelo nuevo de una funda ya agrupada?
+    // Productos nuevos: solo si el Excel trae stock (un Excel de precios no agrega artículos)
+    const nuevasFilas = tieneStock ? filas.filter((f) => !existentes.has(f.codigo) && f.stock > 0 && f.nombre) : [];
     const porNombre = new Map(datos.productos.map((p) => [norm(p.nombre), p]));
     const sueltas = [];
     let variantesNuevas = 0;
@@ -687,8 +725,8 @@
       if (grupo && grupo.variantes.length > 1) {
         variantesNuevas++;
         const modelo = U.modeloBonito(sep.modelo);
-        cambios.push(() => grupo.variantes.push({ codigo: f.codigo, modelo, stock: f.stock ?? 0 }));
-      } else sueltas.push({ ...f, stock: f.stock ?? 0 });
+        cambios.push(() => grupo.variantes.push({ codigo: f.codigo, modelo, stock: f.stock, precio: f.precio ?? null }));
+      } else sueltas.push({ ...f, precio: f.precio ?? null });
     }
     const nuevos = U.armarProductos(sueltas);
     const ids = new Set(datos.productos.map((p) => p.id));
@@ -696,8 +734,6 @@
       let id = p.id, i = 2;
       while (ids.has(id)) id = p.id + "-" + i++;
       p.id = id; ids.add(id);
-      const fila = porCodigo.get(p.variantes[0].codigo);
-      if (fila && fila.precio) p.precio = fila.precio;
       if (!datos.categorias.some((c) => c.id === p.categoria)) {
         const base = U.CATEGORIAS_BASE.find((c) => c.id === p.categoria);
         if (base) cambios.push(() => datos.categorias.some((c) => c.id === base.id) || datos.categorias.push({ ...base }));
