@@ -268,3 +268,26 @@ input, textarea { font: inherit; }
   .cantidad input { flex: 1; }
   .placeholder { font-size: 46px; }
 }
+
+/* ---------- Catálogo v2 ---------- */
+.card__modelo { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.card__modelo span { font-size: .75rem; color: var(--gris); }
+.card__modelo select {
+  width: 100%; padding: 8px 10px; border: 1px solid var(--borde); border-radius: 10px;
+  background: #fff; font: inherit; font-size: .9rem;
+}
+.card__precio--consultar strong { font-size: 1.05rem; color: var(--gris); }
+.etiqueta--dest { background: #f59e0b; }
+.card__img img { background: #fff; object-fit: contain; }
+.mas { text-align: center; margin-top: 24px; }
+.btn-mas {
+  border: 2px solid var(--primario); background: #fff; color: var(--primario);
+  border-radius: 999px; padding: 12px 26px; font-weight: 600;
+}
+.btn-mas:hover { background: var(--primario); color: #fff; }
+.nota-precio { margin: 0; font-size: .82rem; color: var(--gris); }
+.pie__admin { color: #6b7280; margin-left: 8px; }
+.preview-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 70;
+  background: #f59e0b; color: #111; text-align: center; padding: 6px; font-weight: 600; font-size: .9rem;
+}

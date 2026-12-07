@@ -37,6 +37,7 @@
     <nav class="categorias" id="categorias" aria-label="Categorías"></nav>
     <p class="resultado" id="resultado"></p>
     <section class="grilla" id="grilla"></section>
+    <div class="mas"><button class="btn-mas" id="ver-mas" hidden>Ver más productos</button></div>
   </main>
 
   <footer class="pie">
@@ -51,7 +52,7 @@
         <a id="pie-instagram" target="_blank" rel="noopener" hidden>📷 Instagram</a>
       </div>
     </div>
-    <p class="pie__nota">Precios por unidad, venta mayorista. Sujetos a cambio sin previo aviso.</p>
+    <p class="pie__nota">Precios por unidad, venta mayorista. Sujetos a cambio sin previo aviso. <a href="admin.html" class="pie__admin">Administrar</a></p>
   </footer>
 
   <!-- Carrito lateral -->
@@ -68,6 +69,7 @@
         <strong id="total">$0</strong>
       </div>
       <p class="aviso" id="aviso-minimo" hidden></p>
+      <p class="nota-precio" id="nota-precio" hidden>Algunos productos no tienen precio publicado: te lo confirmamos por WhatsApp.</p>
       <input type="text" id="cliente-nombre" placeholder="Tu nombre o comercio (opcional)">
       <textarea id="cliente-nota" rows="2" placeholder="Aclaraciones: modelos, colores, zona de envío..."></textarea>
       <button class="btn-whatsapp" id="enviar-whatsapp">Enviar pedido por WhatsApp</button>
@@ -75,12 +77,13 @@
     </div>
   </aside>
 
+  <div class="preview-banner" id="preview-banner" hidden>👁️ Vista previa con cambios sin publicar — <a href="admin.html">volver al panel</a></div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <a class="wa-flotante" id="wa-flotante" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">💬</a>
 
-  <script src="js/config.js"></script>
-  <script src="js/productos.js"></script>
+  <script src="data/catalogo.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

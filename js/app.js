@@ -2,61 +2,82 @@
   "use strict";
 
   const $ = (sel) => document.querySelector(sel);
-  const CLAVE_CARRITO = "carrito_mayorista_v1";
+  const CLAVE_CARRITO = "carrito_mayorista_v2";
+  const CLAVE_BORRADOR = "catalogo_borrador_v1"; // lo escribe admin.html (vista previa)
+  const POR_PAGINA = 40;
 
-  const fmt = new Intl.NumberFormat(CONFIG.locale, {
-    style: "currency",
-    currency: CONFIG.moneda,
-    maximumFractionDigits: 0,
-  });
+  // ---------- Datos ----------
+  let DATA = window.CATALOGO;
+  const esPreview = new URLSearchParams(location.search).has("preview");
+  if (esPreview) {
+    try {
+      const b = JSON.parse(localStorage.getItem(CLAVE_BORRADOR));
+      if (b && b.productos) { DATA = b; $("#preview-banner").hidden = false; }
+    } catch (e) { /* sin borrador */ }
+  }
+  const CONFIG = DATA.config;
+  const CATEGORIAS = DATA.categorias;
+
+  // Solo productos visibles con al menos una variante con stock
+  const PRODUCTOS = DATA.productos
+    .filter((p) => p.visible !== false)
+    .map((p) => ({ ...p, variantes: p.variantes.filter((v) => v.stock == null || v.stock > 0) }))
+    .filter((p) => p.variantes.length);
+
+  const fmt = new Intl.NumberFormat("es-AR", { style: "currency", currency: CONFIG.moneda || "ARS", maximumFractionDigits: 0 });
   const precio = (n) => fmt.format(n);
+  const tienePrecio = (p) => typeof p.precio === "number" && p.precio > 0;
 
-  const productosPorId = Object.fromEntries(PRODUCTOS.map((p) => [p.id, p]));
+  const porCodigo = {};
+  PRODUCTOS.forEach((p) => p.variantes.forEach((v) => (porCodigo[v.codigo] = { p, v })));
   const categoriaPorId = Object.fromEntries(CATEGORIAS.map((c) => [c.id, c]));
 
   let categoriaActiva = "todas";
   let textoBusqueda = "";
-  let carrito = cargarCarrito(); // { id: cantidad }
+  let mostrando = POR_PAGINA;
+  let carrito = cargarCarrito(); // { codigo: cantidad }
 
   // ---------- Datos de la empresa ----------
   document.title = `${CONFIG.nombreEmpresa} | Catálogo mayorista`;
   $("#nombre-empresa").textContent = CONFIG.nombreEmpresa;
-  $("#eslogan").textContent = CONFIG.eslogan;
+  $("#eslogan").textContent = CONFIG.eslogan || "";
   $("#pie-nombre").textContent = CONFIG.nombreEmpresa;
   $("#pie-direccion").textContent = CONFIG.direccion ? "📍 " + CONFIG.direccion : "";
   $("#pie-horario").textContent = CONFIG.horario ? "🕘 " + CONFIG.horario : "";
-  const waBase = `https://wa.me/${CONFIG.whatsapp}`;
+  const waBase = `https://wa.me/${String(CONFIG.whatsapp).replace(/\D/g, "")}`;
   $("#pie-whatsapp").href = waBase;
-  $("#wa-flotante").href = waBase + "?text=" + encodeURIComponent("Hola! Quería hacer una consulta.");
-  if (CONFIG.instagram) {
-    $("#pie-instagram").href = CONFIG.instagram;
-    $("#pie-instagram").hidden = false;
-  }
+  $("#wa-flotante").href = waBase + "?text=" + encodeURIComponent(`Hola ${CONFIG.nombreEmpresa}! Quería hacer una consulta.`);
+  if (CONFIG.instagram) { $("#pie-instagram").href = CONFIG.instagram; $("#pie-instagram").hidden = false; }
 
   // ---------- Utilidades ----------
   function escapar(txt) {
-    return String(txt).replace(/[&<>"']/g, (c) => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    }[c]));
+    return String(txt == null ? "" : txt).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   }
-
   function normalizar(txt) {
     return String(txt).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   }
+  const minimo = (p) => Math.max(1, p.minimo || 1);
 
-  function minimo(p) {
-    return Math.max(1, p.minimo || 1);
-  }
-
-  function imagenHTML(p) {
+  function iconoDe(p) {
     const cat = categoriaPorId[p.categoria];
-    const icono = cat ? cat.icono : "📦";
-    if (p.imagen) {
-      return `<img src="${escapar(p.imagen)}" alt="${escapar(p.nombre)}" loading="lazy"
-        onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'placeholder',textContent:'${icono}'}))">`;
-    }
-    return `<span class="placeholder">${icono}</span>`;
+    return cat ? cat.icono : "📦";
   }
+  function imagenHTML(p) {
+    if (p.imagen) {
+      return `<img src="${escapar(p.imagen)}" alt="${escapar(p.nombre)}" loading="lazy" data-icono="${escapar(iconoDe(p))}">`;
+    }
+    return `<span class="placeholder">${iconoDe(p)}</span>`;
+  }
+  // Si una imagen falla, mostrar el ícono de la categoría
+  document.addEventListener("error", (e) => {
+    const img = e.target;
+    if (img.tagName === "IMG" && img.dataset.icono) {
+      const s = document.createElement("span");
+      s.className = "placeholder";
+      s.textContent = img.dataset.icono;
+      img.replaceWith(s);
+    }
+  }, true);
 
   function toast(msg) {
     const t = $("#toast");
@@ -66,13 +87,17 @@
     toast._t = setTimeout(() => t.classList.remove("visible"), 1800);
   }
 
+  function nombreConModelo(p, v) {
+    return v.modelo ? `${p.nombre} — ${v.modelo}` : p.nombre;
+  }
+
   // ---------- Categorías ----------
   function renderCategorias() {
     const conteo = {};
     PRODUCTOS.forEach((p) => (conteo[p.categoria] = (conteo[p.categoria] || 0) + 1));
     const chips = [{ id: "todas", nombre: "Todas", icono: "✨" }, ...CATEGORIAS.filter((c) => conteo[c.id])];
     $("#categorias").innerHTML = chips
-      .map((c) => `<button class="chip ${c.id === categoriaActiva ? "activa" : ""}" data-cat="${c.id}">
+      .map((c) => `<button class="chip ${c.id === categoriaActiva ? "activa" : ""}" data-cat="${escapar(c.id)}">
           ${c.icono} ${escapar(c.nombre)}
           <span class="chip__n">${c.id === "todas" ? PRODUCTOS.length : conteo[c.id]}</span>
         </button>`)
@@ -83,70 +108,119 @@
     const b = e.target.closest(".chip");
     if (!b) return;
     categoriaActiva = b.dataset.cat;
+    mostrando = POR_PAGINA;
     renderCategorias();
     renderProductos();
   });
 
+  let tBusqueda;
   $("#buscar").addEventListener("input", (e) => {
-    textoBusqueda = normalizar(e.target.value.trim());
-    renderProductos();
+    clearTimeout(tBusqueda);
+    tBusqueda = setTimeout(() => {
+      textoBusqueda = normalizar(e.target.value.trim());
+      mostrando = POR_PAGINA;
+      renderProductos();
+    }, 150);
   });
 
   // ---------- Productos ----------
+  const ordenCat = Object.fromEntries(CATEGORIAS.map((c, i) => [c.id, i]));
+  const textoBuscable = new Map(PRODUCTOS.map((p) => [p, normalizar(
+    [p.nombre, p.descripcion, CATEGORIAS.find((c) => c.id === p.categoria)?.nombre, ...p.variantes.map((v) => v.modelo + " " + v.codigo)].join(" "))]));
+
   function filtrados() {
-    return PRODUCTOS.filter((p) => {
-      if (categoriaActiva !== "todas" && p.categoria !== categoriaActiva) return false;
-      if (!textoBusqueda) return true;
-      return normalizar(`${p.nombre} ${p.descripcion} ${p.id}`).includes(textoBusqueda);
-    });
+    const palabras = textoBusqueda.split(/\s+/).filter(Boolean);
+    return PRODUCTOS
+      .filter((p) => {
+        if (categoriaActiva !== "todas" && p.categoria !== categoriaActiva) return false;
+        if (!palabras.length) return true;
+        const t = textoBuscable.get(p);
+        return palabras.every((w) => t.includes(w));
+      })
+      .sort((a, b) => (b.destacado === true) - (a.destacado === true) || (ordenCat[a.categoria] ?? 99) - (ordenCat[b.categoria] ?? 99));
+  }
+
+  // Si la búsqueda nombra un modelo, preseleccionarlo
+  function varianteSugerida(p) {
+    if (!textoBusqueda || p.variantes.length < 2) return p.variantes[0];
+    const palabras = textoBusqueda.split(/\s+/);
+    let mejor = p.variantes[0], puntos = 0;
+    for (const v of p.variantes) {
+      const t = normalizar(v.modelo + " " + v.codigo);
+      const n = palabras.filter((w) => t.includes(w)).length;
+      if (n > puntos) { puntos = n; mejor = v; }
+    }
+    return mejor;
+  }
+
+  function precioHTML(p) {
+    return tienePrecio(p)
+      ? `<div class="card__precio"><strong>${precio(p.precio)}</strong><span>c/u</span></div>`
+      : `<div class="card__precio card__precio--consultar"><strong>Consultar precio</strong></div>`;
+  }
+
+  function cardHTML(p) {
+    const min = minimo(p);
+    const cat = categoriaPorId[p.categoria];
+    const enCarrito = p.variantes.reduce((s, v) => s + (carrito[v.codigo] || 0), 0);
+    const sel = varianteSugerida(p);
+    const selector = p.variantes.length > 1
+      ? `<label class="card__modelo"><span>Modelo</span>
+          <select aria-label="Modelo">${p.variantes.map((v) =>
+            `<option value="${escapar(v.codigo)}" ${v === sel ? "selected" : ""}>${escapar(v.modelo)}${CONFIG.mostrarStock && v.stock != null ? ` (${v.stock})` : ""}</option>`).join("")}
+          </select></label>`
+      : "";
+    const stockTxt = CONFIG.mostrarStock && p.variantes.length === 1 && p.variantes[0].stock != null
+      ? ` · Stock: ${p.variantes[0].stock}` : "";
+    return `<article class="card" data-id="${escapar(p.id)}" data-codigo="${escapar(sel.codigo)}">
+      <div class="card__img">
+        ${imagenHTML(p)}
+        ${p.destacado ? '<span class="etiqueta etiqueta--dest">⭐ Destacado</span>' : ""}
+        ${enCarrito ? `<span class="etiqueta etiqueta--ok">${enCarrito} en pedido</span>` : ""}
+      </div>
+      <div class="card__body">
+        <span class="card__cat">${cat ? escapar(cat.nombre) : ""}</span>
+        <h3>${escapar(p.nombre)}</h3>
+        ${p.descripcion ? `<p class="card__desc">${escapar(p.descripcion)}</p>` : '<p class="card__desc"></p>'}
+        ${selector}
+        ${precioHTML(p)}
+        <small class="card__min">${min > 1 ? `Mínimo ${min} u.` : "&nbsp;"}${stockTxt}</small>
+        <div class="card__acciones">
+          <div class="cantidad">
+            <button data-accion="menos" aria-label="Menos">−</button>
+            <input type="number" min="${min}" step="1" value="${min}" aria-label="Cantidad">
+            <button data-accion="mas" aria-label="Más">+</button>
+          </div>
+          <button class="btn" data-accion="agregar">Agregar</button>
+        </div>
+      </div>
+    </article>`;
   }
 
   function renderProductos() {
     const lista = filtrados();
     $("#resultado").textContent = lista.length
       ? `${lista.length} producto${lista.length === 1 ? "" : "s"}`
-      : "No encontramos productos con esa búsqueda.";
-
-    $("#grilla").innerHTML = lista
-      .map((p) => {
-        const min = minimo(p);
-        const cat = categoriaPorId[p.categoria];
-        const enCarrito = carrito[p.id] || 0;
-        return `<article class="card ${p.stock === false ? "sin-stock" : ""}" data-id="${escapar(p.id)}">
-          <div class="card__img">
-            ${imagenHTML(p)}
-            ${p.stock === false ? '<span class="etiqueta">Sin stock</span>' : ""}
-            ${enCarrito ? `<span class="etiqueta etiqueta--ok">${enCarrito} en pedido</span>` : ""}
-          </div>
-          <div class="card__body">
-            <span class="card__cat">${cat ? escapar(cat.nombre) : ""} · ${escapar(p.id)}</span>
-            <h3>${escapar(p.nombre)}</h3>
-            <p class="card__desc">${escapar(p.descripcion || "")}</p>
-            <div class="card__precio">
-              <strong>${precio(p.precio)}</strong><span>c/u</span>
-            </div>
-            <small class="card__min">Mínimo ${min} u.</small>
-            ${p.stock === false
-              ? `<button class="btn btn--off" disabled>Sin stock</button>`
-              : `<div class="card__acciones">
-                  <div class="cantidad">
-                    <button data-accion="menos" aria-label="Menos">−</button>
-                    <input type="number" min="${min}" step="1" value="${min}" aria-label="Cantidad">
-                    <button data-accion="mas" aria-label="Más">+</button>
-                  </div>
-                  <button class="btn" data-accion="agregar">Agregar</button>
-                </div>`}
-          </div>
-        </article>`;
-      })
-      .join("");
+      : "No encontramos productos con esa búsqueda. Probá con otra palabra o escribinos por WhatsApp.";
+    $("#grilla").innerHTML = lista.slice(0, mostrando).map(cardHTML).join("");
+    $("#ver-mas").hidden = lista.length <= mostrando;
+    $("#ver-mas").textContent = `Ver más productos (${lista.length - mostrando} restantes)`;
   }
+
+  $("#ver-mas").addEventListener("click", () => {
+    mostrando += POR_PAGINA;
+    renderProductos();
+  });
+
+  $("#grilla").addEventListener("change", (e) => {
+    if (e.target.matches(".card select")) e.target.closest(".card").dataset.codigo = e.target.value;
+  });
 
   $("#grilla").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-accion]");
     if (!b) return;
     const card = b.closest(".card");
-    const p = productosPorId[card.dataset.id];
+    const { p, v } = porCodigo[card.dataset.codigo];
     const input = card.querySelector("input");
     const min = minimo(p);
     let val = parseInt(input.value, 10) || min;
@@ -155,10 +229,14 @@
     if (b.dataset.accion === "menos") input.value = Math.max(min, val - 1);
     if (b.dataset.accion === "agregar") {
       val = Math.max(min, val);
-      carrito[p.id] = (carrito[p.id] || 0) + val;
+      carrito[v.codigo] = (carrito[v.codigo] || 0) + val;
       guardarCarrito();
-      renderProductos();
-      toast(`✔ ${val} × ${p.nombre} agregado`);
+      const etiqueta = card.querySelector(".etiqueta--ok");
+      const total = p.variantes.reduce((s, x) => s + (carrito[x.codigo] || 0), 0);
+      if (etiqueta) etiqueta.textContent = `${total} en pedido`;
+      else card.querySelector(".card__img").insertAdjacentHTML("beforeend", `<span class="etiqueta etiqueta--ok">${total} en pedido</span>`);
+      input.value = min;
+      toast(`✔ ${val} × ${nombreConModelo(p, v)}`);
     }
   });
 
@@ -166,25 +244,15 @@
   function cargarCarrito() {
     try {
       const data = JSON.parse(localStorage.getItem(CLAVE_CARRITO)) || {};
-      // Quitar productos que ya no existen
-      return Object.fromEntries(Object.entries(data).filter(([id, q]) => productosPorId[id] && q > 0));
-    } catch {
-      return {};
-    }
+      return Object.fromEntries(Object.entries(data).filter(([c, q]) => porCodigo[c] && q > 0));
+    } catch (e) { return {}; }
   }
-
   function guardarCarrito() {
     localStorage.setItem(CLAVE_CARRITO, JSON.stringify(carrito));
     renderCarrito();
   }
-
-  function itemsCarrito() {
-    return Object.entries(carrito).map(([id, cant]) => ({ p: productosPorId[id], cant }));
-  }
-
-  function totalCarrito() {
-    return itemsCarrito().reduce((s, { p, cant }) => s + p.precio * cant, 0);
-  }
+  const itemsCarrito = () => Object.entries(carrito).map(([codigo, cant]) => ({ ...porCodigo[codigo], cant }));
+  const totalCarrito = () => itemsCarrito().reduce((s, { p, cant }) => s + (tienePrecio(p) ? p.precio * cant : 0), 0);
 
   function renderCarrito() {
     const items = itemsCarrito();
@@ -193,11 +261,11 @@
     $("#badge").classList.toggle("vacio", unidades === 0);
 
     $("#carrito-items").innerHTML = items.length
-      ? items.map(({ p, cant }) => `<div class="item" data-id="${escapar(p.id)}">
+      ? items.map(({ p, v, cant }) => `<div class="item" data-codigo="${escapar(v.codigo)}">
             <div class="item__img">${imagenHTML(p)}</div>
             <div class="item__info">
               <strong>${escapar(p.nombre)}</strong>
-              <small>${escapar(p.id)} · ${precio(p.precio)} c/u · mín. ${minimo(p)}</small>
+              <small>${v.modelo ? escapar(v.modelo) + " · " : ""}${tienePrecio(p) ? precio(p.precio) + " c/u" : "Precio a consultar"}</small>
               <div class="cantidad cantidad--chica">
                 <button data-accion="menos" aria-label="Menos">−</button>
                 <input type="number" min="${minimo(p)}" value="${cant}" aria-label="Cantidad">
@@ -205,7 +273,7 @@
               </div>
             </div>
             <div class="item__der">
-              <strong>${precio(p.precio * cant)}</strong>
+              <strong>${tienePrecio(p) ? precio(p.precio * cant) : "—"}</strong>
               <button class="btn-link" data-accion="quitar">Quitar</button>
             </div>
           </div>`).join("")
@@ -213,21 +281,17 @@
 
     const total = totalCarrito();
     $("#total").textContent = precio(total);
-
+    $("#nota-precio").hidden = !items.some(({ p }) => !tienePrecio(p));
     const faltaMinimo = CONFIG.compraMinima > 0 && total < CONFIG.compraMinima;
     $("#aviso-minimo").hidden = !faltaMinimo || !items.length;
     $("#aviso-minimo").textContent = `La compra mínima es de ${precio(CONFIG.compraMinima)}. Te faltan ${precio(CONFIG.compraMinima - total)}.`;
     $("#enviar-whatsapp").disabled = !items.length || faltaMinimo;
   }
 
-  function cambiarCantidad(id, nueva) {
-    const p = productosPorId[id];
-    const min = minimo(p);
-    if (nueva < min) {
-      delete carrito[id];
-    } else {
-      carrito[id] = nueva;
-    }
+  function cambiarCantidad(codigo, nueva) {
+    const { p } = porCodigo[codigo];
+    if (nueva < minimo(p)) delete carrito[codigo];
+    else carrito[codigo] = nueva;
     guardarCarrito();
     renderProductos();
   }
@@ -235,29 +299,22 @@
   $("#carrito-items").addEventListener("click", (e) => {
     const b = e.target.closest("button[data-accion]");
     if (!b) return;
-    const id = b.closest(".item").dataset.id;
-    const actual = carrito[id];
-    if (b.dataset.accion === "mas") cambiarCantidad(id, actual + 1);
-    if (b.dataset.accion === "menos") cambiarCantidad(id, actual - 1);
-    if (b.dataset.accion === "quitar") cambiarCantidad(id, 0);
+    const codigo = b.closest(".item").dataset.codigo;
+    const actual = carrito[codigo];
+    if (b.dataset.accion === "mas") cambiarCantidad(codigo, actual + 1);
+    if (b.dataset.accion === "menos") cambiarCantidad(codigo, actual - 1);
+    if (b.dataset.accion === "quitar") cambiarCantidad(codigo, 0);
   });
-
   $("#carrito-items").addEventListener("change", (e) => {
-    if (e.target.matches("input")) {
-      const id = e.target.closest(".item").dataset.id;
-      const val = parseInt(e.target.value, 10) || 0;
-      const min = minimo(productosPorId[id]);
-      cambiarCantidad(id, val > 0 ? Math.max(min, val) : 0);
-    }
+    if (!e.target.matches("input")) return;
+    const codigo = e.target.closest(".item").dataset.codigo;
+    const val = parseInt(e.target.value, 10) || 0;
+    cambiarCantidad(codigo, val > 0 ? Math.max(minimo(porCodigo[codigo].p), val) : 0);
   });
 
   $("#vaciar").addEventListener("click", () => {
     if (!Object.keys(carrito).length) return;
-    if (confirm("¿Vaciar todo el pedido?")) {
-      carrito = {};
-      guardarCarrito();
-      renderProductos();
-    }
+    if (confirm("¿Vaciar todo el pedido?")) { carrito = {}; guardarCarrito(); renderProductos(); }
   });
 
   function abrirCarrito() {
@@ -283,20 +340,21 @@
     if (!items.length) return;
     const nombre = $("#cliente-nombre").value.trim();
     const nota = $("#cliente-nota").value.trim();
+    const sinPrecio = items.some(({ p }) => !tienePrecio(p));
 
     const lineas = [
       `Hola ${CONFIG.nombreEmpresa}! Quiero hacer este pedido:`,
       "",
-      ...items.map(({ p, cant }) =>
-        `• ${cant} x ${p.nombre} (${p.id}) — ${precio(p.precio)} c/u = ${precio(p.precio * cant)}`),
+      ...items.map(({ p, v, cant }) =>
+        `• ${cant} x ${nombreConModelo(p, v)} [cód. ${v.codigo}] — ` +
+        (tienePrecio(p) ? `${precio(p.precio)} c/u = ${precio(p.precio * cant)}` : "precio a confirmar")),
       "",
-      `*Total estimado: ${precio(totalCarrito())}*`,
+      `*Total estimado: ${precio(totalCarrito())}*` + (sinPrecio ? " (+ productos a confirmar precio)" : ""),
     ];
     if (nombre) lineas.push("", `Nombre / comercio: ${nombre}`);
     if (nota) lineas.push(`Aclaraciones: ${nota}`);
 
-    const url = `${waBase}?text=${encodeURIComponent(lineas.join("\n"))}`;
-    window.open(url, "_blank", "noopener");
+    window.open(`${waBase}?text=${encodeURIComponent(lineas.join("\n"))}`, "_blank", "noopener");
   });
 
   // ---------- Inicio ----------
