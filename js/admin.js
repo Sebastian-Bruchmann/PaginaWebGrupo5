@@ -93,6 +93,9 @@
     return { owner: g.owner, repo: g.repo, branch: g.branch || "main", token: localStorage.getItem(CLAVE_TOKEN) || "" };
   }
 
+  const MSG_PERMISO = "el token no tiene permiso para escribir. En GitHub → Settings → Developer settings → Fine-grained tokens → " +
+    "abrí tu token → Edit → en 'Repository access' elegí PaginaWebGrupo5 y en 'Permissions → Contents' poné 'Read and write' → Update.";
+
   async function ghApi(ruta, opts = {}) {
     const { owner, repo, token } = gh();
     const res = await fetch(`https://api.github.com/repos/${owner}/${repo}${ruta ? "/" + ruta : ""}`, {
@@ -564,7 +567,14 @@
     try {
       const r = await ghApi("");
       const repo = await r.json();
-      if (!repo.permissions || !repo.permissions.push) throw new Error("el token no tiene permiso de escritura (Contents: Read and write)");
+      if (!repo.permissions || !repo.permissions.push) throw new Error("tu usuario no tiene permiso de escritura en este repositorio");
+      // Prueba real de escritura: crea un dato suelto que no cambia la web
+      try {
+        await ghApi("git/blobs", { method: "POST", body: JSON.stringify({ content: "prueba", encoding: "utf-8" }) });
+      } catch (e) {
+        if (e.status === 403 || e.status === 404) throw new Error(MSG_PERMISO);
+        throw e;
+      }
       baseSha = await shaDe(RUTA_CATALOGO);
       $("#gh-estado").textContent = `✅ Conectado a ${repo.full_name}. Ya podés publicar.`;
     } catch (err) {
@@ -612,7 +622,10 @@
       renderLista();
       toast("🚀 ¡Publicado! La web se actualiza en 1 o 2 minutos.", 5000);
     } catch (err) {
-      if (err.message !== "cancelado") alert("No se pudo publicar: " + err.message);
+      if (err.message !== "cancelado") {
+        const sinPermiso = err.status === 403 || /not accessible by personal access token/i.test(err.message);
+        alert("No se pudo publicar: " + (sinPermiso ? MSG_PERMISO : err.message) + "\n\nTus cambios siguen guardados en este navegador.");
+      }
     } finally {
       b.textContent = "🚀 Publicar cambios";
       actualizarEstado();
