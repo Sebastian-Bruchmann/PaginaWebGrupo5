@@ -23,6 +23,11 @@ Los cambios sin publicar quedan guardados en el navegador hasta que se publiquen
 | `js/catalogo-utils.js` | Categorización y agrupado de modelos (compartido) |
 | `herramientas/importar-excel.js` | Regenera el catálogo desde cero (`npm install xlsx` y `node herramientas/importar-excel.js stock.xlsx precios.xlsx`). **Borra precios y fotos cargados**: para actualizar usar el panel. |
 
+## Dónde está publicada
+- **Vercel (principal):** https://geo-mayorista.vercel.app — se actualiza sola con cada cambio en `master`.
+- **Panel:** https://geo-mayorista.vercel.app/admin.html — pide usuario y contraseña. Se cambian en Vercel → proyecto *geo-mayorista* → Settings → Environment Variables (`ADMIN_USER`, `ADMIN_PASSWORD`) y después hay que volver a desplegar (Deployments → Redeploy).
+- **GitHub Pages (secundaria):** https://sebastian-bruchmann.github.io/PaginaWebGrupo5/ — el panel ahí redirige al de Vercel.
+
 ## Publicar gratis con GitHub Pages
 Settings → Pages → Branch `master` / carpeta raíz. La web queda en `https://<usuario>.github.io/<repositorio>/` y el panel en `.../admin.html`.
 
