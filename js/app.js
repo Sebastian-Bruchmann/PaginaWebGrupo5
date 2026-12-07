@@ -227,6 +227,7 @@
       <div class="card__body">
         <span class="card__cat">${cat ? escapar(cat.nombre) : ""}</span>
         <h3>${escapar(p.nombre)}</h3>
+        <small class="card__cod">Cód. ${escapar(sel.codigo)}</small>
         ${p.descripcion ? `<p class="card__desc">${escapar(p.descripcion)}</p>` : '<p class="card__desc"></p>'}
         ${selector}
         ${precioHTML(p, sel)}
@@ -266,6 +267,7 @@
       card.dataset.codigo = e.target.value;
       const { p, v } = porCodigo[e.target.value];
       card.querySelector(".card__precio").outerHTML = precioHTML(p, v);
+      card.querySelector(".card__cod").textContent = `Cód. ${v.codigo}`;
     }
   });
 

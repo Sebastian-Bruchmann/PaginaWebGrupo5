@@ -4,6 +4,8 @@
   "use strict";
   const reducir = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const tactil = window.matchMedia && window.matchMedia("(hover: none)").matches;
+  // Modo liviano (panel): fondo quieto, sin destellos ni luz que sigue al puntero
+  const liviano = document.documentElement.classList.contains("liviano");
 
   // ---------- Fondo vivo ----------
   function montarFondo() {
@@ -13,7 +15,7 @@
     f.setAttribute("aria-hidden", "true");
     f.innerHTML = '<span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span><span class="blob blob--4"></span><canvas id="destellos"></canvas>';
     document.body.prepend(f);
-    if (!reducir) destellos(f.querySelector("canvas"));
+    if (!reducir && !liviano) destellos(f.querySelector("canvas"));
   }
 
   // Estrellitas de 4 puntas como las del logo
@@ -71,7 +73,7 @@
   }
 
   // ---------- Luz que sigue al puntero sobre el vidrio ----------
-  if (!tactil) {
+  if (!tactil && !liviano) {
     document.addEventListener("pointermove", (e) => {
       const el = e.target.closest && e.target.closest(".glass, .card");
       if (!el) return;
