@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
   <title>Panel de edición</title>
+  <script>
+    // El panel protegido con contraseña está en Vercel: desde GitHub Pages se redirige ahí
+    if (/github\.io$/.test(location.hostname)) location.replace("https://geo-mayorista.vercel.app/admin.html");
+  </script>
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
