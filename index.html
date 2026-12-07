@@ -18,6 +18,10 @@
 
   <header class="top">
     <div class="top__inner glass">
+      <div class="top__izq">
+      <button class="btn-menu" id="abrir-menu" aria-label="Ver categorías" aria-controls="menu-cat" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
       <a href="#" class="marca">
         <span class="marca__logo logo-geo"><img src="img/logo.png" alt="Geo" width="46" height="46"></span>
         <span>
@@ -25,6 +29,7 @@
           <small id="eslogan"></small>
         </span>
       </a>
+      </div>
       <button class="btn-carrito brillo-barrido" id="abrir-carrito" aria-label="Ver pedido">
         🛒 <span class="btn-carrito__txt">Mi pedido</span>
         <span class="badge" id="badge">0</span>
@@ -74,6 +79,15 @@
     </div>
     <p class="pie__nota">Precios por unidad, venta mayorista. Sujetos a cambio sin previo aviso. <a href="admin.html" class="pie__admin">Administrar</a></p>
   </footer>
+
+  <!-- Menú de categorías -->
+  <aside class="menu-cat glass" id="menu-cat" aria-label="Categorías" aria-hidden="true">
+    <div class="menu-cat__head">
+      <h2>Categorías</h2>
+      <button class="cerrar" id="cerrar-menu" aria-label="Cerrar">✕</button>
+    </div>
+    <nav class="menu-cat__lista" id="menu-cat-lista"></nav>
+  </aside>
 
   <!-- Carrito lateral -->
   <div class="overlay" id="overlay" hidden></div>
