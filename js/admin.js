@@ -48,6 +48,31 @@
     toast._t = setTimeout(() => t.classList.remove("visible"), ms);
   }
 
+  // ===== Avisos dentro de la página (no se pueden bloquear como alert/confirm) =====
+  function ventana(mensaje, { botones = [["Aceptar", true]], campo = false } = {}) {
+    return new Promise((ok) => {
+      const d = document.createElement("dialog");
+      d.className = "modal modal--chico aviso-dlg";
+      d.innerHTML = `<form method="dialog"><div class="modal__body"><p class="aviso-txt"></p>
+        ${campo ? '<input class="aviso-campo">' : ""}</div>
+        <div class="modal__foot"><span class="flex1"></span>${botones.map(([t], i) =>
+          `<button value="${i}" class="b ${i === botones.length - 1 ? "b--pri" : "b--sec"}">${escapar(t)}</button>`).join("")}</div></form>`;
+      d.querySelector(".aviso-txt").textContent = mensaje;
+      document.body.appendChild(d);
+      d.addEventListener("close", () => {
+        const i = d.returnValue === "" ? -1 : +d.returnValue;
+        const valor = campo ? d.querySelector(".aviso-campo").value.trim() : null;
+        d.remove();
+        ok(i < 0 ? (campo ? null : false) : (campo ? (botones[i][1] ? valor : null) : botones[i][1]));
+      });
+      d.showModal();
+      if (campo) d.querySelector(".aviso-campo").focus();
+    });
+  }
+  const avisar = (m) => ventana(m);
+  const preguntar = (m, si = "Sí", no = "Cancelar") => ventana(m, { botones: [[no, false], [si, true]] });
+  const pedirTexto = (m) => ventana(m, { botones: [["Cancelar", false], ["Aceptar", true]], campo: true });
+
   function srcImagen(img) {
     if (!img) return "";
     return imagenesLocales[img] || img;
@@ -169,16 +194,17 @@
       }
     }
 
-    // ¿Hay un borrador sin publicar?
+    // ¿Hay un borrador sin publicar? Se recupera solo (se puede descartar con "↩️ Descartar")
     const borrador = localStorage.getItem(CLAVE_BORRADOR);
     if (borrador) {
-      const meta = JSON.parse(localStorage.getItem(CLAVE_META) || "{}");
-      const fecha = meta.fecha ? new Date(meta.fecha).toLocaleString("es-AR") : "";
-      if (confirm(`Tenés cambios sin publicar guardados en este navegador (${fecha}).\n\n¿Querés seguir con esos cambios?\n(Cancelar = descartarlos)`)) {
+      try {
+        const meta = JSON.parse(localStorage.getItem(CLAVE_META) || "{}");
         datos = JSON.parse(borrador);
         if (meta.baseSha) baseSha = meta.baseSha;
         sucio = true;
-      } else {
+        const fecha = meta.fecha ? new Date(meta.fecha).toLocaleString("es-AR") : "";
+        toast(`Recuperé tus cambios sin publicar${fecha ? " del " + fecha : ""}. Publicalos o tocá "Descartar".`, 6000);
+      } catch (e) {
         localStorage.removeItem(CLAVE_BORRADOR);
         localStorage.removeItem(CLAVE_META);
       }
@@ -336,7 +362,7 @@
   $("#btn-cancelar").onclick = cerrarModal;
   form.categoria.addEventListener("change", () => !imagenModal && renderImagenModal());
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const variantes = $$("#variantes tr").map((tr) => ({
       modelo: $(".v-modelo", tr).value.trim(),
@@ -344,11 +370,11 @@
       stock: parseInt($(".v-stock", tr).value, 10) || 0,
       precio: leerPrecio($(".v-precio", tr).value),
     })).filter((v) => v.codigo || v.modelo);
-    if (!variantes.length) { alert("Agregá al menos un modelo/código."); return; }
+    if (!variantes.length) { avisar("Agregá al menos un modelo/código."); return; }
     // Códigos repetidos en otros productos
     const otros = new Set(datos.productos.filter((p) => p !== editando).flatMap((p) => p.variantes.map((v) => v.codigo)).filter(Boolean));
     const rep = variantes.find((v) => v.codigo && otros.has(v.codigo));
-    if (rep && !confirm(`El código ${rep.codigo} ya está en otro producto. ¿Guardar igual?`)) return;
+    if (rep && !(await preguntar(`El código ${rep.codigo} ya está en otro producto. ¿Guardar igual?`, "Guardar igual"))) return;
 
     const p = editando;
     p.nombre = form.nombre.value.trim();
@@ -367,8 +393,8 @@
     toast("✔ Guardado (recordá Publicar)");
   });
 
-  $("#btn-eliminar").onclick = () => {
-    if (!confirm(`¿Eliminar "${editando.nombre}"? (si solo querés esconderlo, destildá "Visible")`)) return;
+  $("#btn-eliminar").onclick = async () => {
+    if (!(await preguntar(`¿Eliminar "${editando.nombre}"? (si solo querés esconderlo, destildá "Visible")`, "Eliminar"))) return;
     datos.productos = datos.productos.filter((p) => p !== editando);
     marcarCambio();
     renderLista();
@@ -455,21 +481,21 @@
       $("#img-url").value = "";
       renderImagenModal();
     } catch (err) {
-      alert("No se pudo usar la imagen: " + err.message);
+      avisar("No se pudo usar la imagen: " + err.message);
       renderImagenModal();
     }
   }
 
   // ============ Ajuste masivo de precios ============
   $("#btn-ajuste").onclick = () => $("#modal-ajuste").showModal();
-  $("#form-ajuste").addEventListener("submit", (e) => {
+  $("#form-ajuste").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
     const pct = parseFloat(f.pct.value);
     const red = parseInt(f.redondeo.value, 10);
     if (!pct) return;
     const lista = (f.alcance.value === "todos" ? datos.productos : filtrados()).filter((p) => p.variantes.some((v) => precioVar(p, v)));
-    if (!confirm(`Se van a modificar los precios de ${lista.length} productos un ${pct}%. ¿Continuar?`)) return;
+    if (!(await preguntar(`Se van a modificar los precios de ${lista.length} productos un ${pct}%. ¿Continuar?`, "Aplicar"))) return;
     lista.forEach((p) => {
       p.variantes.forEach((v) => {
         const pr = precioVar(p, v);
@@ -504,7 +530,7 @@
     if (e.target.matches(".c-nombre")) c.nombre = e.target.value.trim() || c.nombre;
     marcarCambio(); llenarSelectCategorias(); renderLista();
   });
-  $("#lista-cats").addEventListener("click", (e) => {
+  $("#lista-cats").addEventListener("click", async (e) => {
     const b = e.target.closest("button[data-acc]");
     if (!b) return;
     const i = +b.closest(".cat-fila").dataset.i;
@@ -513,14 +539,14 @@
     if (b.dataset.acc === "down") [cs[i + 1], cs[i]] = [cs[i], cs[i + 1]];
     if (b.dataset.acc === "del") {
       const n = datos.productos.filter((p) => p.categoria === cs[i].id).length;
-      if (n) { alert(`Esta categoría tiene ${n} productos. Movelos a otra antes de borrarla.`); return; }
-      if (!confirm(`¿Borrar la categoría "${cs[i].nombre}"?`)) return;
+      if (n) { avisar(`Esta categoría tiene ${n} productos. Movelos a otra antes de borrarla.`); return; }
+      if (!(await preguntar(`¿Borrar la categoría "${cs[i].nombre}"?`, "Borrar"))) return;
       cs.splice(i, 1);
     }
     marcarCambio(); renderCategorias(); llenarSelectCategorias(); renderLista();
   });
-  $("#btn-nueva-cat").onclick = () => {
-    const nombre = prompt("Nombre de la nueva categoría:");
+  $("#btn-nueva-cat").onclick = async () => {
+    const nombre = await pedirTexto("Nombre de la nueva categoría:");
     if (!nombre) return;
     let id = U.slug(nombre) || "categoria", i = 2;
     while (datos.categorias.some((c) => c.id === id)) id = U.slug(nombre) + "-" + i++;
@@ -593,7 +619,7 @@
   $("#btn-publicar").onclick = async () => {
     const { token } = gh();
     if (!token) {
-      alert("Para publicar primero conectate a GitHub en la pestaña 'Conexión'.\n\nTambién podés descargar el archivo desde ahí.");
+      avisar("Para publicar primero conectate a GitHub en la pestaña 'Conexión'. También podés descargar el archivo desde ahí.");
       $('[data-tab="github"]').click();
       return;
     }
@@ -602,7 +628,7 @@
     try {
       const shaActual = await shaDe(RUTA_CATALOGO);
       if (baseSha && shaActual && shaActual !== baseSha &&
-          !confirm("Alguien publicó cambios desde otro lado mientras editabas. Si seguís, se reemplazan por los tuyos. ¿Publicar igual?")) {
+          !(await preguntar("Alguien publicó cambios desde otro lado mientras editabas. Si seguís, se reemplazan por los tuyos. ¿Publicar igual?", "Publicar igual"))) {
         throw new Error("cancelado");
       }
       // Fotos que quedaron dentro del catálogo (cargadas sin conexión): subirlas como archivo
@@ -624,7 +650,7 @@
     } catch (err) {
       if (err.message !== "cancelado") {
         const sinPermiso = err.status === 403 || /not accessible by personal access token/i.test(err.message);
-        alert("No se pudo publicar: " + (sinPermiso ? MSG_PERMISO : err.message) + "\n\nTus cambios siguen guardados en este navegador.");
+        avisar("No se pudo publicar: " + (sinPermiso ? MSG_PERMISO : err.message) + "\n\nTus cambios siguen guardados en este navegador.");
       }
     } finally {
       b.textContent = "🚀 Publicar cambios";
@@ -641,8 +667,8 @@
     URL.revokeObjectURL(a.href);
   };
 
-  $("#btn-descartar").onclick = () => {
-    if (!confirm("¿Descartar todos los cambios que no publicaste?")) return;
+  $("#btn-descartar").onclick = async () => {
+    if (!(await preguntar("¿Descartar todos los cambios que no publicaste?", "Descartar"))) return;
     localStorage.removeItem(CLAVE_BORRADOR);
     localStorage.removeItem(CLAVE_META);
     sucio = false;
@@ -762,5 +788,8 @@
     };
   }
 
-  iniciar();
+  iniciar().catch((err) => {
+    console.error(err);
+    $("#estado").textContent = "⚠️ Error al cargar: " + err.message + " (probá recargar con Ctrl+F5)";
+  });
 })();
