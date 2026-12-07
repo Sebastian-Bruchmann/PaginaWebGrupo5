@@ -131,7 +131,7 @@ window.CATALOGO = {
      "codigo": "12010",
      "modelo": "",
      "stock": 2,
-     "precio": 4725
+     "precio": 4726
     }
    ]
   },
@@ -9004,5 +9004,5 @@ window.CATALOGO = {
    ]
   }
  ],
- "actualizado": "2026-12-07T19:47:29.849Z"
+ "actualizado": "2026-12-07T21:03:14.370Z"
 };
