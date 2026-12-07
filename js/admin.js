@@ -115,7 +115,7 @@
   // ============ GitHub ============
   function gh() {
     const g = datos.config.github || {};
-    return { owner: g.owner, repo: g.repo, branch: g.branch || "main", token: localStorage.getItem(CLAVE_TOKEN) || "" };
+    return { owner: g.owner, repo: g.repo, branch: g.branch || "master", token: localStorage.getItem(CLAVE_TOKEN) || "" };
   }
 
   const MSG_PERMISO = "el token no tiene permiso para escribir. En GitHub → Settings → Developer settings → Fine-grained tokens → " +
@@ -183,7 +183,7 @@
   // ============ Carga inicial ============
   async function iniciar() {
     datos = clonar(window.CATALOGO);
-    datos.config.github = datos.config.github || { owner: "", repo: "", branch: "main" };
+    datos.config.github = datos.config.github || { owner: "", repo: "", branch: "master" };
 
     if (gh().token) {
       try {
@@ -576,7 +576,7 @@
   // ============ Conexión GitHub ============
   function llenarGithub() {
     const f = $("#form-github"), g = gh();
-    f.owner.value = g.owner || ""; f.repo.value = g.repo || ""; f.branch.value = g.branch || "main";
+    f.owner.value = g.owner || ""; f.repo.value = g.repo || ""; f.branch.value = g.branch || "master";
     f.token.value = "";
     f.token.placeholder = g.token ? "•••••••• (guardado)" : "github_pat_…";
     $("#gh-estado").textContent = g.token ? "🔑 Token guardado en este navegador." : "Sin token: podés editar, pero para publicar hay que conectarse.";
@@ -584,7 +584,10 @@
   $("#form-github").addEventListener("submit", async (e) => {
     e.preventDefault();
     const f = e.target;
-    const nuevo = { owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || "main" };
+    // Acepta "usuario/repositorio" o un link de GitHub en el campo Repositorio
+    let owner = f.owner.value.trim(), repo = f.repo.value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/, "").replace(/\/+$/, "");
+    if (repo.includes("/")) { [owner, repo] = repo.split("/").slice(-2); }
+    const nuevo = { owner, repo, branch: f.branch.value.trim() || "master" };
     const cambio = JSON.stringify(nuevo) !== JSON.stringify(datos.config.github);
     datos.config.github = nuevo;
     if (f.token.value.trim()) localStorage.setItem(CLAVE_TOKEN, f.token.value.trim());
@@ -607,6 +610,7 @@
       $("#gh-estado").textContent = "❌ No se pudo conectar: " + err.message;
     }
     llenarGithub_soloPlaceholder();
+    f.owner.value = nuevo.owner; f.repo.value = nuevo.repo; f.branch.value = nuevo.branch;
   });
   function llenarGithub_soloPlaceholder() {
     const f = $("#form-github");
