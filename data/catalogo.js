@@ -13,7 +13,7 @@ window.CATALOGO = {
   "github": {
    "owner": "Sebastian-Bruchmann",
    "repo": "PaginaWebGrupo5",
-   "branch": "main"
+   "branch": "master"
   }
  },
  "categorias": [

@@ -24,6 +24,6 @@ Los cambios sin publicar quedan guardados en el navegador hasta que se publiquen
 | `herramientas/importar-excel.js` | Regenera el catálogo desde cero (`npm install xlsx` y `node herramientas/importar-excel.js stock.xlsx precios.xlsx`). **Borra precios y fotos cargados**: para actualizar usar el panel. |
 
 ## Publicar gratis con GitHub Pages
-Settings → Pages → Branch `main` / carpeta raíz. La web queda en `https://<usuario>.github.io/<repositorio>/` y el panel en `.../admin.html`.
+Settings → Pages → Branch `master` / carpeta raíz. La web queda en `https://<usuario>.github.io/<repositorio>/` y el panel en `.../admin.html`.
 
 La página anterior (Straat Clothes) quedó en `anterior/`.

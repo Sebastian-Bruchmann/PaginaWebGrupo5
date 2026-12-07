@@ -33,7 +33,7 @@ const catalogo = {
     compraMinima: 0,
     mostrarStock: false,
     moneda: "ARS",
-    github: { owner: "Sebastian-Bruchmann", repo: "PaginaWebGrupo5", branch: "main" },
+    github: { owner: "Sebastian-Bruchmann", repo: "PaginaWebGrupo5", branch: "master" },
   },
   categorias: U.CATEGORIAS_BASE,
   productos,
