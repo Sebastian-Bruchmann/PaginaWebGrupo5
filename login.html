@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b1a33">
+  <title>Ingresar | Panel Geo Mayorista</title>
+  <script>
+    // El panel con contraseña está en Vercel: desde GitHub Pages se redirige ahí
+    if (/github\.io$/.test(location.hostname)) location.replace("https://geo-mayorista.vercel.app/login.html");
+  </script>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+  <link rel="stylesheet" href="css/glass.css">
+  <style>
+    body { display: grid; place-items: center; padding: 24px; }
+    .login {
+      width: min(420px, 100%); padding: 36px 30px 28px; border-radius: 30px; text-align: center;
+      animation: aparecer .9s cubic-bezier(.2, .8, .2, 1) both;
+    }
+    .login > * { position: relative; z-index: 1; }
+    .login__logo {
+      width: 118px; height: 118px; margin: 0 auto 18px;
+      animation: flotarLogo 6s ease-in-out infinite;
+      filter: drop-shadow(0 16px 30px rgba(0, 0, 0, .45));
+    }
+    .login__logo::before { inset: -12px; filter: blur(20px); opacity: .7; }
+    @keyframes flotarLogo { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+    h1 { margin: 0 0 4px; font-size: 1.8rem; font-weight: 900; letter-spacing: -.02em; }
+    .sub { margin: 0 0 24px; color: var(--texto-2); font-size: .95rem; }
+    form { display: flex; flex-direction: column; gap: 14px; text-align: left; }
+    .campo { position: relative; }
+    .campo input {
+      width: 100%; padding: 22px 46px 8px 16px; border-radius: 16px; color: #fff; font-size: 1rem;
+      border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .07);
+      transition: border-color .25s, box-shadow .25s, background .25s;
+    }
+    .campo input:focus { outline: none; border-color: rgba(234, 98, 34, .8); background: rgba(255, 255, 255, .1); box-shadow: 0 0 0 4px rgba(234, 98, 34, .18), 0 0 30px rgba(234, 98, 34, .25); }
+    .campo label {
+      position: absolute; left: 17px; top: 15px; color: var(--texto-3); pointer-events: none;
+      transition: all .2s ease;
+    }
+    .campo input:focus + label, .campo input:not(:placeholder-shown) + label { top: 6px; font-size: .72rem; color: #ffb27a; font-weight: 600; }
+    .ojo {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+      border: 0; background: none; color: var(--texto-2); font-size: 1.1rem; cursor: pointer; padding: 8px;
+    }
+    .entrar {
+      margin-top: 6px; padding: 15px; border-radius: 16px; font: inherit; font-weight: 800; font-size: 1.05rem; color: #fff; cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, .3); background: var(--grad-naranja);
+      box-shadow: 0 10px 30px rgba(234, 98, 34, .45), inset 0 1px 0 rgba(255, 255, 255, .4);
+      transition: transform .2s, box-shadow .25s, opacity .2s;
+    }
+    .entrar:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(234, 98, 34, .6), inset 0 1px 0 rgba(255, 255, 255, .4); }
+    .entrar:disabled { opacity: .7; cursor: wait; transform: none; }
+    .girando { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; border-radius: 50%; animation: girar .7s linear infinite; vertical-align: -3px; margin-right: 8px; }
+    .msg { min-height: 1.4em; margin: 4px 0 0; font-size: .9rem; text-align: center; }
+    .msg--error { color: #ffb4a0; }
+    .msg--info { color: #9fd0ff; }
+    .temblar { animation: temblor .5s ease; }
+    .pie { margin-top: 20px; font-size: .82rem; color: var(--texto-3); }
+    .pie a { color: var(--texto-2); }
+    .ok .login { animation: salir .6s ease forwards; }
+    @keyframes salir { to { transform: scale(1.05); opacity: 0; filter: blur(8px); } }
+  </style>
+</head>
+<body>
+  <main class="login glass">
+    <div class="login__logo logo-geo"><img src="img/logo.png" alt="Geo Mayorista" width="118" height="118"></div>
+    <h1><span class="texto-brillo">Panel Geo</span></h1>
+    <p class="sub">Ingresá para editar el catálogo</p>
+    <form id="form" autocomplete="on">
+      <div class="campo">
+        <input id="usuario" name="usuario" placeholder=" " autocomplete="username" required autofocus>
+        <label for="usuario">Usuario</label>
+      </div>
+      <div class="campo">
+        <input id="clave" name="clave" type="password" placeholder=" " autocomplete="current-password" required>
+        <label for="clave">Contraseña</label>
+        <button type="button" class="ojo" id="ojo" aria-label="Mostrar contraseña">👁️</button>
+      </div>
+      <button class="entrar brillo-barrido" id="entrar" type="submit">Ingresar</button>
+      <p class="msg" id="msg" role="alert"></p>
+    </form>
+    <p class="pie">La sesión dura 30 minutos · <a href="index.html">Volver a la web</a></p>
+  </main>
+
+  <script src="js/efectos.js"></script>
+  <script>
+    (function () {
+      const $ = (s) => document.getElementById(s);
+      const q = new URLSearchParams(location.search);
+      const msg = (t, tipo) => { $("msg").textContent = t; $("msg").className = "msg msg--" + tipo; };
+      if (q.has("expirada")) msg("⏱️ Tu sesión venció. Volvé a ingresar (los cambios sin publicar quedaron guardados).", "info");
+      if (q.has("salida")) msg("👋 Cerraste la sesión.", "info");
+
+      $("ojo").addEventListener("click", () => {
+        const c = $("clave");
+        c.type = c.type === "password" ? "text" : "password";
+        $("ojo").textContent = c.type === "password" ? "👁️" : "🙈";
+      });
+
+      $("form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = $("entrar");
+        btn.disabled = true;
+        btn.innerHTML = '<span class="girando"></span>Verificando…';
+        msg("", "info");
+        try {
+          const r = await fetch("/api/login", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "same-origin",
+            body: JSON.stringify({ usuario: $("usuario").value.trim(), clave: $("clave").value }),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (r.ok && d.ok) {
+            const b = btn.getBoundingClientRect();
+            if (window.Efectos) Efectos.chispas(b.left + b.width / 2, b.top + b.height / 2, 22);
+            btn.textContent = "✔ ¡Bienvenido!";
+            document.body.classList.add("ok");
+            setTimeout(() => location.replace("admin.html"), 650);
+            return;
+          }
+          throw new Error(d.error || "No se pudo ingresar.");
+        } catch (err) {
+          msg("❌ " + (err.message === "Failed to fetch" ? "Sin conexión. Probá de nuevo." : err.message), "error");
+          const f = document.querySelector(".login");
+          f.classList.remove("temblar"); void f.offsetWidth; f.classList.add("temblar");
+          $("clave").select();
+          btn.disabled = false;
+          btn.textContent = "Ingresar";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

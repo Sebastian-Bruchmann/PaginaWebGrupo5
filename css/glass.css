@@ -1,0 +1,162 @@
+/* ==========================================================
+   Geo Mayorista — base "liquid glass" compartida (web, panel y login)
+   Paleta tomada del logo: azul marino, azules del degradé, naranja y blanco.
+   ========================================================== */
+:root {
+  --geo-marino: #0b1a33;
+  --geo-marino-2: #13294b;
+  --geo-azul: #2b4170;
+  --geo-azul-2: #305a88;
+  --geo-celeste: #3674a2;
+  --geo-cielo: #4aa3df;
+  --geo-naranja: #ea6222;
+  --geo-naranja-2: #ff8a3d;
+  --geo-blanco: #f4f7fb;
+
+  --vidrio: rgba(255, 255, 255, .07);
+  --vidrio-2: rgba(255, 255, 255, .12);
+  --vidrio-borde: rgba(255, 255, 255, .16);
+  --vidrio-brillo: rgba(255, 255, 255, .35);
+  --texto: #f4f7fb;
+  --texto-2: rgba(232, 240, 250, .72);
+  --texto-3: rgba(232, 240, 250, .5);
+  --grad-azul: linear-gradient(135deg, #3f8fd8 0%, #2b5c9e 55%, #1f3f75 100%);
+  --grad-naranja: linear-gradient(135deg, #ffa25c 0%, #ea6222 60%, #c94a12 100%);
+  --sombra-vidrio: 0 10px 40px rgba(3, 10, 25, .45), inset 0 1px 0 rgba(255, 255, 255, .18);
+  --radio: 18px;
+  --fuente: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+  margin: 0;
+  font-family: var(--fuente);
+  color: var(--texto);
+  background: var(--geo-marino);
+  line-height: 1.45;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(234, 98, 34, .55); color: #fff; }
+
+/* ---------- Fondo vivo: manchas de color + destellos ---------- */
+.fondo-vivo {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background:
+    radial-gradient(1200px 800px at 15% -10%, #1d3d6e 0%, transparent 60%),
+    radial-gradient(900px 700px at 110% 20%, #1a3561 0%, transparent 55%),
+    linear-gradient(180deg, #0e2142 0%, #0b1a33 60%, #081428 100%);
+}
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55;
+  will-change: transform;
+}
+.blob--1 { width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax; background: radial-gradient(circle, #3674a2, transparent 65%); animation: flotar1 26s ease-in-out infinite alternate; }
+.blob--2 { width: 34vmax; height: 34vmax; right: -10vmax; top: 6vmax; background: radial-gradient(circle, #ea6222, transparent 65%); opacity: .38; animation: flotar2 22s ease-in-out infinite alternate; }
+.blob--3 { width: 40vmax; height: 40vmax; left: 20vmax; bottom: -22vmax; background: radial-gradient(circle, #305a88, transparent 65%); animation: flotar3 30s ease-in-out infinite alternate; }
+.blob--4 { width: 22vmax; height: 22vmax; left: 55vw; top: 40vh; background: radial-gradient(circle, #4aa3df, transparent 65%); opacity: .35; animation: flotar2 18s ease-in-out infinite alternate-reverse; }
+@keyframes flotar1 { to { transform: translate(18vw, 12vh) scale(1.15); } }
+@keyframes flotar2 { to { transform: translate(-16vw, 20vh) scale(.9); } }
+@keyframes flotar3 { to { transform: translate(-10vw, -18vh) scale(1.2); } }
+#destellos { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ---------- Vidrio ---------- */
+.glass {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .04));
+  border: 1px solid var(--vidrio-borde);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra-vidrio);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+}
+/* Reflejo superior estilo "liquid glass" */
+.glass::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background:
+    radial-gradient(120% 60% at 50% -20%, rgba(255, 255, 255, .22), transparent 60%),
+    radial-gradient(400px circle at var(--mx, 50%) var(--my, -200px), rgba(255, 255, 255, .14), transparent 45%);
+  mix-blend-mode: screen;
+}
+
+/* Texto con degradé brillante */
+.texto-brillo {
+  background: linear-gradient(100deg, #fff 0%, #cfe6ff 25%, #ffb27a 45%, #fff 60%, #cfe6ff 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: barrido 6s linear infinite;
+}
+@keyframes barrido { to { background-position: -250% 0; } }
+
+/* Logo con brillo que gira */
+.logo-geo {
+  position: relative; display: inline-grid; place-items: center; border-radius: 50%;
+  isolation: isolate;
+}
+.logo-geo img { width: 100%; height: 100%; display: block; border-radius: 50%; position: relative; z-index: 1; }
+.logo-geo::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .55) 50%, transparent 65%);
+  background-size: 300% 100%;
+  animation: reflejoLogo 4.5s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+.logo-geo::before {
+  content: ""; position: absolute; inset: -6px; border-radius: 50%; z-index: 0;
+  background: conic-gradient(from 0deg, #ea6222, #4aa3df, #ffffff, #ea6222);
+  filter: blur(10px); opacity: .55;
+  animation: girar 6s linear infinite;
+}
+@keyframes reflejoLogo { 0%, 60% { background-position: 150% 0; } 100% { background-position: -150% 0; } }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* Botón con barrido de brillo */
+.brillo-barrido { position: relative; overflow: hidden; isolation: isolate; }
+.brillo-barrido::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-20deg);
+  animation: pasada 3.8s ease-in-out infinite;
+}
+@keyframes pasada { 0%, 70% { left: -60%; } 100% { left: 130%; } }
+
+/* Ondas al tocar botones */
+.onda {
+  position: absolute; border-radius: 50%; pointer-events: none; z-index: 2;
+  background: rgba(255, 255, 255, .45); transform: scale(0);
+  animation: onda .6s ease-out forwards;
+}
+@keyframes onda { to { transform: scale(4); opacity: 0; } }
+
+/* Partículas de chispa (explosión) */
+.chispa {
+  position: fixed; z-index: 999; pointer-events: none; width: 10px; height: 10px;
+  background: radial-gradient(circle, #fff 0%, #ffd2b0 40%, transparent 70%);
+  border-radius: 50%;
+  animation: chispa .8s cubic-bezier(.2, .7, .3, 1) forwards;
+}
+@keyframes chispa { to { transform: translate(var(--dx), var(--dy)) scale(0); opacity: 0; } }
+
+/* Entradas */
+@keyframes aparecer { from { opacity: 0; transform: translateY(24px) scale(.97); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes aparecerSuave { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes rebote { 0% { transform: scale(1); } 30% { transform: scale(1.35); } 60% { transform: scale(.9); } 100% { transform: scale(1); } }
+@keyframes latido { 0%, 100% { box-shadow: 0 0 0 0 rgba(234, 98, 34, .55); } 50% { box-shadow: 0 0 0 10px rgba(234, 98, 34, 0); } }
+@keyframes temblor { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px); } 40%, 60% { transform: translateX(8px); } }
+.revelar { opacity: 0; }
+.revelar.visto { animation: aparecer .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: var(--retardo, 0s); }
+
+/* Barras de scroll */
+* { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .25) transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .2); border-radius: 999px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Selects oscuros legibles */
+select option { background: #13294b; color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .revelar { opacity: 1; }
+}

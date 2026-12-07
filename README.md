@@ -25,7 +25,8 @@ Los cambios sin publicar quedan guardados en el navegador hasta que se publiquen
 
 ## Dónde está publicada
 - **Vercel (principal):** https://geo-mayorista.vercel.app — se actualiza sola con cada cambio en `master`.
-- **Panel:** https://geo-mayorista.vercel.app/admin.html — pide usuario y contraseña. Se cambian en Vercel → proyecto *geo-mayorista* → Settings → Environment Variables (`ADMIN_USER`, `ADMIN_PASSWORD`) y después hay que volver a desplegar (Deployments → Redeploy).
+- **Panel:** https://geo-mayorista.vercel.app/admin.html — abre una página de login (`login.html`). La sesión dura **30 minutos**; después vuelve a pedir los datos (los cambios sin publicar quedan guardados en el navegador). El control lo hace `middleware.js`. Usuario y contraseña se cambian en Vercel → proyecto *geo-mayorista* → Settings → Environment Variables (`ADMIN_USER`, `ADMIN_PASSWORD`) y después hay que volver a desplegar (Deployments → Redeploy). Cambiar la contraseña cierra todas las sesiones abiertas.
+- **Diseño:** `css/glass.css` (paleta del logo, vidrio, animaciones) y `js/efectos.js` (destellos, brillos y chispas) se usan en la web, el panel y el login. El logo está en `img/logo.png`.
 - **GitHub Pages (secundaria):** https://sebastian-bruchmann.github.io/PaginaWebGrupo5/ — el panel ahí redirige al de Vercel.
 
 ## Publicar gratis con GitHub Pages
