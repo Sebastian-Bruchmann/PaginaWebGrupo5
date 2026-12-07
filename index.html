@@ -1,78 +1,86 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catálogo mayorista</title>
+  <meta name="description" content="Catálogo mayorista de accesorios para celulares. Pedidos por WhatsApp.">
+  <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body>
-    
-<!-- Encabezado de la página -->
-<!-- Barra de Navegación -->
-<header>
-<nav>
-<ul>
-    <li>
-        <a href="./index.html">Inicio</a>
-    </li>
-    <li>
-        <a href="./Pages/Nosotros.html">Nosotros</a>
-    </li>
-    <li>
-        <a href="./Pages/Productos.html">Productos</a>
-    </li>
-    <li>
-        <a href="./Pages/Envios.html">Envios</a>
-    </li>
-</ul>
-</nav>
-</header>
-<!-- Cuerpo Principal de la Aplicación -->
 
-<main>
-<section>
-    <h1>STRAAT CLOTHES</h1>
-    <article>
-        <h2>Las Mejores Prendas de la Industria Argentina</h2>
-        <img src="./Assest/Imagenes/Logo Negro JPG.jpg" alt="Logo de la Marca">
-    </article>
-    
-    <article>
-        <h2>Nuestros Productos Destacados</h2>
-        <div>
-            <nav>
-                <li>Remera Oversize Reconstruction</li>
-                <li>Remera Oversize Inverse</li>
-                <li>Remera Oversize Rose</li>
-            </nav>
-        </div>
-    </article>
-</section>
+  <header class="top">
+    <div class="top__inner">
+      <a href="#" class="marca">
+        <span class="marca__logo">📱</span>
+        <span>
+          <strong id="nombre-empresa">Mayorista</strong>
+          <small id="eslogan"></small>
+        </span>
+      </a>
+      <button class="btn-carrito" id="abrir-carrito" aria-label="Ver pedido">
+        🛒 <span class="btn-carrito__txt">Mi pedido</span>
+        <span class="badge" id="badge">0</span>
+      </button>
+    </div>
+  </header>
 
-<section>
-    <h1>NUEVO DROP PRÓXIMAMENTE</h1>
+  <section class="hero">
+    <h1>Catálogo mayorista</h1>
+    <p>Elegí los productos, armá tu pedido y envialo por WhatsApp. Te respondemos con disponibilidad y forma de pago.</p>
+    <div class="buscador">
+      <input type="search" id="buscar" placeholder="Buscar producto, modelo o código..." aria-label="Buscar">
+    </div>
+  </section>
 
-    <article>
-    <h2>Suscribite a Nuestro Newsletter Para no Perderte el Lanzamiento</h2>
-    <form action="">
-        <label for="get-email">Su Email:</label>
-        <input id="get-email" type="text" name="email" />
-        <input type="submit" value="Save" />
-    </form>
-    </article>
+  <main class="contenedor">
+    <nav class="categorias" id="categorias" aria-label="Categorías"></nav>
+    <p class="resultado" id="resultado"></p>
+    <section class="grilla" id="grilla"></section>
+  </main>
 
-</section>
+  <footer class="pie">
+    <div class="pie__inner">
+      <div>
+        <strong id="pie-nombre"></strong>
+        <p id="pie-direccion"></p>
+        <p id="pie-horario"></p>
+      </div>
+      <div class="pie__links">
+        <a id="pie-whatsapp" target="_blank" rel="noopener">💬 WhatsApp</a>
+        <a id="pie-instagram" target="_blank" rel="noopener" hidden>📷 Instagram</a>
+      </div>
+    </div>
+    <p class="pie__nota">Precios por unidad, venta mayorista. Sujetos a cambio sin previo aviso.</p>
+  </footer>
 
+  <!-- Carrito lateral -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="carrito" id="carrito" aria-label="Mi pedido" aria-hidden="true">
+    <div class="carrito__head">
+      <h2>Mi pedido</h2>
+      <button class="cerrar" id="cerrar-carrito" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="carrito__items" id="carrito-items"></div>
+    <div class="carrito__foot">
+      <div class="total">
+        <span>Total estimado</span>
+        <strong id="total">$0</strong>
+      </div>
+      <p class="aviso" id="aviso-minimo" hidden></p>
+      <input type="text" id="cliente-nombre" placeholder="Tu nombre o comercio (opcional)">
+      <textarea id="cliente-nota" rows="2" placeholder="Aclaraciones: modelos, colores, zona de envío..."></textarea>
+      <button class="btn-whatsapp" id="enviar-whatsapp">Enviar pedido por WhatsApp</button>
+      <button class="btn-link" id="vaciar">Vaciar pedido</button>
+    </div>
+  </aside>
 
-</main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- Pie de Página -->
+  <a class="wa-flotante" id="wa-flotante" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">💬</a>
 
-<footer>
-
-
-</footer>
-
-
+  <script src="js/config.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
