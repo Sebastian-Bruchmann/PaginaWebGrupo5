@@ -105,7 +105,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cover-case-iphone-cargador.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -123,7 +123,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-animal-print-moto-g85.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -141,7 +141,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-argentina-bandera.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -159,7 +159,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-argentina-camiseta.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -177,7 +177,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-armor.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -225,7 +225,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-astronauta-iphone-16.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -243,7 +243,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 9 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-astros-c-tarjetero.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -309,7 +309,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 4 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-aura.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -345,7 +345,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-botanico-iphone-16-pro-max.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -363,7 +363,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-celular-alto-impacto-diseno-nike-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -381,7 +381,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-celular-alto-impacto-liso.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -399,7 +399,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-celular-flip-cover-liso-dash-axer.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -417,7 +417,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-celular-iphone-magnetico-para-carga.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -435,7 +435,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-celular-silicone-case-sin-logo-nuevos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -453,7 +453,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-celular-sumergible.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -471,7 +471,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-celular-tpu-transparente-antishock.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -489,7 +489,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-celular-variedad-alto-impacto.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -507,7 +507,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-charm-estrellas.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -555,7 +555,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 8 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-charm-mariposas.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -615,7 +615,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 10 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-clear-case.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -687,7 +687,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 4 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-coleccion-tesoro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -723,7 +723,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 5 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-collage.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -765,7 +765,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 3 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-con-aplique-importacion.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -795,7 +795,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-coquette-samsung-a56-diseno.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -813,7 +813,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-corazon-samsung-a55.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -831,7 +831,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 8 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-crystal-cherry-strap.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -891,7 +891,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-cuero-motorola-g15.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -909,7 +909,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-dia-de-la-madre.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -927,7 +927,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 3 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-diamante-citrus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -957,7 +957,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-diseno-camufladas-a15.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -975,7 +975,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-diseno-estrellas-motorola.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -993,7 +993,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-diseno-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1011,7 +1011,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 8 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-ensueno-cuadrille.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1071,7 +1071,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-flor-de-loto.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1119,7 +1119,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 7 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-flores-c-tarjetero.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1173,7 +1173,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-formula-1.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1221,7 +1221,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 5 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-globos-c-tarjetero.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1263,7 +1263,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 4 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-jardin-secreto.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1299,7 +1299,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-magsafe-brillo-soporte-a56.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1317,7 +1317,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung · Magnético · Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-magsafe-colores-samsung-a05.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1335,7 +1335,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-mariposa.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1359,7 +1359,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 3 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-monitos-c-tarjetero.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1389,7 +1389,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-nueva-coleccion-shiny-dot.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1413,7 +1413,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 5 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-oceano-azul.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1455,7 +1455,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 5 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-ojos-c-tarjetero.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1497,7 +1497,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 7 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-original.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1551,7 +1551,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 41 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-original-silicona.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1809,7 +1809,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 7 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-renacer.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1863,7 +1863,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-ring-super.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1887,7 +1887,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-samsung-brillo-a24.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1905,7 +1905,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-silicona-sin-logo-motorola-g35.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1923,7 +1923,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-tablet-7-liso-tipo-librito.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1941,7 +1941,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-tablet-7-silicona-adaptable.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1959,7 +1959,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-tablet-8-diseno-tipo-librito.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1977,7 +1977,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-tablet-10-liso-tipo-librito.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1995,7 +1995,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Magnético · Disponible para 10 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-transparente-magsafe.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2067,7 +2067,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-vuelo-diseno.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2091,7 +2091,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Artiko",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fundas-artiko.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2109,7 +2109,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung · Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fundas-lisas-samsung-varias.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2127,7 +2127,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fundas-reforzadas-con-correa-anillo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2145,7 +2145,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fundas-silicone-magsafe-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2163,7 +2163,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/silicone-case-original-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2181,7 +2181,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/hidrogel-comun.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2199,7 +2199,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/hidrogel-matte.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2217,7 +2217,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/infinity-glass.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2235,7 +2235,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/nano-glass.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2253,7 +2253,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/protector-glass-antiespia-9d.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2271,7 +2271,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "Marca Xiaomi",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/protector-vidrio-templado-5d-9d-xiaomi.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2289,7 +2289,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/protector-vidrio-templado-f2-marca-y-modelo-varios.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2307,7 +2307,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/vidrio-camara-completa-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2325,7 +2325,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/vidrio-liquido-titanium.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2343,7 +2343,7 @@ window.CATALOGO = {
    "categoria": "protectores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/vidrios-individual-camara-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2361,7 +2361,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-internacional.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2379,7 +2379,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Inalámbrico · Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/aro-magsafe-carga-inalambrica.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2397,7 +2397,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/base-de-carga-inalambrica-3-en-1.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2415,7 +2415,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "20W · Lightning (iPhone) · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cabezal-iphone-20w-tipo-c-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2433,7 +2433,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 25W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cabezal-samsung-25w-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2457,7 +2457,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 4.8A · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-4-8a-tipo-c-royalcell-rc5004800a.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2475,7 +2475,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 5A · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-5a-doble-usb-royalcell-micro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2493,7 +2493,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 5A · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-5a-doble-usb-royalcell-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2511,7 +2511,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-base-inalambrica-royalcell-ventosa-rp9602.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2529,7 +2529,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca CLD · 25W · Tipo C · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-cld-tipo-c-25w-carga-rapida.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2547,7 +2547,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "5.8A · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-flux-tipo-c-5-8a.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2565,7 +2565,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 15W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-energy-flux-15w-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2583,7 +2583,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 15W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-energy-flux-15w-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2601,7 +2601,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 20W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-energy-flux-20w-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2619,7 +2619,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 20W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-energy-flux-20w-iphone-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2637,7 +2637,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 30W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-mega-30w-con-cable-iphone-blanco.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2655,7 +2655,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 30W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-mega-30w-con-cable-iphone-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2673,7 +2673,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 30W",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-mega-30w-fuente-blanco.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2691,7 +2691,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 30W",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-mega-30w-fuente-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2709,7 +2709,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 65W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-foxbox-mega-65w-tipo-c-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2727,7 +2727,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 20W",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-fuente-foxbox-flux-20w-blanco.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2745,7 +2745,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Foxbox · 20W",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-fuente-foxbox-flux-20w-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2763,7 +2763,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 55W · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-fuente-rapido-55w-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2781,7 +2781,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-iphone-4-8-rc504800e-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2799,7 +2799,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 20W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-iphone-20w-royalcell-rc12002800b.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2817,7 +2817,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 45W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-iphone-legatus-rc12003800c-45w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2835,7 +2835,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Karsen",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-karsen-2-1-car-2101.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2853,7 +2853,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 2.4A · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-legatus-2-4a-micro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2871,7 +2871,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-micro-2-4-royalcell-rc5002400a.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2889,7 +2889,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 3.4A · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-micro-usb-tipo-c-legatus-3-4a-rc5003400c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2907,7 +2907,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Yexa · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-micro-usb-yexa-rush.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2925,7 +2925,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Motorola · 50W · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-motorola-50w-cable-c-a-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2943,7 +2943,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Motorola · Micro USB · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-motorola-turbo-power-30-v8.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2961,7 +2961,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Datacell · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-pared-datacell-iphone-5g.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2979,7 +2979,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Aló · 3.6A · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-pared-iphone-3-6a-qc-blanco-alo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2997,7 +2997,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Aló · 3.6A · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-pared-iphone-3-6a-qc-negro-alo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3015,7 +3015,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 5.0A · Tipo C · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-rapido-5-0a-tipo-c-legatus-2usb.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3033,7 +3033,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 55W · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-rapido-legatus-55w-usb-a-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3051,7 +3051,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 45W · Lightning (iPhone) · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-rapido-lightning-legatus-45w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3069,7 +3069,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 55W · Tipo C · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-rapido-royalcell-55w-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3087,7 +3087,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 2.4A · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-royalcell-2-4a-micro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3105,7 +3105,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 55W · 6A · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-royalcell-6a-tipo-c-a-c-55w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3123,7 +3123,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 35W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-royalcell-35w-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3141,7 +3141,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 55W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-royalcell-55w-lightning.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3159,7 +3159,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 20W · Tipo C a Tipo C · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-royalcell-carga-rapida-tipo-c-a-c-20w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3177,7 +3177,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 45W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-royalcell-iphone-45w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3195,7 +3195,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 45W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-samsung-45w-cable-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3213,7 +3213,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 45W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-samsung-45w-usb-c-c-cable.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3231,7 +3231,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-samsung-travel-adapter-qas-45.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3249,7 +3249,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-soporte-inalambrico-con-carga-p4.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3267,7 +3267,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-tipo-c-c2302-3-1.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3285,7 +3285,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 20W · 5A · Lightning (iPhone) · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-turbo-20w-legatus-5a-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3303,7 +3303,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-usb-inalambrico-para-escritorio.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3321,7 +3321,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Tipo C · Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-viajero-tipo-c-varios-modelos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3339,7 +3339,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/enchufe-adaptador.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3357,7 +3357,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "5W · Lightning (iPhone) · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-5w-certificado-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3387,7 +3387,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "35W · Lightning (iPhone) · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-35w-iphone-certificada.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3405,7 +3405,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Royalcell · 55W · 6A",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-55w-royalcell-a-c-6a.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3423,7 +3423,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 55W · 6A · Tipo C · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-carga-rapida-legatus-6a-55w-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3441,7 +3441,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "20W · 5.8A",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-flux-20w-usb-c-5-8a.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3459,7 +3459,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Motorola · 50W",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-motorola-50w-3-0.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3477,7 +3477,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 25W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-samsung-25w-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3495,7 +3495,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Samsung · 25W · Tipo C · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-samsung-25w-turbo-power-tipo-c-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3513,7 +3513,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Legatus · 55W",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-usb-a-c-55w-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3531,7 +3531,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "50W · Tipo C a Tipo C · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-usb-c-c-50w-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3549,7 +3549,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Xiaomi · 67W",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-xiaomi-67w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3567,7 +3567,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Marca Xiaomi · 120W",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/fuente-xiaomi-120w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3585,7 +3585,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/magsafe-charger.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3603,7 +3603,7 @@ window.CATALOGO = {
    "categoria": "cargadores",
    "descripcion": "Certificado · Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/magsafe-charger-certificada.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3621,7 +3621,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Aló · 3A · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-alo-line-3a-c-a-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3639,7 +3639,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Aló · 3A",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-alo-line-3a-usb-a-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3657,7 +3657,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "1 m",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-audio-y-video-2-rca-a-3-5-1-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3675,7 +3675,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "1.5 m",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-audio-y-video-2-rca-a-3-5-1-5-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3693,7 +3693,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Procel",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-audio-y-video-3-rca-3-rca-procel.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3711,7 +3711,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "3 m",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-audio-y-video-3-rca-a-3-5-3-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3729,7 +3729,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "1 m",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-audio-y-video-extensor-1-m-sin-marca.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3747,7 +3747,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-auxiliar-3-5-bolsita.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3765,7 +3765,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Karsen",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-auxiliar-mallado-karsen-dorado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3783,7 +3783,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "1 m · Tipo C a Tipo C · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-c-a-c-1-m-iphone-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3801,7 +3801,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "2 m · Lightning (iPhone) · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-certificado-usb-a-lightning-2-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3819,7 +3819,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Lightning (iPhone) · Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-datos-usb-magnetico-tipo-iphone-c-micro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3837,7 +3837,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-datos-usb-riing-v8-t-c-iph.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3855,7 +3855,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Tipo C a Lightning",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-datos-usb-tipo-c-a-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3873,7 +3873,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-foxbox-axon-blanco.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3891,7 +3891,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-foxbox-axon-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3909,7 +3909,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-foxbox-prism-iphone-blanco.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3927,7 +3927,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-foxbox-prism-iphone-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3945,7 +3945,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-foxbox-prism-iphone-verde.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3963,7 +3963,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox · 1.25 m · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-foxbox-prism-tipo-c-1-25-m-blanco.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3981,7 +3981,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox · 20W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-foxbox-round-20w-azul-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -3999,7 +3999,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox · 20W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-foxbox-round-iphone-negro-20w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4023,7 +4023,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-hdmi-multi-hdmi-mod-rh006.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4041,7 +4041,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "1.5 m",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-hdmi-1-5-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4059,7 +4059,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "3 m",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-hdmi-3-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4077,7 +4077,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "5 m",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-hdmi-5-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4095,7 +4095,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Ibek · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-ibek-tipo-c-pastel.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4113,7 +4113,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Imega · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-imega-c-a-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4131,7 +4131,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "2 m · Tipo C a Tipo C · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-iphone-c-a-c-2-m-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4149,7 +4149,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "1 m · Lightning (iPhone) · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-iphone-lightning-a-usb-1-m-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4167,7 +4167,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Lambotech · 5.1A",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-lambotech-usb-a-c-5-1a-lt-26118.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4185,7 +4185,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Legatus · 5A · Tipo C · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-legatus-carga-rapida-5a-usb-tipo-c-rc-5008.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4203,7 +4203,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Legatus · 5A · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-legatus-usb-micro-5a-rc-5008.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4221,7 +4221,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "27W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-lightning-y-c-27w-4-en-1.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4239,7 +4239,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Dinax · 5.1A · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-micro-dinax-power-5-1a.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4257,7 +4257,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Ibek · 6A · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-micro-ibek-6-a.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4275,7 +4275,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Micro USB · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-micro-v8-turbo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4293,7 +4293,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "65W · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-pro-21-tipo-c-a-c-65w-mallado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4311,7 +4311,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 2 m · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-2-m-tipo-c-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4329,7 +4329,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 45W · 5A · Tipo C a Lightning",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-5a-rc-5023-45w-c-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4347,7 +4347,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 45W · 5A · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-5a-rc-5053-45w-c-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4365,7 +4365,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 5A · 2 m · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-5a-tipo-c-a-c-2-m-rc-5018.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4383,7 +4383,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 5A · Lightning (iPhone) · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-carga-rapida-5a-lightning-rc-5009.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4401,7 +4401,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Tipo C a Tipo C · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-carga-rapida-tipo-c-a-c-rc-5015.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4419,7 +4419,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-rc-5006-usb-micro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4437,7 +4437,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · 2 m · Tipo C a Lightning",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-rc-5017-c-iphone-2-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4455,7 +4455,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-rc-5019-usb-micro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4473,7 +4473,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-royalcell-rc5009-micro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4491,7 +4491,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Samsung · 35W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-samsung-tipo-c-3-0-35w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4509,7 +4509,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Samsung · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-samsung-tipo-c-a-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4533,7 +4533,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Seisa · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-seisa-2-en-1-usb-micro-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4551,7 +4551,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca CLD · 65W · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-tipo-c-a-c-cld-4-en-1-65w-pd27w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4569,7 +4569,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Otawa · 30W · Tipo C a Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-tipo-c-a-c-otawa-30w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4587,7 +4587,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "1 m · Tipo C a Lightning · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-tipo-c-a-lightning-1-m-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4605,7 +4605,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-tipo-c-macaron.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4623,7 +4623,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Samsung · 25W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-tipo-c-samsung-25w.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4641,7 +4641,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Samsung · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-usb-tipo-c-samsung-motorola-3-0.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4659,7 +4659,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Foxbox · 2.4A · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-usb-2-4a-tipo-c-led-fox-box-celeste.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4677,7 +4677,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Legatus · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-usb-legatus-5005-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4695,7 +4695,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Legatus · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-usb-legatus-5005-micro-usb.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4713,7 +4713,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Samsung · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-usb-micro-samsung-motorola-3-0.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4731,7 +4731,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-usb-micro-usb.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4749,7 +4749,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "1 m · Tipo C a Lightning · Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-usb-tipo-c-a-lightning-1-m-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4767,7 +4767,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Marca Royalcell · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-usb-tipo-c-royalcell-rc-5013.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4785,7 +4785,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cables-datos-y-carga-micro-usb-3-1-spot-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4803,7 +4803,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cables-datos-y-carga-micro-usb-3-1-spot-rosa.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4821,7 +4821,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cables-usb-tipo-c-rc-5006.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4839,7 +4839,7 @@ window.CATALOGO = {
    "categoria": "cables",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/extensor-usb-macho-a-hembra.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4857,7 +4857,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Legatus · 3.6A",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-3-6a-entrada-tipo-c-usb-legatus-lc-5002.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4875,7 +4875,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Legatus · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-12v-micro-usb-lc-5001-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4893,7 +4893,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 4.8A · Micro USB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-12v-royalcell-micro-4-8a.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4911,7 +4911,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Legatus · 3.8A · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-legatus-3-8a-lightning.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4929,7 +4929,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Legatus · 3.8A · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-legatus-3-8a-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4947,7 +4947,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-power-2-1-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4965,7 +4965,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 4.8A · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-royalcell-4-8a-lightning-rc-4803.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -4983,7 +4983,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 30W · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-royalcell-iphone-30w-rc4804.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5001,7 +5001,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Imax · 3.1A",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-usb-3-1a-imax.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5019,7 +5019,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-auto-usb-12-vts-gen-blanco.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5037,7 +5037,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-de-auto-3-1-dinax.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5055,7 +5055,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Legatus · 5A · Lightning (iPhone)",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-de-auto-legatus-lc-5017-5a-a-c-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5073,7 +5073,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 30W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-de-auto-royalcell-30w-usb-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5091,7 +5091,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Royalcell · 38W · Tipo C",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-de-auto-royalcell-38w-rc4806-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5109,7 +5109,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/in-car-wireless-fm-transmisor.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5127,7 +5127,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "Marca Legatus",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reproductor-de-fm-legatus-g7.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5145,7 +5145,7 @@ window.CATALOGO = {
    "categoria": "auto",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/transmisor-fm-encendedor-promo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5163,7 +5163,7 @@ window.CATALOGO = {
    "categoria": "powerbanks",
    "descripcion": "Marca Hytoshi · 20000 mAh",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-portatil-hytoshi-20000-mah-pb-40-con-cables.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5181,7 +5181,7 @@ window.CATALOGO = {
    "categoria": "powerbanks",
    "descripcion": "Marca Hytoshi · 20000 mAh · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-portatil-hytoshi-20000-mah-wireless-pb-50-con-cable.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5199,7 +5199,7 @@ window.CATALOGO = {
    "categoria": "powerbanks",
    "descripcion": "Marca Ibek · 10000 mAh",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-portatil-ibek-10-000-mah-pd-150.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5217,7 +5217,7 @@ window.CATALOGO = {
    "categoria": "powerbanks",
    "descripcion": "Marca Lambotech · 20000 mAh",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-portatil-lambotech-20-000-mah-4-puertos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5235,7 +5235,7 @@ window.CATALOGO = {
    "categoria": "powerbanks",
    "descripcion": "Marca Lambotech · 20000 mAh",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-portatil-lambotech-20-000-mah-pl21-22.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5253,7 +5253,7 @@ window.CATALOGO = {
    "categoria": "powerbanks",
    "descripcion": "Marca Lambotech · 20000 mAh",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-portatil-lambotech-20000-mah-con-cables-pl-40.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5271,7 +5271,7 @@ window.CATALOGO = {
    "categoria": "powerbanks",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/power-bank-samsung-12000.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5289,7 +5289,7 @@ window.CATALOGO = {
    "categoria": "powerbanks",
    "descripcion": "20000 mAh · Carga rápida",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/powerbank-super-fast-20000-mah.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5307,7 +5307,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-airpods-4-generacion-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5325,7 +5325,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Aló",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-alo-sharp.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5343,7 +5343,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-bht-rw-p060-royalcell.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5361,7 +5361,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-bt-personaje.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5379,7 +5379,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-con-cable-bass-earphones-l29.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5397,7 +5397,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-con-cable-infantil.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5415,7 +5415,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-con-cable-re-d21-arcoiris-royalcell.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5433,7 +5433,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-con-cable-u19-u24-xo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5451,7 +5451,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-d21.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5469,7 +5469,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-earpods-certificado-con-entrada-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5487,7 +5487,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Certificado · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-earpods-lightning-bt-certificado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5505,7 +5505,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-gamer-gm001-gm002-gm011-gm012-gm014.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5523,7 +5523,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-a6s.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5541,7 +5541,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Legatus · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-a6s-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5559,7 +5559,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-airdots-pro-con-visor.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5577,7 +5577,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-aurifly6.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5595,7 +5595,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Certificado · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-certificado-airpods-pro-2.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5619,7 +5619,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-inpods12.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5637,7 +5637,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-royalcell-rm-700.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5655,7 +5655,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-ultrapods-max-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5673,7 +5673,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-ultrapods-max-verde.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5691,7 +5691,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-inalambrico-ultrapods-pro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5709,7 +5709,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca JBL",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-jbl-buds-metal-630-original.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5727,7 +5727,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca JBL · Inalámbrico · Réplica",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-jbl-t760-bt-replica.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5745,7 +5745,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca JBL · Réplica",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-jbl-wave-380-replica.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5763,7 +5763,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-royalcell-inalambrico-rw-p070.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5781,7 +5781,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-royalcell-re-1002-celeste.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5799,7 +5799,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Royalcell",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-royalcell-re-1002-violeta.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5817,7 +5817,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-samsung-akg-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5835,7 +5835,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-samsung-s10-akg.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5853,7 +5853,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-ultrapods-pro-colores-varios.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5871,7 +5871,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-vincha-bluetooth-gatito-p47-m.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5889,7 +5889,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Noga · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-vincha-bluetooth-noga-inalambrico-mod-ng-bt05.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5907,7 +5907,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-vincha-bluetooth-para-television.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5925,7 +5925,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-vincha-cable-hd-088.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5943,7 +5943,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Keeka",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-vincha-cable-keeka-mod-u8.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5961,7 +5961,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca JBL · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-vincha-jbl-harman-tune-520-bt.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5979,7 +5979,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Malibu",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auricular-vincha-malibu-extreme-2961.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -5997,7 +5997,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Certificado",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-certificados-earpods-lightning.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6015,7 +6015,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-con-cable-deportivos-dinax-dx-44ineaur.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6033,7 +6033,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Dinax · Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-dinax-inear-colores-varios.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6051,7 +6051,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-gamer-vincha-cable-para-pc-gm-007.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6069,7 +6069,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Inalámbrico · Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-inalambricos-colores-vto17.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6087,7 +6087,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-pop-it-vincha.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6105,7 +6105,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-samsung-galaxy-buds-2-pro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6123,7 +6123,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Legatus · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-vincha-bluetooth-lh-47-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6141,7 +6141,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-vincha-cat-led-stn-28.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6159,7 +6159,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "Marca Legatus · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/auriculares-vincha-inalambrico-lh-08-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6177,7 +6177,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correa-silicona-airpods.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6195,7 +6195,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-auricular-airpods-1-2-animados.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6213,7 +6213,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-auricular-airpods-1-2-violeta.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6231,7 +6231,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-auricular-airpods-pro-2-rosa.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6249,7 +6249,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-para-airpods-pro-2-4-eco-cuero.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6267,7 +6267,7 @@ window.CATALOGO = {
    "categoria": "auriculares",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/gomitas-para-auriculares.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6285,7 +6285,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/lampara-parlante-g.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6303,7 +6303,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/microfono-corbatero-doble-k9-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6321,7 +6321,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "Marca Malibu",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/microfono-corbatero-k8-malibu-tipo-c.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6339,7 +6339,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/microfono-parlante-karaoke.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6357,7 +6357,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-6-5-ql-602-con-microfono.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6375,7 +6375,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "Marca Oryx",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-con-mic-oryx-neptuno-8.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6393,7 +6393,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-con-microfono-om.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6411,7 +6411,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "Marca JBL · Réplica",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-jbl-flip-6-replica.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6429,7 +6429,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-mini-redondo-music-s100.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6447,7 +6447,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "Marca Netmak",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-netmak-flow.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6465,7 +6465,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-portable-mini-gts-2201.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6483,7 +6483,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-portatil-sh-309.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6501,7 +6501,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "Marca Royalcell",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-royalcell-rs-ac75.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6519,7 +6519,7 @@ window.CATALOGO = {
    "categoria": "parlantes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/parlante-sopapa-para-ducha.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6537,7 +6537,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/combo-infantil-reloj-auriculares-inalambrico.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6555,7 +6555,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/malla-band-8-9.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6573,7 +6573,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "Marca Xiaomi",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/malla-mi-band-xiaomi-universal.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6591,7 +6591,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/malla-velcro-38-40-mm.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6609,7 +6609,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/malla-velcro-42-44-mm.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6627,7 +6627,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mallas-reloj-42-44-45-49-mm-metalicas.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6645,7 +6645,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mallas-reloj-42-44-45-49-mm-silicona.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6663,7 +6663,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mallas-universal-smart-watch.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6681,7 +6681,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/protector-reloj-watch-4-5-6-44-mm.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6699,7 +6699,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reloj-digital-dinax.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6717,7 +6717,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reloj-dinax-smart-cuadrado.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6735,7 +6735,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "Marca Haylou",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reloj-haylou-watch-2-pro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6753,7 +6753,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reloj-macaron-watch-d20.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6771,7 +6771,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reloj-s9-max.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6789,7 +6789,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reloj-smartwatch-sport-negro-y-blanco.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6807,7 +6807,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reloj-t500-ultra-flux-azul.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6825,7 +6825,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/reloj-t500-ultra-flux-naranja.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6843,7 +6843,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/smartwatch-doble-big-2-1.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6861,7 +6861,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "Marca Foxbox",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/smartwatch-foxbox-neutron-3-0-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6879,7 +6879,7 @@ window.CATALOGO = {
    "categoria": "relojes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/smartwatch-w26.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6897,7 +6897,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/aro-de-luz-16-cm-con-clip-para-agarre.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6915,7 +6915,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/aro-luz-12-colores.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6933,7 +6933,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/baston-selfie-con-cable-mini.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6951,7 +6951,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/luz-para-tripode-360-h-lamp.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6969,7 +6969,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/ojo-de-pez-para-selfie-wd556.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -6987,7 +6987,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/sopapa-apoya-celular.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7005,7 +7005,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-auto-sopapa-car-holder.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7023,7 +7023,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-auto-sopapa-universal-p-tablet.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7041,7 +7041,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-bici-porta-gps-sin-marca.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7059,7 +7059,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Legatus",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-de-auto-legatus-ls-902.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7077,7 +7077,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Legatus · Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-de-auto-legatus-magnetico-lj-028.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7095,7 +7095,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-de-auto-ra123.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7113,7 +7113,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Royalcell",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-de-auto-royalcell-rb059.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7131,7 +7131,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Royalcell",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-de-bici-moto-royalcell.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7149,7 +7149,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-de-celular-carga-automatica-dinax.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7167,7 +7167,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-de-celular-inclinable.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7185,7 +7185,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-holder-magnetico-air.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7203,7 +7203,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-holder-magnetico-para-auto.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7221,7 +7221,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Dinax · Magnético",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-magnetico-para-auto-dinax.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7239,7 +7239,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-para-espejo-retrovisor.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7257,7 +7257,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-para-moto-y-bici-weather.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7275,7 +7275,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-universal-para-auto-dinax.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7293,7 +7293,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca CLD",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soporte-vacuum-flex-cld.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7311,7 +7311,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Aló",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soportes-auto-hold-alo-negro.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7329,7 +7329,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soportes-escritorio-animalitos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7347,7 +7347,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soportes-tripode-escritorio-para-celular-dx-3phol.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7365,7 +7365,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca Legatus",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/soportes-universal-escritorio-s059-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7383,7 +7383,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca CLD · Magnético · Con tarjetero",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/tarjetero-magnetico-con-soporte-cld.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7401,7 +7401,7 @@ window.CATALOGO = {
    "categoria": "soportes",
    "descripcion": "Marca CLD",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/tripode-cld-con-seguimiento-por-ia.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7419,7 +7419,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/anillo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7437,7 +7437,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "Marca Kikigo",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/banda-ring-kikigo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7455,7 +7455,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/brazalete-deportivo-uvah-cdl-6-5.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7473,7 +7473,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/colgante-largo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7491,7 +7491,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/colgante-y-correa-para-celular-brillos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7509,7 +7509,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/comecable.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7527,7 +7527,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "Marca Kikigo",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correa-con-clip-kikigo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7545,7 +7545,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correa-corta-de-tela-para-celular.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7563,7 +7563,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correa-corta-para-celular.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7581,7 +7581,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correa-larga-trenza.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7599,7 +7599,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correa-pulserita-corta.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7617,7 +7617,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correa-trenza.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7635,7 +7635,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "Marca Loly",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correas-cortas-largas-premium-loly.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7653,7 +7653,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "Marca Lolypop",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correas-largas-metalicas-lolypop.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7671,7 +7671,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/correas-strap-disenos-varios.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7689,7 +7689,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/estuche-cinto-6.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7707,7 +7707,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/estuche-cinto-6-5.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7725,7 +7725,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/plancha-stickers-chica-varios-modelos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7743,7 +7743,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/plancha-stickers-grande-varios-modelos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7761,7 +7761,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pop-socket-conejos-corazon-fruta.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7779,7 +7779,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pop-socket-diamante.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7797,7 +7797,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pop-socket-espejo-anillos-formas-transparentes.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7815,7 +7815,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pop-socket-osito.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7833,7 +7833,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pop-socket-premium.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7851,7 +7851,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/popsocket-celular-con-brillo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7869,7 +7869,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/popsocket-tortuga-nube-corazon.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7887,7 +7887,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/stickers-charms-3d.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7905,7 +7905,7 @@ window.CATALOGO = {
    "categoria": "popsockets",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/strap-con-glitter-y-corazon-para-celular.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7923,7 +7923,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-auricular-c-2-salidas-3-5-mm.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7941,7 +7941,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-auricular-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7959,7 +7959,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-auricular-ps4-3-5-a-2-hembra.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7977,7 +7977,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-auxiliar-a-tipo-c-samsung.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -7995,7 +7995,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "Marca Karsen",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-otg-micro-usb-iphone-karsen.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8013,7 +8013,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-otg-usb-fichas-varias.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8031,7 +8031,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-usb-tipo-c-iphone.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8049,7 +8049,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-usb-wifi-150-mbps.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8067,7 +8067,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "Marca Netmak",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-usb-wifi-150-mbps-netmak.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8085,7 +8085,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/adaptador-usb-wifi-300-mbps.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8103,7 +8103,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/antena-wifi-802-iin.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8127,7 +8127,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/antena-wifi-usb-300-mbps-24-ghz-usb-2-0.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8145,7 +8145,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/antena-wifi-usb-1200-mbps-24-ghz-usb-2-0.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8163,7 +8163,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/receptor-bluetooth-5-0-usb.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8181,7 +8181,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "Marca Dinax · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/receptor-inalambrico-dinax-3-5.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8199,7 +8199,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "Marca Legatus · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/receptor-musical-inalambrico-legatus.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8217,7 +8217,7 @@ window.CATALOGO = {
    "categoria": "adaptadores",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/receptor-wifi-600-mbps-usb-2-0.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8235,7 +8235,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Netmak · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/combo-teclado-mouse-inalambrico-netmak.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8253,7 +8253,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Lambotech",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/hub-lambotech-4-puertos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8271,7 +8271,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/lapicera-lapiz-optico-varios-modelos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8289,7 +8289,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/laptop-stand-soporte.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8307,7 +8307,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/lector-memoria-micro-usb-sin-marca.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8325,7 +8325,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Kingston · 16 GB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/memoria-16-gb-kingston.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8343,7 +8343,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Kingston · 32 GB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/memoria-32-gb-kingston.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8361,7 +8361,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mouse-gamer-dinax-xtreme-dx-mg21.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8379,7 +8379,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mouse-inalambrico-en-blister.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8397,7 +8397,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Netmak · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mouse-inalambrico-recargable-netmak.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8415,7 +8415,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Royalcell · Inalámbrico",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mouse-inalambrico-royalcell-rm-g136-2.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8433,7 +8433,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mouse-pad-dinax.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8451,7 +8451,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Gtc",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/mouse-pad-gtc.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8469,7 +8469,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Kingston · 128 GB",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pen-drive-128-gb-kingston.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8487,7 +8487,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Netmak",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/teclado-netmak-nm-kb586u.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8505,7 +8505,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Netmak",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/teclado-netmak-nm-kb592u.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8523,7 +8523,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "Marca Netmak",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/teclado-recargable-netmak-para-tablet-y-celular-c-soporte.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8541,7 +8541,7 @@ window.CATALOGO = {
    "categoria": "computacion",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/tv-stick-five-tv-10k-amazon-c-alexa.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8559,7 +8559,7 @@ window.CATALOGO = {
    "categoria": "gaming",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cable-play-3.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8577,7 +8577,7 @@ window.CATALOGO = {
    "categoria": "gaming",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/consola-g5s-hbl-fg05.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8595,7 +8595,7 @@ window.CATALOGO = {
    "categoria": "gaming",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/funda-joystick-ps3-y-ps4-sin-marca.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8613,7 +8613,7 @@ window.CATALOGO = {
    "categoria": "gaming",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/joystick-play-3.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8631,7 +8631,7 @@ window.CATALOGO = {
    "categoria": "gaming",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/joystick-tv-dinax-dn-xgp633.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8649,7 +8649,7 @@ window.CATALOGO = {
    "categoria": "baterias",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/bateria-samsung-grand-prime-ebbg530cbe.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8667,7 +8667,7 @@ window.CATALOGO = {
    "categoria": "baterias",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/bateria-samsung-j7-eb-bj700bbc.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8685,7 +8685,7 @@ window.CATALOGO = {
    "categoria": "baterias",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/bateria-samsung-j7-2016-eb-bj710cbe.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8703,7 +8703,7 @@ window.CATALOGO = {
    "categoria": "baterias",
    "descripcion": "Marca Dinax",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-universal-comun-dinax.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8721,7 +8721,7 @@ window.CATALOGO = {
    "categoria": "baterias",
    "descripcion": "Marca Malibu",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-universal-lcd-usb-malibu.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8739,7 +8739,7 @@ window.CATALOGO = {
    "categoria": "baterias",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/cargador-universal-para-baterias.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8757,7 +8757,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/abanico-del-papa.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8775,7 +8775,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/camara-infantil.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8793,7 +8793,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/foco-bolichero-doble.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8811,7 +8811,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/foco-luz-giratorio.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8829,7 +8829,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/munecos-sonny-angels-varios-modelos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8847,7 +8847,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pizarra-led-colores.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8865,7 +8865,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "Marca Lambotech",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pizarra-magica-8-5-lambotech.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8883,7 +8883,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pizarra-magica-10.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8901,7 +8901,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/pop-it-electronico-promo.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8919,7 +8919,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/popit-didactico-quick-push.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8937,7 +8937,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/popit-marvel-osos.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8955,7 +8955,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/proyector-estrellas.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8973,7 +8973,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/sonny-angel-labubu.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -8991,7 +8991,7 @@ window.CATALOGO = {
    "categoria": "varios",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "",
+   "imagen": "img/productos/sonny-angels-luz-smiski.jpg",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -9004,5 +9004,5 @@ window.CATALOGO = {
    ]
   }
  ],
- "actualizado": "2026-12-07T21:03:14.370Z"
+ "actualizado": "2026-12-09T20:48:12.384Z"
 };
