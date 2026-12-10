@@ -105,7 +105,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/cover-case-iphone-cargador.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -123,7 +123,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-animal-print-moto-g85.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -141,7 +141,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-argentina-bandera.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -159,7 +159,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-argentina-camiseta.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -243,7 +243,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 9 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-astros-c-tarjetero.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -309,7 +309,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 4 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-aura.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -345,7 +345,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-botanico-iphone-16-pro-max.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -363,7 +363,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-celular-alto-impacto-diseno-nike-iphone.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -381,7 +381,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-celular-alto-impacto-liso.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -489,7 +489,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-celular-variedad-alto-impacto.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -507,7 +507,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-charm-estrellas.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -555,7 +555,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 8 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-charm-mariposas.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -723,7 +723,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 5 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-collage.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -765,7 +765,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 3 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-con-aplique-importacion.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -795,7 +795,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "img/productos/funda-coquette-samsung-a56-diseno.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -813,7 +813,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "img/productos/funda-corazon-samsung-a55.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -891,7 +891,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
    "minimo": 1,
-   "imagen": "img/productos/funda-cuero-motorola-g15.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -909,7 +909,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-dia-de-la-madre.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -927,7 +927,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 3 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-diamante-citrus.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -957,7 +957,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "",
    "minimo": 1,
-   "imagen": "img/productos/funda-diseno-camufladas-a15.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -975,7 +975,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
    "minimo": 1,
-   "imagen": "img/productos/funda-diseno-estrellas-motorola.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1011,7 +1011,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 8 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-ensueno-cuadrille.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1119,7 +1119,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 7 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-flores-c-tarjetero.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1173,7 +1173,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 6 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-formula-1.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1263,7 +1263,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 4 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-jardin-secreto.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1317,7 +1317,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung · Magnético · Modelos/colores surtidos",
    "minimo": 1,
-   "imagen": "img/productos/funda-magsafe-colores-samsung-a05.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1335,7 +1335,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-mariposa.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1359,7 +1359,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 3 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-monitos-c-tarjetero.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1413,7 +1413,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 5 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-oceano-azul.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1455,7 +1455,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Con tarjetero · Disponible para 5 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-ojos-c-tarjetero.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1887,7 +1887,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Samsung",
    "minimo": 1,
-   "imagen": "img/productos/funda-samsung-brillo-a24.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -1905,7 +1905,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Marca Motorola",
    "minimo": 1,
-   "imagen": "img/productos/funda-silicona-sin-logo-motorola-g35.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -2067,7 +2067,7 @@ window.CATALOGO = {
    "categoria": "fundas",
    "descripcion": "Disponible para 2 modelos",
    "minimo": 1,
-   "imagen": "img/productos/funda-vuelo-diseno.jpg",
+   "imagen": "",
    "visible": true,
    "destacado": false,
    "variantes": [
@@ -9004,5 +9004,5 @@ window.CATALOGO = {
    ]
   }
  ],
- "actualizado": "2026-12-09T20:48:12.384Z"
+ "actualizado": "2026-12-10T20:40:32.157Z"
 };
