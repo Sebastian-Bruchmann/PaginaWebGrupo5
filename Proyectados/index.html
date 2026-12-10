@@ -42,7 +42,10 @@ button, input, select { font: inherit; color: inherit; }
   background: linear-gradient(135deg, #f97316, #ea580c); border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 34px -6px rgba(249,115,22,.6); }
 .brand h1 { font-size: 26px; font-weight: 800; line-height: 1.05; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-.privado { font-size: 13px; color: var(--muted); max-width: 300px; }
+.privado { font-size: 13px; color: var(--muted); max-width: 320px; }
+.sync { font-size: 12px; margin-top: 2px; min-height: 18px; }
+.sync.ok { color: #6ee7b7; }
+.sync.err { color: #fda4af; }
 .sel-wrap::after { content: ""; position: absolute; right: 16px; top: 50%; width: 8px; height: 8px; border-right: 2px solid var(--ink-2); border-bottom: 2px solid var(--ink-2); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 
 /* Botones y campos */
@@ -174,7 +177,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
         <h1>Proyectados</h1>
       </div>
     </div>
-    <p class="privado"><span aria-hidden="true">🔒</span> Tus números se guardan solo en este dispositivo. Nadie más los ve.</p>
+    <div class="privado"><p><span aria-hidden="true">🔒</span> Tus números los ves vos y el encargado.</p><p class="sync" id="sync"></p></div>
   </header>
 
   <main id="main"></main>
@@ -195,48 +198,54 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
 
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="calc.js"></script>
 <script>
 (function () {
   "use strict";
 
-  /* ---------- Horario del local ----------
-     Lunes a viernes: 2 turnos (mañana 9 a 14:15, tarde 14:15 a 19:30).
-     Sábado: 1 turno (9 a 14). Domingo y feriados: cerrado.
-     Cada turno pesa lo mismo: el sábado es un turno, igual que una mañana. */
-  var TURNOS_SEMANA = [
-    { nombre: "Mañana", desde: [9, 0], hasta: [14, 15], label: "9 a 14:15 h" },
-    { nombre: "Tarde", desde: [14, 15], hasta: [19, 30], label: "14:15 a 19:30 h" }
-  ];
-  var TURNOS_SABADO = [{ nombre: "Sábado", desde: [9, 0], hasta: [14, 0], label: "9 a 14 h" }];
-  /* Feriados (días que el local no abre). Los carga el encargado acá, para todos.
-     Formato "AAAA-MM-DD". */
-  var FERIADOS = ["2026-12-08", "2026-12-25"];
-  var DOW = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
-  var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   var KEY = "proyectados-vendedores-v1";
 
   /* ---------- Guardado (en este dispositivo) ---------- */
   var state = { actual: null, vendedores: {} };
   try { var raw = localStorage.getItem(KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  function guardarLocal() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------- Envío al servidor (para que lo vea el encargado) ----------
+     Cada celular tiene una clave secreta propia: solo ese celular puede cambiar su registro. */
+  function clave() {
+    if (!state.token) {
+      var a = new Uint8Array(24);
+      (window.crypto || window.msCrypto).getRandomValues(a);
+      state.token = Array.prototype.map.call(a, function (x) { return (x < 16 ? "0" : "") + x.toString(16); }).join("");
+      guardarLocal();
+    }
+    return state.token;
+  }
+  var envioT = null, pendiente = false;
+  function estadoSync(t, cls) { var e = $("sync"); if (e) { e.textContent = t; e.className = "sync " + (cls || ""); } }
+  function enviar() {
+    clearTimeout(envioT); envioT = null;
+    var v = vendedor();
+    if (!v || !pendiente) return;
+    pendiente = false;
+    estadoSync("Guardando…", "busy");
+    fetch("/api/guardar", {
+      method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id: state.actual, token: clave(), nombre: v.nombre, meses: v.meses })
+    }).then(function (r) {
+      if (r.ok) estadoSync("✓ Guardado", "ok");
+      else { pendiente = true; estadoSync("No se pudo guardar en el servidor. Queda en este celular.", "err"); }
+    }).catch(function () {
+      pendiente = true; estadoSync("Sin conexión: queda en este celular y se envía cuando vuelva.", "err");
+    });
+  }
+  function save() { guardarLocal(); pendiente = true; clearTimeout(envioT); envioT = setTimeout(enviar, 800); }
+  window.addEventListener("online", function () { if (pendiente) enviar(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && pendiente) enviar(); });
+  window.addEventListener("pagehide", function () { if (pendiente) enviar(); });
 
   /* ---------- Utilidades ---------- */
   var $ = function (id) { return document.getElementById(id); };
-  var fmt = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
-  function money(n) { return "$ " + fmt.format(Math.round(n)); }
-  function ops(n) { n = Math.round(n * 10) / 10; return n.toLocaleString("es-AR") + (n === 1 ? " Op" : " Op"); }
-  function pct(n) { return (Math.round(n * 10) / 10).toLocaleString("es-AR") + " %"; }
-  function parseMoney(s) {
-    s = String(s || "").replace(/[^\d,.\-]/g, "");
-    if (!s) return NaN;
-    // formato argentino: punto = miles, coma = decimales
-    s = s.replace(/\./g, "").replace(",", ".");
-    return parseFloat(s);
-  }
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function isoDate(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
-  function monthKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1); }
-  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
   function toast(msg) { var t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 2600); }
 
   function vendedor() { return state.actual && state.vendedores[state.actual]; }
@@ -246,44 +255,6 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
     return v.meses[mk];
   }
 
-  /* ---------- Cálculo de turnos ---------- */
-  function turnosDelDia(d, feriados) {
-    if (feriados.indexOf(isoDate(d)) >= 0) return [];
-    var w = d.getDay();
-    if (w === 0) return [];
-    return w === 6 ? TURNOS_SABADO : TURNOS_SEMANA;
-  }
-  function at(d, hm) { return new Date(d.getFullYear(), d.getMonth(), d.getDate(), hm[0], hm[1]); }
-
-  function calcular(mk, m, now) {
-    var y = +mk.slice(0, 4), mo = +mk.slice(5, 7) - 1;
-    var last = new Date(y, mo + 1, 0).getDate();
-    var dias = [], total = 0, pasados = 0, restantes = 0;
-    for (var i = 1; i <= last; i++) {
-      var d = new Date(y, mo, i);
-      var ts = turnosDelDia(d, FERIADOS).map(function (t) {
-        var a = at(d, t.desde), b = at(d, t.hasta);
-        var avance = now >= b ? 1 : now <= a ? 0 : (now - a) / (b - a);
-        return { t: t, avance: avance, terminado: now >= b };
-      });
-      ts.forEach(function (x) { total++; pasados += x.avance; if (!x.terminado) restantes++; });
-      dias.push({ d: d, turnos: ts });
-    }
-    // Acc en pesos: por turno redondeado para arriba a la centena.
-    // Op en operaciones: por turno redondeado para arriba a 1 decimal.
-    // Así el día = turno × cantidad de turnos, sin diferencias.
-    function met(objetivo, vendido, paso) {
-      objetivo = objetivo || 0; vendido = vendido || 0;
-      var falta = Math.max(0, objetivo - vendido);
-      return { objetivo: objetivo, vendido: vendido, falta: falta,
-        porTurno: restantes > 0 ? Math.ceil(falta / restantes / paso - 1e-9) * paso : 0,
-        avance: objetivo > 0 ? vendido / objetivo : 0,
-        proyeccion: pasados > 0 ? vendido / pasados * total : 0 };
-    }
-    return { dias: dias, total: total, pasados: pasados, restantes: restantes,
-      esperado: total > 0 ? pasados / total : 0,   // % del mes que ya pasó (en turnos)
-      acc: met(m.objetivo, m.vendido, 100), op: met(m.objOp, m.vendOp, 0.1) };
-  }
 
   /* ---------- Pantalla ---------- */
 
@@ -296,13 +267,13 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       if (soloResultados && $("in-nombre")) return;
       main.innerHTML =
         '<section class="glass panel empty"><p class="eyebrow">Empezá acá</p><h2>Cargá tu objetivo y mirá cuánto te falta por turno</h2>' +
-        '<p class="muted">Poné tu nombre y después tu objetivo del mes de Acc y Op y lo que llevás. La página calcula el % cumplido y cuánto tenés que vender por día, separado en Acc y Op y dividido en los 2 turnos (mañana 9–14:15 h y tarde 14:15–19:30 h; sábado 1 turno de 9 a 14 h). Tus números quedan guardados solo en este celular o compu: nadie más los ve.</p>' +
+        '<p class="muted">Poné tu nombre y después tu objetivo del mes de Acc y Op y lo que llevás. La página calcula el % cumplido y cuánto tenés que vender por día, separado en Acc y Op y dividido en los 2 turnos (mañana 9–14:15 h y tarde 14:15–19:30 h; sábado 1 turno de 9 a 14 h). Tus números los ves vos y el encargado.</p>' +
         '<form id="f-inicio" class="quick" style="border:0;padding:0" novalidate><label class="fld"><span>Tu nombre</span><input id="in-nombre" autocomplete="off" placeholder="Ej: Juan"></label><button class="btn primary" type="submit">Empezar</button></form></section>';
       $("f-inicio").onsubmit = function (e) {
         e.preventDefault();
         var n = $("in-nombre").value.trim();
         if (!n) { toast("Poné tu nombre"); return; }
-        var id = "v" + Date.now().toString(36);
+        var id = "v" + clave().slice(0, 4) + Math.random().toString(36).slice(2, 10);
         state.vendedores = {}; state.vendedores[id] = { nombre: n, meses: {} }; state.actual = id;
         save(); render();
       };
@@ -496,13 +467,19 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   };
   $("dlg-del").onclick = function () {
     if (!editing) return;
-    if (!confirm("¿Borrar tu nombre y todos tus números de este dispositivo?")) return;
-    state.vendedores = {}; state.actual = null;
+    if (!confirm("¿Borrar tu nombre y todos tus números? También se borran del panel del encargado.")) return;
+    if (state.actual && state.token) {
+      fetch("/api/guardar", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: state.actual, token: state.token, borrar: true }) }).catch(function () {});
+    }
+    state.vendedores = {}; state.actual = null; pendiente = false;
     save(); closeDlg(); render();
   };
 
   if (state.actual && !state.vendedores[state.actual]) state.actual = Object.keys(state.vendedores)[0] || null;
   render();
+  // Al abrir, se manda lo que haya (registra en el panel a quien ya venía usando la página)
+  if (vendedor()) { pendiente = true; enviar(); }
   // Recalcular solo cada minuto (cambia de turno sin recargar)
   setInterval(function () { render(true); }, 60000);
 })();

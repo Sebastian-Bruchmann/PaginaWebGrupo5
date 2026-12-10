@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel del encargado · Proyectados</title>
+<meta name="theme-color" content="#030c1a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root {
+  --bg: #030c1a; --ink: #fff; --ink-2: #dbeafe; --muted: rgba(191,219,254,.72);
+  --line: rgba(255,255,255,.12); --orange: #f97316; --orange-2: #fb923c; --orange-3: #fdba74;
+  --glass: linear-gradient(150deg, rgba(255,255,255,.11), rgba(255,255,255,.02) 40%, rgba(255,255,255,.05)), rgba(12,34,68,.5);
+  --shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 22px 50px -26px rgba(0,0,0,.65);
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font: 15px/1.5 var(--font); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; min-height: 100vh; overflow-x: hidden;
+  background: radial-gradient(ellipse 120% 70% at 50% -10%, #0c2c56 0%, transparent 60%), radial-gradient(60vmax 60vmax at 100% 0%, rgba(249,115,22,.16), transparent 60%), linear-gradient(180deg, #051428 0%, #030c1a 60%, #020914 100%) fixed; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { letter-spacing: -.02em; }
+button, input { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.muted { color: var(--muted); }
+.eyebrow { font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-2); }
+.wrap { max-width: 1180px; margin: 0 auto; padding: calc(18px + env(safe-area-inset-top,0px)) 16px 48px; display: flex; flex-direction: column; gap: 18px; }
+.glass { border-radius: 24px; border: 1px solid var(--line); background: var(--glass); box-shadow: var(--shadow); min-width: 0; }
+.panel { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 18px; border-radius: 28px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.logo { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 900; font-size: 22px; background: linear-gradient(135deg, #f97316, #ea580c); border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 34px -6px rgba(249,115,22,.6); }
+.brand h1 { font-size: 24px; font-weight: 800; line-height: 1.1; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btn { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(150deg, rgba(255,255,255,.1), rgba(255,255,255,.025)); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; color: #fff; }
+.btn.primary { border-color: rgba(255,210,170,.45); background: linear-gradient(110deg, #ea580c, #f97316 50%, #fb923c); box-shadow: 0 12px 28px -10px rgba(249,115,22,.7); }
+.btn.sm { height: 30px; padding: 0 11px; font-size: 12.5px; }
+.btn.danger { color: #fecdd3; border-color: rgba(251,113,133,.35); background: transparent; }
+input { height: 46px; border-radius: 14px; border: 1px solid rgba(255,255,255,.15); background-color: rgba(255,255,255,.06); padding: 0 14px; width: 100%; color: #fff; }
+input:focus { outline: none; border-color: rgba(253,186,116,.65); box-shadow: 0 0 0 4px rgba(249,115,22,.18); }
+input[type="month"] { width: auto; height: 40px; }
+input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opacity(.75); }
+.fld { display: flex; flex-direction: column; gap: 6px; }
+.fld > span { font-size: 11.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.err { color: #fda4af; font-size: 14px; font-weight: 600; }
+
+.login { max-width: 400px; margin: 8vh auto 0; width: 100%; }
+.login h2 { font-size: 24px; font-weight: 800; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.kpi { padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.kpi h3 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.kpi .big { font-size: 40px; font-weight: 900; letter-spacing: -.04em; line-height: 1.05; }
+.kpi .sub { color: var(--muted); font-size: 14px; }
+.kpi .sub b { color: #fff; }
+.track { position: relative; height: 10px; border-radius: 99px; background: rgba(255,255,255,.09); margin: 8px 0 2px; }
+.fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: linear-gradient(90deg, #f97316, #fdba74); }
+.fill.ok { background: linear-gradient(90deg, #10b981, #6ee7b7); }
+.fill.bad { background: linear-gradient(90deg, #e11d48, #fda4af); }
+.mark { position: absolute; top: -5px; bottom: -5px; width: 3px; margin-left: -1.5px; background: #fff; border-radius: 2px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+.card { padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.card-head h3 { font-size: 19px; font-weight: 800; }
+.card-head small { color: var(--muted); font-size: 12px; }
+.met { display: flex; flex-direction: column; gap: 2px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
+.met-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.met-top b { font-size: 13px; color: var(--orange-3); letter-spacing: .04em; }
+.met-top .p { font-size: 24px; font-weight: 900; letter-spacing: -.03em; }
+.met dl { margin: 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 12px; font-size: 13px; }
+.met dt { color: var(--muted); }
+.met dd { margin: 0; font-weight: 700; text-align: right; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 99px; font-size: 11.5px; font-weight: 700; white-space: nowrap; background: rgba(56,160,248,.15); color: #93c5fd; border: 1px solid rgba(147,197,253,.2); }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.chip.ok { background: rgba(52,211,153,.14); color: #6ee7b7; border-color: rgba(110,231,183,.25); }
+.chip.bad { background: rgba(251,113,133,.15); color: #fda4af; border-color: rgba(253,164,175,.25); }
+.chip.gris { background: rgba(255,255,255,.06); color: var(--muted); border-color: rgba(255,255,255,.12); }
+.empty { padding: 28px; text-align: center; color: var(--muted); }
+.toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.toolbar h2 { font-size: 20px; font-weight: 800; }
+@media (max-width: 560px) {
+  .cards { grid-template-columns: minmax(0,1fr); }
+  .kpi .big { font-size: 34px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="glass top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">%</div>
+      <div><p class="eyebrow">Proyectados · Admin</p><h1>Panel del encargado</h1></div>
+    </div>
+    <div class="controls" id="controls" hidden>
+      <input type="month" id="mes" aria-label="Mes">
+      <button class="btn" id="btn-act" type="button">Actualizar</button>
+      <button class="btn danger" id="btn-salir" type="button">Salir</button>
+    </div>
+  </header>
+
+  <form class="glass panel login" id="login" novalidate>
+    <h2>Ingresar</h2>
+    <label class="fld"><span>Usuario</span><input id="u" autocomplete="username"></label>
+    <label class="fld"><span>Contraseña</span><input id="p" type="password" autocomplete="current-password"></label>
+    <p class="err" id="login-err" hidden></p>
+    <button class="btn primary" type="submit" id="btn-in">Entrar</button>
+  </form>
+
+  <main id="main" hidden></main>
+</div>
+
+<script src="/calc.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  var cred = null, datos = [], mes = monthKey(new Date()), cargando = false;
+  try { cred = JSON.parse(sessionStorage.getItem("proy-admin") || "null"); } catch (e) {}
+
+  function api(body) {
+    return fetch("/api/admin", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({}, cred, body)) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+
+  function cargar() {
+    if (cargando) return;
+    cargando = true;
+    $("btn-act").textContent = "Actualizando…";
+    return api({}).then(function (j) {
+      cargando = false;
+      $("btn-act").textContent = "Actualizar";
+      if (j._status === 401) { salir("Usuario o contraseña incorrectos."); return; }
+      if (!j.ok) { $("main").innerHTML = '<div class="glass empty">No se pudieron traer los datos. Probá de nuevo en un rato.</div>'; return; }
+      datos = j.vendedores || [];
+      render();
+    }).catch(function () {
+      cargando = false;
+      $("btn-act").textContent = "Actualizar";
+      $("main").innerHTML = '<div class="glass empty">Sin conexión. Probá de nuevo.</div>';
+    });
+  }
+
+  function hace(iso) {
+    if (!iso) return "—";
+    var d = new Date(iso), min = Math.round((Date.now() - d) / 60000);
+    if (min < 1) return "recién";
+    if (min < 60) return "hace " + min + " min";
+    var h = Math.round(min / 60);
+    if (h < 24) return "hace " + h + " h";
+    return d.toLocaleDateString("es-AR", { day: "numeric", month: "numeric" }) + " " + d.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+  }
+  function estado(x, esperado) {
+    if (!x.objetivo) return null;
+    if (x.vendido >= x.objetivo) return "ok";
+    return x.avance >= esperado ? "ok" : "bad";
+  }
+  function barra(x, esperado) {
+    var cls = x.objetivo && x.vendido >= x.objetivo ? "ok" : (x.avance < esperado ? "bad" : "");
+    return '<div class="track"><div class="fill ' + cls + '" style="width:' + Math.min(100, x.avance * 100) + '%"></div><div class="mark" style="left:' + Math.min(100, esperado * 100) + '%"></div></div>';
+  }
+  function bloque(nombre, x, c, f) {
+    if (!x.objetivo && !x.vendido) return '<div class="met"><div class="met-top"><b>' + nombre + '</b><span class="muted" style="font-size:13px">Sin objetivo cargado</span></div></div>';
+    return '<div class="met"><div class="met-top"><b>' + nombre + '</b><span class="p">' + (x.objetivo ? pct(x.avance * 100) : "—") + '</span></div>' +
+      barra(x, c.esperado) +
+      '<dl><dt>Lleva</dt><dd>' + f(x.vendido) + '</dd><dt>Objetivo</dt><dd>' + f(x.objetivo) + '</dd>' +
+      '<dt>Proyección</dt><dd>' + (c.pasados > 0 && x.vendido > 0 ? f(x.proyeccion) + ' <span class="muted" style="font-weight:500">(' + pct(x.objetivo ? x.proyeccion / x.objetivo * 100 : 0) + ')</span>' : "—") + '</dd>' +
+      '<dt>Le falta</dt><dd>' + f(x.falta) + '</dd>' +
+      '<dt>Por turno</dt><dd>' + (x.falta > 0 && c.restantes ? f(x.porTurno) : "—") + '</dd></dl></div>';
+  }
+  function kpi(titulo, x, c, f, n) {
+    return '<div class="glass kpi"><h3>' + titulo + '</h3><p class="big">' + (x.objetivo ? pct(x.avance * 100) : "—") + '</p>' +
+      '<p class="sub"><b>' + f(x.vendido) + '</b> de ' + f(x.objetivo) + '</p>' + barra(x, c.esperado) +
+      '<p class="sub">Proyección: <b>' + (c.pasados > 0 && x.vendido > 0 ? f(x.proyeccion) : "—") + '</b>' + (x.objetivo && c.pasados > 0 && x.vendido > 0 ? ' (' + pct(x.proyeccion / x.objetivo * 100) + ')' : "") + '</p>' +
+      '<p class="sub">Falta: <b>' + f(x.falta) + '</b>' + (x.falta > 0 && c.restantes ? ' · <b>' + f(x.porTurno) + '</b> por turno entre ' + n + '' : "") + '</p></div>';
+  }
+
+  function render() {
+    var now = new Date();
+    var y = +mes.slice(0, 4), mo = +mes.slice(5, 7) - 1;
+    var filas = datos.map(function (v) {
+      var m = (v.meses && v.meses[mes]) || {};
+      return { v: v, m: m, c: calcular(mes, m, now) };
+    });
+    var conDatos = filas.filter(function (r) { return r.m.objetivo || r.m.vendido || r.m.objOp || r.m.vendOp; });
+    var tot = { objetivo: 0, vendido: 0, objOp: 0, vendOp: 0 };
+    conDatos.forEach(function (r) { tot.objetivo += r.m.objetivo || 0; tot.vendido += r.m.vendido || 0; tot.objOp += r.m.objOp || 0; tot.vendOp += r.m.vendOp || 0; });
+    var ct = calcular(mes, tot, now);
+    filas.sort(function (a, b) { return (b.c.acc.avance - a.c.acc.avance) || (b.c.op.avance - a.c.op.avance) || a.v.nombre.localeCompare(b.v.nombre); });
+    var ferMes = FERIADOS.filter(function (f) { return f.slice(0, 7) === mes; });
+
+    var cards = filas.map(function (r) {
+      var c = r.c, ea = estado(c.acc, c.esperado), eo = estado(c.op, c.esperado);
+      var chip = !ea && !eo ? '<span class="chip gris">Sin objetivo</span>' :
+        (ea === "bad" || eo === "bad") ? '<span class="chip bad">Por debajo del ritmo</span>' :
+        (c.acc.objetivo && c.acc.vendido >= c.acc.objetivo && (!c.op.objetivo || c.op.vendido >= c.op.objetivo)) ? '<span class="chip ok">¡Cumplido!</span>' :
+        '<span class="chip ok">Va al día</span>';
+      return '<article class="glass card"><div class="card-head"><div><h3>' + esc(r.v.nombre) + '</h3><small>Última carga: ' + hace(r.v.actualizado) + '</small></div>' + chip + '</div>' +
+        bloque("Acc", c.acc, c, money) + bloque("Op", c.op, c, ops) +
+        '<div style="text-align:right"><button class="btn sm danger" type="button" data-borrar="' + esc(r.v.id) + '" data-nombre="' + esc(r.v.nombre) + '">Borrar</button></div></article>';
+    }).join("");
+
+    $("main").innerHTML =
+      '<section class="kpis">' +
+        kpi("Equipo · Acc", ct.acc, ct, money, conDatos.length) +
+        kpi("Equipo · Op", ct.op, ct, ops, conDatos.length) +
+        '<div class="glass kpi"><h3>' + MESES[mo] + ' ' + y + '</h3><p class="big">' + datos.length + '</p><p class="sub">vendedores registrados · <b>' + conDatos.length + '</b> con números este mes</p>' +
+          '<p class="sub">Del mes pasó el <b>' + pct(ct.esperado * 100) + '</b> · quedan <b>' + ct.restantes + '</b> turnos</p>' +
+          (ferMes.length ? '<p class="sub">Feriados: <b>' + ferMes.map(function (f) { return (+f.slice(8)) + "/" + (+f.slice(5, 7)); }).join(" y ") + '</b></p>' : "") + '</div>' +
+      '</section>' +
+      '<div class="toolbar"><h2>Vendedores</h2><span class="muted" style="font-size:13px"><span style="display:inline-block;width:3px;height:11px;background:#fff;border-radius:2px;vertical-align:-1px;margin-right:6px"></span>La rayita blanca marca dónde deberían ir hoy</span></div>' +
+      (cards ? '<section class="cards">' + cards + '</section>' : '<div class="glass empty">Todavía no se registró ningún vendedor. Cuando alguien entre a la página y ponga su nombre, aparece acá.</div>');
+
+    document.querySelectorAll("[data-borrar]").forEach(function (b) {
+      b.onclick = function () {
+        if (!confirm("¿Borrar a " + b.dataset.nombre + " y todos sus números? No se puede deshacer.")) return;
+        api({ accion: "borrar", id: b.dataset.borrar }).then(function (j) { if (j.ok) cargar(); else alert("No se pudo borrar."); });
+      };
+    });
+  }
+
+  function entrar() {
+    $("login").hidden = true; $("main").hidden = false; $("controls").hidden = false;
+    $("mes").value = mes;
+    $("main").innerHTML = '<div class="glass empty">Cargando…</div>';
+    cargar();
+  }
+  function salir(msg) {
+    cred = null; try { sessionStorage.removeItem("proy-admin"); } catch (e) {}
+    $("login").hidden = false; $("main").hidden = true; $("controls").hidden = true; $("main").innerHTML = "";
+    $("login-err").textContent = msg || ""; $("login-err").hidden = !msg;
+    $("p").value = "";
+  }
+
+  $("login").onsubmit = function (e) {
+    e.preventDefault();
+    var u = $("u").value.trim(), p = $("p").value;
+    if (!u || !p) { $("login-err").textContent = "Completá usuario y contraseña."; $("login-err").hidden = false; return; }
+    $("btn-in").disabled = true; $("btn-in").textContent = "Entrando…";
+    cred = { usuario: u, clave: p };
+    api({}).then(function (j) {
+      $("btn-in").disabled = false; $("btn-in").textContent = "Entrar";
+      if (j._status === 401) { salir("Usuario o contraseña incorrectos."); return; }
+      if (!j.ok) { $("login-err").textContent = "No se pudo conectar. Probá de nuevo."; $("login-err").hidden = false; return; }
+      try { sessionStorage.setItem("proy-admin", JSON.stringify(cred)); } catch (e2) {}
+      datos = j.vendedores || [];
+      $("login").hidden = true; $("main").hidden = false; $("controls").hidden = false; $("mes").value = mes;
+      render();
+    }).catch(function () {
+      $("btn-in").disabled = false; $("btn-in").textContent = "Entrar";
+      $("login-err").textContent = "Sin conexión."; $("login-err").hidden = false;
+    });
+  };
+  $("btn-act").onclick = function () { cargar(); };
+  $("btn-salir").onclick = function () { salir(); };
+  $("mes").onchange = function () { if (this.value) { mes = this.value; render(); } };
+  setInterval(function () { if (cred && !$("main").hidden) cargar(); }, 60000);
+
+  if (cred) entrar();
+})();
+</script>
+</body>
+</html>
