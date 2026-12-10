@@ -177,7 +177,7 @@ input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opaci
     return '<div class="glass kpi"><h3>' + titulo + '</h3><p class="big">' + (x.objetivo ? pct(x.avance * 100) : "—") + '</p>' +
       '<p class="sub"><b>' + f(x.vendido) + '</b> de ' + f(x.objetivo) + '</p>' + barra(x, c.esperado) +
       '<p class="sub">Proyección: <b>' + (c.pasados > 0 && x.vendido > 0 ? f(x.proyeccion) : "—") + '</b>' + (x.objetivo && c.pasados > 0 && x.vendido > 0 ? ' (' + pct(x.proyeccion / x.objetivo * 100) + ')' : "") + '</p>' +
-      '<p class="sub">Falta: <b>' + f(x.falta) + '</b>' + (x.falta > 0 && c.restantes ? ' · <b>' + f(x.porTurno) + '</b> por turno entre ' + n + '' : "") + '</p></div>';
+      '<p class="sub">Falta: <b>' + f(x.falta) + '</b>' + (x.falta > 0 && c.restantes ? ' · <b>' + f(x.porTurno) + '</b> por turno, sumando a los ' + n : "") + '</p></div>';
   }
 
   function render() {
