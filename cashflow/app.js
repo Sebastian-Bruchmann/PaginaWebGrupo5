@@ -47,7 +47,7 @@
 
   // ---------- Combinar cambios de varios usuarios ----------
   const META_KEYS = ['year', 'month', 'categories', 'importedTotal', 'importedFile'];
-  const EXP_FIELDS = ['name', 'category', 'amount', 'originalAmount', 'dueDay', 'note', 'extra'];
+  const EXP_FIELDS = ['name', 'category', 'amount', 'originalAmount', 'dueDay', 'note', 'extra', 'autoDebit'];
   /** Qué cambió en este navegador respecto de la última versión del servidor. */
   function diffState(base, cur) {
     base = base || emptyState();
@@ -132,9 +132,10 @@
       if (first || r.data.etag !== server.etag) adoptRemote(r.data.state, r.data.etag, first);
     } else {
       server.etag = null; server.base = null;
-      if (first && state.expenses.length) { save(); return; } // servidor vacío: subo lo que hay acá
+      if (first && state.expenses.length) { maintain(); save(); render(); return; } // servidor vacío: subo lo que hay acá
     }
     setSync('cloud');
+    if (maintain()) { save(); render(); }
   }
 
   async function flushServer() {
@@ -248,7 +249,7 @@
           if (wasFirst) ui.day = defaultDay();
           render();
         }
-        if (!snap.metadata.fromCache) setSync('cloud');
+        if (!snap.metadata.fromCache) { setSync('cloud'); if (maintain()) { save(); render(); } }
       } else if (!snap.exists && !snap.metadata.fromCache && state.expenses.length) {
         save(); // la nube está vacía: subo lo que hay en este navegador
       } else if (!snap.metadata.fromCache) setSync('cloud');
@@ -257,10 +258,10 @@
 
   async function initCloud() {
     if (window.claude && typeof claude.use === 'function') { initArtifactCloud(); return; }
-    if (!/^https?:$/.test(location.protocol)) { setSync('local'); return; }
+    if (!/^https?:$/.test(location.protocol)) { setSync('local'); if (maintain()) { save(); render(); } return; }
     let r = null;
     try { r = await api('GET', 'login'); } catch (e) { r = null; }
-    if (!r || r.status !== 200 || !r.data || r.data.app !== 'cashflow') { setSync('local'); return; }
+    if (!r || r.status !== 200 || !r.data || r.data.app !== 'cashflow') { setSync('local'); if (maintain()) { save(); render(); } return; }
     server.on = true;
     document.body.classList.add('shared');
     setSync('wait');
@@ -360,6 +361,7 @@
     const due = dueOf(e);
     if (due == null) return false;
     if (due === d) return true;
+    if (e.autoDebit) return false;
     return due < d && paidBefore(e, d) < e.amount - 0.005;
   }
 
@@ -387,13 +389,40 @@
     return paidTotal(e) > 0 ? 'partial' : 'pending';
   }
 
+  /** Los cheques no son un gasto propio: los cobra el cliente cuando decide. */
+  const isCheck = (e) => /^cheques?$/i.test(String(e.category || '').trim());
+  const gastos = () => state.expenses.filter((e) => !isCheck(e));
+  const cheques = () => state.expenses.filter(isCheck);
+
+  /**
+   * Débito automático (ej. comisión bancaria, se debita el día 1): al llegar el día
+   * se registra solo como pagado y no pasa a los días siguientes.
+   * El id del pago es fijo por mes, así no se duplica si lo hacen dos personas a la vez.
+   * Devuelve true si cambió algo.
+   */
+  function maintain() {
+    let changed = false;
+    const t = todayDay();
+    state.expenses.forEach((e) => {
+      if (e.autoDebit === undefined && /comisi[oó]n bancaria/i.test(e.name || '')) { e.autoDebit = true; changed = true; }
+      const due = dueOf(e);
+      if (!e.autoDebit || isCheck(e) || due == null || due > t || isPaid(e)) return;
+      const pid = `auto-${e.id}-${state.year}-${state.month}`;
+      if (e.payments.some((p) => p.id === pid)) return;
+      e.payments.push({ id: pid, day: due, amount: remaining(e), auto: true });
+      changed = true;
+    });
+    return changed;
+  }
+
   const ST_LABEL = { paid: 'Pagado', partial: 'Pago parcial', priority: 'Prioritario', critical: 'Ultra prioritario', pending: 'Pendiente' };
   const ST_RANK = { critical: 0, priority: 1, partial: 2, pending: 3, paid: 4 };
 
-  function allCategories() {
+  function allCategories(withChecks) {
     const set = [];
-    state.categories.forEach((c) => { if (c !== EXTRA_CAT && !set.includes(c)) set.push(c); });
-    state.expenses.forEach((e) => { if (e.category !== EXTRA_CAT && !set.includes(e.category)) set.push(e.category); });
+    const ok = (c) => c !== EXTRA_CAT && !set.includes(c) && (withChecks || !isCheck({ category: c }));
+    state.categories.forEach((c) => { if (ok(c)) set.push(c); });
+    state.expenses.forEach((e) => { if (ok(e.category)) set.push(e.category); });
     set.push(EXTRA_CAT);
     return set;
   }
@@ -403,27 +432,32 @@
     $('#monthLabel').textContent = MONTHS[state.month] + ' ' + state.year;
     renderSummary();
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === ui.tab));
-    ['day', 'categories', 'all'].forEach((v) => $('#view-' + v).classList.toggle('hidden', ui.tab !== v));
+    ['day', 'categories', 'nodate', 'checks', 'all'].forEach((v) => $('#view-' + v).classList.toggle('hidden', ui.tab !== v));
+    const nd = gastos().filter((e) => e.dueDay == null && !isPaid(e)).length;
+    const ch = cheques().filter((e) => !isPaid(e)).length;
+    $('#tabNodate').textContent = nd ? ` (${nd})` : '';
+    $('#tabChecks').textContent = ch ? ` (${ch})` : '';
     if (ui.tab === 'day') { renderCalendar(); renderDayList(); }
     if (ui.tab === 'categories') renderCategories();
+    if (ui.tab === 'nodate') renderNoDate();
+    if (ui.tab === 'checks') renderChecks();
     if (ui.tab === 'all') renderAll();
   }
 
   function renderSummary() {
-    const total = round2(state.expenses.reduce((a, e) => a + e.amount, 0));
-    const paid = round2(state.expenses.reduce((a, e) => a + Math.min(paidTotal(e), e.amount), 0));
+    const list = gastos();
+    const total = round2(list.reduce((a, e) => a + e.amount, 0));
+    const paid = round2(list.reduce((a, e) => a + Math.min(paidTotal(e), e.amount), 0));
     const left = Math.max(0, round2(total - paid));
     const pct = total > 0 ? Math.min(100, (paid / total) * 100) : 0;
-    const extras = round2(state.expenses.filter((e) => e.category === EXTRA_CAT).reduce((a, e) => a + e.amount, 0));
+    const extras = round2(list.filter((e) => e.category === EXTRA_CAT).reduce((a, e) => a + e.amount, 0));
     let late = 0, lateN = 0, crit = 0;
-    state.expenses.forEach((e) => {
+    list.forEach((e) => {
       const s = statusNow(e);
       if (s === 'priority' || s === 'critical') { late += remaining(e); lateN++; }
       if (s === 'critical') crit++;
     });
-    const origLine = state.importedTotal
-      ? `Monto original del mes: <b>${money(total)}</b>${Math.abs(total - state.importedTotal) > 0.5 ? ` · Excel: ${money(state.importedTotal)}` : ''}`
-      : `Monto original del mes: <b>${money(total)}</b>`;
+    const origLine = `Monto original del mes: <b>${money(total)}</b> <span class="hint">(sin cheques)</span>`;
     $('#summary').innerHTML = `
       <div class="stat main">
         <div class="label">Gasto general · restante</div>
@@ -457,12 +491,12 @@
     let html = DOW.map((d) => `<div class="cal-dow">${d}</div>`).join('');
     for (let i = 0; i < first; i++) html += '<div class="cal-day empty"></div>';
     for (let d = 1; d <= dim; d++) {
-      const dueToday = state.expenses.filter((e) => dueOf(e) === d);
+      const dueToday = gastos().filter((e) => dueOf(e) === d);
       const amt = dueToday.reduce((a, e) => a + e.amount, 0);
       let flag = '';
       if (d <= t) {
         let worst = null;
-        state.expenses.forEach((e) => {
+        gastos().forEach((e) => {
           if (!visibleOn(e, d)) return;
           const s = statusOn(e, d).st;
           if (s !== 'paid' && (worst == null || ST_RANK[s] < ST_RANK[worst])) worst = s;
@@ -484,12 +518,12 @@
 
   function itemHtml(e, d) {
     const s = statusOn(e, d);
-    const badges = [`<span class="badge b-cat">${esc(e.category)}</span>`];
+    const badges = [`<span class="local">${esc(e.name)}</span>`];
     if (s.st === 'critical') badges.push(`<span class="badge b-critical">Ultra prioritario · ${s.overdue} días</span>`);
     if (s.st === 'priority') badges.push(`<span class="badge b-priority">Prioritario · ${s.overdue} día${s.overdue === 1 ? '' : 's'}</span>`);
     if (s.st === 'paid') badges.push('<span class="badge b-paid">✓ Pagado</span>');
     if (s.st !== 'paid' && s.through > 0) badges.push(`<span class="badge b-partial">Parcial: ${money(s.through)}</span>`);
-    if (e.extra) badges.push('<span class="badge b-extra">Imprevisto</span>');
+    if (e.autoDebit) badges.push('<span class="badge b-cat">Débito automático</span>');
     const due = dueOf(e);
     const venc = due == null ? 'Sin fecha' : (s.overdue ? `Vencía el ${due}` : `Vence el ${due}`);
     const btn = s.st === 'paid'
@@ -497,7 +531,7 @@
       : `<button class="btn btn-success btn-sm" data-action="pay" data-id="${e.id}">Pagar</button>`;
     return `<div class="item st-${s.st}">
       <div>
-        <div class="name">${s.st === 'paid' ? '✓ ' : ''}${esc(e.name)}</div>
+        <div class="name">${s.st === 'paid' ? '✓ ' : ''}${esc(e.category)}</div>
         <div class="info">${badges.join('')}<span>${venc}</span>${e.note ? `<span>· ${esc(e.note)}</span>` : ''}</div>
       </div>
       <div class="amount">
@@ -510,7 +544,7 @@
 
   function renderDayList() {
     const d = ui.day;
-    const vis = state.expenses.filter((e) => visibleOn(e, d)).map((e) => ({ e, s: statusOn(e, d) }));
+    const vis = gastos().filter((e) => visibleOn(e, d)).map((e) => ({ e, s: statusOn(e, d) }));
     const groups = { critical: [], priority: [], today: [], paid: [] };
     vis.forEach((x) => {
       if (x.s.st === 'paid') groups.paid.push(x);
@@ -522,20 +556,11 @@
     groups.priority.sort((a, b) => b.s.overdue - a.s.overdue);
 
     const toPay = round2(vis.reduce((a, x) => a + x.s.rest, 0));
-    const paidToday = round2(state.expenses.reduce((a, e) => a + e.payments.filter((p) => p.day === d).reduce((b, p) => b + p.amount, 0), 0));
-    const newToday = round2(state.expenses.filter((e) => dueOf(e) === d).reduce((a, e) => a + e.amount, 0));
+    const paidToday = round2(gastos().reduce((a, e) => a + e.payments.filter((p) => p.day === d).reduce((b, p) => b + p.amount, 0), 0));
+    const newToday = round2(gastos().filter((e) => dueOf(e) === d).reduce((a, e) => a + e.amount, 0));
     const carried = round2([...groups.critical, ...groups.priority].reduce((a, x) => a + x.s.rest, 0));
 
     const section = (title, arr) => arr.length ? `<div class="section-title">${title} (${arr.length})</div>` + arr.map((x) => itemHtml(x.e, d)).join('') : '';
-
-    const nodate = state.expenses.filter((e) => e.dueDay == null);
-    const nodatePending = nodate.filter((e) => !isPaid(e));
-    let nodateHtml = '';
-    if (nodate.length) {
-      nodateHtml = `<div class="section-title">Sin fecha de vencimiento (${nodatePending.length} pendiente${nodatePending.length === 1 ? '' : 's'} · ${money(nodatePending.reduce((a, e) => a + remaining(e), 0))})</div>
-        <div class="hint" style="margin:-4px 0 8px">Editá el gasto (✎) y asignale un día para que entre en el cash flow diario.</div>` +
-        nodate.map((e) => itemHtml(e, d)).join('');
-    }
 
     const t = todayDay();
     $('#dayList').innerHTML = `
@@ -560,8 +585,57 @@
       ${section('🟡 Prioritarios (pasaron de días anteriores)', groups.priority)}
       ${section('Vencen hoy', groups.today)}
       ${section('✓ Pagados', groups.paid)}
-      ${nodateHtml}
       ${state.expenses.length ? '' : emptyAppHtml()}`;
+  }
+
+  function renderNoDate() {
+    const list = gastos().filter((e) => e.dueDay == null);
+    const pend = list.filter((e) => !isPaid(e));
+    const d = todayDay() || 1;
+    $('#nodateList').innerHTML = `
+      <div class="daylist-head"><div>
+        <h2>Gastos sin fecha de vencimiento</h2>
+        <div class="meta">${pend.length} pendiente${pend.length === 1 ? '' : 's'} · ${money(pend.reduce((a, e) => a + remaining(e), 0))}. Están en el total, pero no aparecen en el cash flow diario hasta que les asignes un día (✎).</div>
+      </div></div>
+      ${list.length ? list.map((e) => itemHtml(e, d)).join('') : '<div class="empty-state">No hay gastos sin fecha.</div>'}`;
+  }
+
+  function renderChecks() {
+    const list = cheques().slice().sort((a, b) => (dueOf(a) ?? 99) - (dueOf(b) ?? 99));
+    const total = round2(list.reduce((a, e) => a + e.amount, 0));
+    const cobr = round2(list.reduce((a, e) => a + Math.min(paidTotal(e), e.amount), 0));
+    const row = (e) => {
+      const done = isPaid(e);
+      const when = done ? `Cobrado${e.payments.length ? ' el ' + Math.max(...e.payments.map((p) => p.day)) : ''}` : 'Pendiente de cobro';
+      return `<div class="item ${done ? 'st-paid' : ''}">
+        <div>
+          <div class="name">${done ? '✓ ' : ''}${esc(e.name)}</div>
+          <div class="info"><span>${dueOf(e) == null ? 'Sin fecha' : 'Fecha ' + dueOf(e)}</span><span class="badge ${done ? 'b-paid' : 'b-cat'}">${when}</span>${e.note ? `<span>· ${esc(e.note)}</span>` : ''}</div>
+        </div>
+        <div class="amount"><div class="big">${money(e.amount)}</div></div>
+        <div class="btns">${done
+          ? `<button class="btn btn-ghost btn-sm" data-action="check-undo" data-id="${e.id}">Deshacer</button>`
+          : `<button class="btn btn-success btn-sm" data-action="check-cashed" data-id="${e.id}">Marcar cobrado</button>`}
+          <button class="btn btn-ghost btn-sm" data-action="edit" data-id="${e.id}" title="Editar">✎</button></div>
+      </div>`;
+    };
+    const pend = list.filter((e) => !isPaid(e)), done = list.filter(isPaid);
+    $('#checksList').innerHTML = `
+      <div class="daylist-head">
+        <div>
+          <h2>Cheques</h2>
+          <div class="meta">No son un gasto: los cobra el cliente cuando decide. No suman al gasto general ni pasan como prioritarios.</div>
+        </div>
+        <button class="btn btn-sm" data-action="add-check">+ Cheque</button>
+      </div>
+      <div class="day-totals">
+        <span>Total: <b>${money(total)}</b></span>
+        <span>Cobrados: <b style="color:var(--paid)">${money(cobr)}</b></span>
+        <span>Pendientes de cobro: <b>${money(total - cobr)}</b></span>
+      </div>
+      ${list.length ? '' : '<div class="empty-state">No hay cheques cargados.</div>'}
+      ${pend.length ? `<div class="section-title">Pendientes de cobro (${pend.length})</div>` + pend.map(row).join('') : ''}
+      ${done.length ? `<div class="section-title">Cobrados (${done.length})</div>` + done.map(row).join('') : ''}`;
   }
 
   function emptyAppHtml() {
@@ -576,7 +650,7 @@
     const cats = allCategories();
     const t = todayDay() || 1;
     $('#categoryList').innerHTML = cats.map((c) => {
-      const items = state.expenses.filter((e) => e.category === c).sort((a, b) => (dueOf(a) ?? 99) - (dueOf(b) ?? 99));
+      const items = gastos().filter((e) => e.category === c).sort((a, b) => (dueOf(a) ?? 99) - (dueOf(b) ?? 99));
       const total = items.reduce((a, e) => a + e.amount, 0);
       const paid = items.reduce((a, e) => a + Math.min(paidTotal(e), e.amount), 0);
       const pct = total ? (paid / total) * 100 : 0;
@@ -613,7 +687,7 @@
   function renderAll() {
     const q = ui.search.trim().toLowerCase();
     const cats = allCategories();
-    let list = state.expenses.filter((e) => (!q || e.name.toLowerCase().includes(q) || (e.note || '').toLowerCase().includes(q)) && (!ui.catFilter || e.category === ui.catFilter));
+    let list = gastos().filter((e) => (!q || e.name.toLowerCase().includes(q) || (e.note || '').toLowerCase().includes(q)) && (!ui.catFilter || e.category === ui.catFilter));
     list = list.slice().sort((a, b) => (dueOf(a) ?? 99) - (dueOf(b) ?? 99) || a.category.localeCompare(b.category));
     const tot = list.reduce((a, e) => a + e.amount, 0);
     const pd = list.reduce((a, e) => a + Math.min(paidTotal(e), e.amount), 0);
@@ -660,11 +734,11 @@
 
   function openExpenseModal(id, preset) {
     const e = id ? state.expenses.find((x) => x.id === id) : null;
-    const v = e || Object.assign({ name: '', category: allCategories()[0] || EXTRA_CAT, amount: '', dueDay: ui.day, note: '' }, preset || {});
-    const cats = allCategories();
+    const v = e || Object.assign({ name: '', category: allCategories()[0] || EXTRA_CAT, amount: '', dueDay: ui.day, note: '', autoDebit: false }, preset || {});
+    const cats = allCategories(true);
     const history = e && e.payments.length ? `<div class="history"><b>Pagos registrados</b>${paymentRows(e)}</div>` : '';
     openModal(`
-      <h2>${e ? 'Editar gasto' : (v.category === EXTRA_CAT ? 'Nuevo imprevisto' : 'Nuevo gasto')}</h2>
+      <h2>${e ? (isCheck(e) ? 'Editar cheque' : 'Editar gasto') : (v.category === EXTRA_CAT ? 'Nuevo imprevisto' : isCheck(v) ? 'Nuevo cheque' : 'Nuevo gasto')}</h2>
       <form data-form="expense" data-id="${e ? e.id : ''}">
         <div class="form-grid">
           <div class="field full"><label>Concepto</label><input name="name" value="${esc(v.name)}" required></div>
@@ -675,6 +749,7 @@
           <div class="field"><label>Monto</label><input name="amount" inputmode="decimal" data-money autocomplete="off" value="${amountInput(v.amount)}" required></div>
           <div class="field"><label>Día de vencimiento</label><select name="dueDay">${dayOptions(v.dueDay, true)}</select></div>
           <div class="field"><label>Nota (opcional)</label><input name="note" value="${esc(v.note || '')}"></div>
+          <label class="check full"><input type="checkbox" name="autoDebit" ${v.autoDebit ? 'checked' : ''}> Débito automático: se paga solo el día de vencimiento y no pasa a los días siguientes</label>
         </div>
         ${e && e.amount !== e.originalAmount && e.originalAmount != null ? `<div class="hint">Monto original importado: ${money(e.originalAmount)}</div>` : ''}
         ${history}
@@ -689,7 +764,7 @@
 
   function paymentRows(e) {
     return e.payments.slice().sort((a, b) => a.day - b.day).map((p) => `<div class="row">
-      <span>Día ${p.day} · <b>${money(p.amount)}</b>${p.by ? ` · <span class="hint">por ${esc(p.by)}</span>` : ''}</span>
+      <span>Día ${p.day} · <b>${money(p.amount)}</b>${p.auto ? ' · <span class="hint">débito automático</span>' : ''}${p.by ? ` · <span class="hint">por ${esc(p.by)}</span>` : ''}</span>
       <button type="button" class="link" style="color:var(--critical)" data-action="del-payment" data-id="${e.id}" data-pid="${p.id}">Deshacer</button>
     </div>`).join('');
   }
@@ -699,7 +774,7 @@
     if (!e) return;
     const rest = remaining(e);
     openModal(`
-      <h2>${esc(e.name)} <span class="badge b-cat" style="vertical-align:middle">${esc(e.category)}</span></h2>
+      <h2>${esc(e.category)}<div class="hint" style="font-size:15px;font-weight:600;color:var(--text)">${esc(e.name)}</div></h2>
       <div class="pay-summary">
         <div><span>Monto</span><b>${money(e.amount)}</b></div>
         <div><span>Pagado</span><b style="color:var(--paid)">${money(paidTotal(e))}</b></div>
@@ -873,7 +948,7 @@
     const month = parseInt($('#impMonth').value, 10), year = parseInt($('#impYear').value, 10) || state.year;
     const newOnes = p.items.map((it) => ({ id: uid(), name: it.name, category: it.category, amount: it.amount, originalAmount: it.amount, dueDay: it.dueDay, note: it.note, payments: [], extra: false }));
     const cats = p.blocks.map((b) => b.category);
-    const importedSum = round2(newOnes.reduce((a, e) => a + e.amount, 0));
+    const importedSum = round2(newOnes.filter((e) => !isCheck(e)).reduce((a, e) => a + e.amount, 0));
     if (replace) {
       state = { version: 1, year, month, categories: cats, expenses: newOnes, importedTotal: importedSum, importedFile: p.fileName };
     } else {
@@ -882,6 +957,7 @@
       state.expenses = state.expenses.concat(newOnes);
       state.importedTotal = round2((state.importedTotal || 0) + importedSum);
     }
+    maintain();
     save();
     closeModal();
     ui.day = defaultDay();
@@ -955,6 +1031,21 @@
       case 'next-day': ui.day = Math.min(daysInMonth(), ui.day + 1); render(); break;
       case 'add-expense': openExpenseModal(null); break;
       case 'add-extra': openExpenseModal(null, { category: EXTRA_CAT }); break;
+      case 'add-check': openExpenseModal(null, { category: 'Cheques', dueDay: todayDay() || 1 }); break;
+      case 'check-cashed': {
+        const e = state.expenses.find((x) => x.id === id);
+        if (!e || isPaid(e)) break;
+        e.payments.push({ id: uid(), day: todayDay() || 1, amount: remaining(e) });
+        save(); render(); toast('Cheque marcado como cobrado ✓');
+        break;
+      }
+      case 'check-undo': {
+        const e = state.expenses.find((x) => x.id === id);
+        if (!e || !(await ask(`¿Volver a poner “${e.name}” como pendiente de cobro?`))) break;
+        e.payments = [];
+        save(); render();
+        break;
+      }
       case 'edit': openExpenseModal(id); break;
       case 'pay': openPayModal(id); break;
       case 'close': closeModal(); break;
@@ -1000,8 +1091,8 @@
         state.expenses = state.expenses.filter((e) => e.category !== EXTRA_CAT).map((e) => Object.assign(e, { payments: [] }));
         state.month = (state.month + 1) % 12;
         if (state.month === 0) state.year++;
-        state.importedTotal = round2(state.expenses.reduce((a, e) => a + e.amount, 0));
-        save(); ui.day = defaultDay(); closeModal(); render(); toast('Nuevo mes iniciado');
+        state.importedTotal = round2(gastos().reduce((a, e) => a + e.amount, 0));
+        maintain(); save(); ui.day = defaultDay(); closeModal(); render(); toast('Nuevo mes iniciado');
         break;
       }
       case 'export-json': await download(`cashflow-${state.year}-${String(state.month + 1).padStart(2, '0')}.json`, JSON.stringify(state, null, 2)); break;
@@ -1029,6 +1120,7 @@
         amount: round2(amount),
         dueDay: fd.get('dueDay') ? parseInt(fd.get('dueDay'), 10) : null,
         note: String(fd.get('note') || '').trim(),
+        autoDebit: fd.get('autoDebit') === 'on',
       };
       if (f.dataset.id) {
         Object.assign(state.expenses.find((x) => x.id === f.dataset.id), data);
@@ -1036,7 +1128,7 @@
         state.expenses.push(Object.assign({ id: uid(), payments: [], extra: data.category === EXTRA_CAT, originalAmount: data.amount }, data));
       }
       if (data.category !== EXTRA_CAT && !state.categories.includes(data.category)) state.categories.push(data.category);
-      save(); closeModal(); render(); toast('Guardado');
+      maintain(); save(); closeModal(); render(); toast('Guardado');
     }
     if (f.dataset.form === 'quick-extra') {
       const fd = new FormData(f);
