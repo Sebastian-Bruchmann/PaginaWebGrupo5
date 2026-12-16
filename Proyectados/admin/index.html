@@ -200,7 +200,7 @@ input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opaci
         (ea === "bad" || eo === "bad") ? '<span class="chip bad">Por debajo del ritmo</span>' :
         (c.acc.objetivo && c.acc.vendido >= c.acc.objetivo && (!c.op.objetivo || c.op.vendido >= c.op.objetivo)) ? '<span class="chip ok">¡Cumplido!</span>' :
         '<span class="chip ok">Va al día</span>';
-      return '<article class="glass card"><div class="card-head"><div><h3>' + esc(r.v.nombre) + '</h3><small>Última carga: ' + hace(r.v.actualizado) + '</small></div>' + chip + '</div>' +
+      return '<article class="glass card"><div class="card-head"><div><h3>' + esc(r.v.nombre) + '</h3><small>' + (r.v.recuperado ? 'Recuperado: datos del ' + hace(r.v.actualizado) + ' · se pone al día cuando abra la página' : 'Última carga: ' + hace(r.v.actualizado)) + '</small></div>' + chip + '</div>' +
         bloque("Acc", c.acc, c, money) + bloque("Op", c.op, c, ops) +
         '<div style="text-align:right"><button class="btn sm danger" type="button" data-borrar="' + esc(r.v.id) + '" data-nombre="' + esc(r.v.nombre) + '">Borrar</button></div></article>';
     }).join("");

@@ -1,6 +1,6 @@
 // Panel del encargado: con usuario y contraseña (variables ADMIN_USER y ADMIN_PASS
 // del proyecto en Vercel) devuelve los registros de todos los vendedores.
-import { ID_OK, HASH, cuerpo, redis, parse, igualSeguro } from "./_comun.js";
+import { ID_OK, HASH, cuerpo, redis, parse, igualSeguro, limpiarMeses } from "./_comun.js";
 
 const espera = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -19,6 +19,24 @@ export default async function handler(req, res) {
       if (!ID_OK.test(id)) return res.status(400).json({ error: "datos" });
       await redis("HDEL", HASH, id);
       return res.status(200).json({ ok: true });
+    }
+
+    // Cargar registros recuperados: solo los ids que todavía no existen (no pisa nada).
+    if (b.accion === "importar") {
+      const lista = Array.isArray(b.registros) ? b.registros.slice(0, 200) : [];
+      let cargados = 0;
+      for (const r of lista) {
+        if (!r || !ID_OK.test(String(r.id || ""))) continue;
+        const reg = {
+          id: r.id,
+          nombre: String(r.nombre || "").trim().slice(0, 60) || "Sin nombre",
+          meses: limpiarMeses(r.meses),
+          creado: String(r.creado || ""), actualizado: String(r.actualizado || ""),
+          recuperado: true
+        };
+        cargados += await redis("HSETNX", HASH, reg.id, JSON.stringify(reg));
+      }
+      return res.status(200).json({ ok: true, cargados });
     }
 
     const plano = (await redis("HGETALL", HASH)) || [];

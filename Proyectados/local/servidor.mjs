@@ -42,6 +42,7 @@ function redis([cmd, key, ...args]) {
   switch (String(cmd).toUpperCase()) {
     case "HGET": return h[args[0]] ?? null;
     case "HSET": { let n = 0; for (let i = 0; i < args.length; i += 2) { if (!(args[i] in h)) n++; h[args[i]] = String(args[i + 1]); } grabar(); return n; }
+    case "HSETNX": { if (args[0] in h) return 0; h[args[0]] = String(args[1]); grabar(); return 1; }
     case "HDEL": { let n = 0; for (const f of args) if (f in h) { delete h[f]; n++; } grabar(); return n; }
     case "HGETALL": return Object.entries(h).flat();
     default: throw new Error("comando no imitado: " + cmd);

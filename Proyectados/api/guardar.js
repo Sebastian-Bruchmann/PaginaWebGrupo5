@@ -12,7 +12,8 @@ export default async function handler(req, res) {
   }
   try {
     const previo = parse(await redis("HGET", HASH, id));
-    if (previo && previo.tokenHash !== sha(token)) return res.status(403).json({ error: "clave" });
+    // Un registro recuperado (sin clave) lo reclama el celular que tiene su id.
+    if (previo && previo.tokenHash && previo.tokenHash !== sha(token)) return res.status(403).json({ error: "clave" });
 
     if (b.borrar) {
       if (previo) await redis("HDEL", HASH, id);
