@@ -1,11 +1,11 @@
-// Funciones compartidas por las rutas /api. Los datos van a un Blob privado de Vercel:
-// un archivo por vendedor en vendedores/<id>.json.
-import { get } from "@vercel/blob";
+// Funciones compartidas por las rutas /api. Los datos van a Upstash Redis (se conecta
+// desde Vercel → Storage). Todos los vendedores viven en un solo hash: campo = id del
+// vendedor, valor = su registro en JSON. Guardar cuesta 2 comandos y el panel, 1.
 import crypto from "node:crypto";
 
 export const ID_OK = /^v[a-z0-9]{4,24}$/;
+export const HASH = "proyectados:vendedores";
 export const sha = (s) => crypto.createHash("sha256").update(String(s)).digest("hex");
-export const ruta = (id) => `vendedores/${id}.json`;
 
 export function cuerpo(req) {
   if (!req.body) return {};
@@ -13,13 +13,22 @@ export function cuerpo(req) {
   return req.body;
 }
 
-export async function leer(pathOrUrl) {
-  let r;
-  try { r = await get(pathOrUrl, { access: "private", useCache: false }); }
-  catch (e) { if (/not.?found|404/i.test(String(e && e.message))) return null; throw e; }
-  if (!r || !r.stream) return null;
-  return JSON.parse(await new Response(r.stream).text());
+// Un comando de Redis por la API REST de Upstash, p. ej. redis("HGET", HASH, id).
+export async function redis(...cmd) {
+  const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
+  const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
+  if (!url || !token) throw new Error("Falta conectar Upstash Redis al proyecto");
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { Authorization: "Bearer " + token, "Content-Type": "application/json" },
+    body: JSON.stringify(cmd)
+  });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || j.error) throw new Error("Redis " + r.status + ": " + (j.error || "sin respuesta"));
+  return j.result;
 }
+
+export function parse(s) { try { return JSON.parse(s); } catch { return null; } }
 
 // Solo números de cada mes: objetivo/vendido (Acc, en pesos) y objOp/vendOp (operaciones).
 export function limpiarMeses(m) {

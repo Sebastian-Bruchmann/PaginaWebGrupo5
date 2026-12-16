@@ -1,7 +1,6 @@
 // El vendedor guarda (o borra) SU registro. Cada celular tiene un id y una clave
 // secreta propios; sin la clave no se puede pisar el registro de otro.
-import { put, del } from "@vercel/blob";
-import { ID_OK, sha, ruta, cuerpo, leer, limpiarMeses } from "./_comun.js";
+import { ID_OK, HASH, sha, cuerpo, redis, parse, limpiarMeses } from "./_comun.js";
 
 export default async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
@@ -12,11 +11,11 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "datos" });
   }
   try {
-    const previo = await leer(ruta(id));
+    const previo = parse(await redis("HGET", HASH, id));
     if (previo && previo.tokenHash !== sha(token)) return res.status(403).json({ error: "clave" });
 
     if (b.borrar) {
-      if (previo) await del(ruta(id));
+      if (previo) await redis("HDEL", HASH, id);
       return res.status(200).json({ ok: true });
     }
 
@@ -29,10 +28,7 @@ export default async function handler(req, res) {
       creado: (previo && previo.creado) || ahora,
       actualizado: ahora
     };
-    await put(ruta(id), JSON.stringify(reg), {
-      access: "private", addRandomSuffix: false, allowOverwrite: true,
-      contentType: "application/json", cacheControlMaxAge: 60
-    });
+    await redis("HSET", HASH, id, JSON.stringify(reg));
     return res.status(200).json({ ok: true, actualizado: ahora });
   } catch (e) {
     console.error(e);

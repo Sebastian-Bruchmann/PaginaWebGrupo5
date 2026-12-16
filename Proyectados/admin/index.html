@@ -259,8 +259,9 @@ input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opaci
   $("btn-act").onclick = function () { cargar(); };
   $("btn-salir").onclick = function () { salir(); };
   $("mes").onchange = function () { if (this.value) { mes = this.value; render(); } };
-  setInterval(function () { if (cred && !$("main").hidden) cargar(); }, 60000);
+  setInterval(function () { if (cred && !$("main").hidden && document.visibilityState === "visible") cargar(); }, 120000);
 
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && cred && !$("main").hidden) cargar(); });
   if (cred) entrar();
 })();
 </script>

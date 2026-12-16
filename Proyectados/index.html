@@ -223,23 +223,26 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
   }
   var envioT = null, pendiente = false;
   function estadoSync(t, cls) { var e = $("sync"); if (e) { e.textContent = t; e.className = "sync " + (cls || ""); } }
+  // Solo se envía si cambió algo desde el último envío que llegó bien (así se gasta poco).
   function enviar() {
     clearTimeout(envioT); envioT = null;
     var v = vendedor();
     if (!v || !pendiente) return;
     pendiente = false;
+    var datos = JSON.stringify({ id: state.actual, nombre: v.nombre, meses: v.meses });
+    if (datos === state.enviado) { estadoSync("✓ Guardado", "ok"); return; }
     estadoSync("Guardando…", "busy");
     fetch("/api/guardar", {
       method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: state.actual, token: clave(), nombre: v.nombre, meses: v.meses })
     }).then(function (r) {
-      if (r.ok) estadoSync("✓ Guardado", "ok");
+      if (r.ok) { state.enviado = datos; guardarLocal(); estadoSync("✓ Guardado", "ok"); }
       else { pendiente = true; estadoSync("No se pudo guardar en el servidor. Queda en este celular.", "err"); }
     }).catch(function () {
       pendiente = true; estadoSync("Sin conexión: queda en este celular y se envía cuando vuelva.", "err");
     });
   }
-  function save() { guardarLocal(); pendiente = true; clearTimeout(envioT); envioT = setTimeout(enviar, 800); }
+  function save() { guardarLocal(); pendiente = true; clearTimeout(envioT); envioT = setTimeout(enviar, 2500); }
   window.addEventListener("online", function () { if (pendiente) enviar(); });
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && pendiente) enviar(); });
   window.addEventListener("pagehide", function () { if (pendiente) enviar(); });
@@ -472,7 +475,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       fetch("/api/guardar", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id: state.actual, token: state.token, borrar: true }) }).catch(function () {});
     }
-    state.vendedores = {}; state.actual = null; pendiente = false;
+    state.vendedores = {}; state.actual = null; state.enviado = null; pendiente = false;
     save(); closeDlg(); render();
   };
 
