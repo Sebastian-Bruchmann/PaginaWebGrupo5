@@ -3,7 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Proyectados · Vendedores</title>
+<title>Proyectados</title>
+<link rel="icon" type="image/png" href="/geo-logo.png">
+<link rel="apple-touch-icon" href="/geo-logo.png">
 <meta name="description" content="Cada vendedor carga su objetivo y lo que lleva vendido: ve el % cumplido y cuánto tiene que vender por día y por turno.">
 <meta name="theme-color" content="#030c1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,8 +40,7 @@ button, input, select { font: inherit; color: inherit; }
 /* Encabezado */
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; padding: 14px 18px; border-radius: 28px; }
 .brand { display: flex; align-items: center; gap: 14px; }
-.logo { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 900; font-size: 22px;
-  background: linear-gradient(135deg, #f97316, #ea580c); border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 34px -6px rgba(249,115,22,.6); }
+.logo { width: 52px; height: 52px; border-radius: 50%; flex: none; display: block; box-shadow: 0 0 34px -6px rgba(56,160,248,.55); }
 .brand h1 { font-size: 26px; font-weight: 800; line-height: 1.05; }
 .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .privado { font-size: 13px; color: var(--muted); max-width: 320px; }
@@ -171,7 +172,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
 <div class="wrap">
   <header class="glass top">
     <div class="brand">
-      <div class="logo" aria-hidden="true">%</div>
+      <img class="logo" src="/geo-logo.png" alt="GEO" width="52" height="52">
       <div>
         <p class="eyebrow">Objetivos de venta</p>
         <h1>Proyectados</h1>
@@ -199,6 +200,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="calc.js"></script>
+<script src="/titulo.js"></script>
 <script>
 (function () {
   "use strict";

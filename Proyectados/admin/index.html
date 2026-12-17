@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Panel del encargado · Proyectados</title>
+<title>Proyectados</title>
+<link rel="icon" type="image/png" href="/geo-logo.png">
+<link rel="apple-touch-icon" href="/geo-logo.png">
 <meta name="theme-color" content="#030c1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,7 +35,7 @@ button, input { font: inherit; color: inherit; }
 .panel { padding: 22px 24px; display: flex; flex-direction: column; gap: 14px; }
 .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 14px 18px; border-radius: 28px; }
 .brand { display: flex; align-items: center; gap: 14px; }
-.logo { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 900; font-size: 22px; background: linear-gradient(135deg, #f97316, #ea580c); border: 2px solid rgba(255,255,255,.8); box-shadow: 0 0 34px -6px rgba(249,115,22,.6); }
+.logo { width: 52px; height: 52px; border-radius: 50%; flex: none; display: block; box-shadow: 0 0 34px -6px rgba(56,160,248,.55); }
 .brand h1 { font-size: 24px; font-weight: 800; line-height: 1.1; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .btn { height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(150deg, rgba(255,255,255,.1), rgba(255,255,255,.025)); font-weight: 600; font-size: 14px; cursor: pointer; white-space: nowrap; color: #fff; }
@@ -93,7 +95,7 @@ input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opaci
 <div class="wrap">
   <header class="glass top">
     <div class="brand">
-      <div class="logo" aria-hidden="true">%</div>
+      <img class="logo" src="/geo-logo.png" alt="GEO" width="52" height="52">
       <div><p class="eyebrow">Proyectados · Admin</p><h1>Panel del encargado</h1></div>
     </div>
     <div class="controls" id="controls" hidden>
@@ -115,6 +117,7 @@ input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opaci
 </div>
 
 <script src="/calc.js"></script>
+<script src="/titulo.js"></script>
 <script>
 (function () {
   "use strict";
