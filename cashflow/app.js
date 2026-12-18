@@ -30,7 +30,7 @@
   }
   function save() {
     const ok = saveLocal();
-    if (server.on) { server.dirty = true; flushServer(); }
+    if (server.on) { markPending(); server.dirty = true; flushServer(); }
     else if (cloud.ref) { cloud.dirty = true; flushCloud(); }
     else if (!ok && !cloud.warned) { cloud.warned = true; toast('No se pudo guardar en este navegador: los cambios se pierden al cerrar.'); }
   }
@@ -87,6 +87,11 @@
 
   // ---------- Modo compartido (Vercel: /api con usuario y contraseña) ----------
   const TOKEN_KEY = 'cashflow-token';
+  // Cambios hechos acá que el servidor todavía no confirmó (sobreviven a recargar la página).
+  const PENDING_KEY = 'cashflow-pendiente';
+  function markPending() { try { if (localStorage.getItem(PENDING_KEY) == null) localStorage.setItem(PENDING_KEY, JSON.stringify(server.base)); } catch (e) { /* nada */ } }
+  function clearPending() { try { localStorage.removeItem(PENDING_KEY); } catch (e) { /* nada */ } }
+  function readPending() { try { const v = localStorage.getItem(PENDING_KEY); return v == null ? undefined : JSON.parse(v); } catch (e) { return undefined; } }
   const server = { on: false, token: null, etag: null, base: null, writing: false, dirty: false, retryT: null };
   try { server.token = localStorage.getItem(TOKEN_KEY); } catch (e) { /* sin almacenamiento */ }
 
@@ -128,6 +133,17 @@
     if (r.status === 401) { server.token = null; showLogin('Tu sesión venció. Ingresá de nuevo.'); return; }
     if (r.status !== 200 || !r.data) { setSync('error'); return; }
     if (server.writing || server.dirty) return;
+    const pending = first ? readPending() : undefined;
+    if (pending !== undefined) {
+      // Había cambios sin guardar de antes de recargar: los combino con lo del servidor y los subo.
+      const mine = diffState(pending, state);
+      state = applyDiff(r.data.state, mine);
+      server.base = r.data.state ? clone(r.data.state) : null;
+      server.etag = r.data.state ? r.data.etag : null;
+      saveLocal(); ui.day = defaultDay(); render();
+      maintain(); server.dirty = true; flushServer();
+      return;
+    }
     if (r.data.state) {
       if (first || r.data.etag !== server.etag) adoptRemote(r.data.state, r.data.etag, first);
     } else {
@@ -174,6 +190,13 @@
       }
     }
     server.writing = false;
+    if (server.dirty) {
+      // No se pudo confirmar: no digo "guardado" y sigo intentando.
+      setSync('error', 'reintentando…');
+      server.retryT = setTimeout(flushServer, 5000);
+      return;
+    }
+    clearPending();
     setSync('cloud');
   }
 
@@ -198,7 +221,7 @@
   }
 
   function logout() {
-    try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(STORAGE_KEY); } catch (e) { /* nada */ }
+    try { localStorage.removeItem(TOKEN_KEY); localStorage.removeItem(STORAGE_KEY); localStorage.removeItem(PENDING_KEY); } catch (e) { /* nada */ }
     server.token = null; server.etag = null; server.base = null;
     state = emptyState();
     closeModal();

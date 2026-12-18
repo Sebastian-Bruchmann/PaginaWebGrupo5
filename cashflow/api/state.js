@@ -6,12 +6,14 @@ import { readToken, json } from './_auth.js';
 
 const PATH = 'cashflow/estado.json';
 const MAX_BYTES = 2 * 1024 * 1024;
+// get() devuelve ETags débiles (W/"...") pero If-Match exige uno fuerte: sin esto todo guardado daba conflicto.
+const strong = (t) => (t ? String(t).replace(/^W\//, '') : t);
 
 async function readState() {
   const r = await get(PATH, { access: 'private', useCache: false });
   if (!r || r.statusCode !== 200 || !r.stream) return { state: null, etag: null };
   const text = await new Response(r.stream).text();
-  return { state: JSON.parse(text), etag: r.blob.etag };
+  return { state: JSON.parse(text), etag: strong(r.blob.etag) };
 }
 
 export async function GET(request) {
@@ -33,7 +35,7 @@ export async function PUT(request) {
   if (text.length > MAX_BYTES) return json({ error: 'Datos demasiado grandes' }, 413);
 
   const opts = { access: 'private', contentType: 'application/json', addRandomSuffix: false };
-  if (body.etag) opts.ifMatch = body.etag;
+  if (body.etag) opts.ifMatch = strong(body.etag);
   else opts.allowOverwrite = false; // primera vez: solo crear
 
   let result;
@@ -53,5 +55,5 @@ export async function PUT(request) {
     await put(`cashflow/copias/${day}.json`, text, { access: 'private', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true });
   } catch { /* ignorar */ }
 
-  return json({ etag: result.etag });
+  return json({ etag: strong(result.etag) });
 }
