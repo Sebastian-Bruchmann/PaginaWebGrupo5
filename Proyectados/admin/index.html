@@ -164,7 +164,7 @@ input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opaci
     return x.avance >= esperado ? "ok" : "bad";
   }
   function barra(x, esperado) {
-    var cls = x.objetivo && x.vendido >= x.objetivo ? "ok" : (x.avance < esperado ? "bad" : "");
+    var cls = x.objetivo && x.avance >= 0.81 ? "ok" : (x.avance < esperado ? "bad" : "");
     return '<div class="track"><div class="fill ' + cls + '" style="width:' + Math.min(100, x.avance * 100) + '%"></div><div class="mark" style="left:' + Math.min(100, esperado * 100) + '%"></div></div>';
   }
   function bloque(nombre, x, c, f) {
@@ -194,7 +194,8 @@ input[type="month"]::-webkit-calendar-picker-indicator { filter: invert(1) opaci
     var tot = { objetivo: 0, vendido: 0, objOp: 0, vendOp: 0 };
     conDatos.forEach(function (r) { tot.objetivo += r.m.objetivo || 0; tot.vendido += r.m.vendido || 0; tot.objOp += r.m.objOp || 0; tot.vendOp += r.m.vendOp || 0; });
     var ct = calcular(mes, tot, now);
-    filas.sort(function (a, b) { return (b.c.acc.avance - a.c.acc.avance) || (b.c.op.avance - a.c.op.avance) || a.v.nombre.localeCompare(b.v.nombre); });
+    function prom(r) { return ((r.c.acc.objetivo ? r.c.acc.avance : 0) + (r.c.op.objetivo ? r.c.op.avance : 0)) / 2; }
+    filas.sort(function (a, b) { return (prom(b) - prom(a)) || a.v.nombre.localeCompare(b.v.nombre); });
     var ferMes = FERIADOS.filter(function (f) { return f.slice(0, 7) === mes; });
 
     var cards = filas.map(function (r) {

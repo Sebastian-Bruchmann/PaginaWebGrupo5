@@ -306,7 +306,7 @@ td.t-done { color: var(--muted); text-decoration: line-through; }
       return '<span class="chip bad">Por debajo del ritmo</span>';
     }
     function meterDe(x, titulo, f) {
-      var cls = x.objetivo && x.vendido >= x.objetivo ? "ok" : (x.avance < c.esperado ? "bad" : "");
+      var cls = x.objetivo && x.avance >= 0.81 ? "ok" : (x.avance < c.esperado ? "bad" : "");
       return '<div class="glass meter">' +
         '<div class="meter-top"><h3>' + titulo + '</h3>' + chipDe(x) + '</div>' +
         '<p class="meter-big">' + (x.objetivo ? pct(x.avance * 100) : "—") + '</p>' +
