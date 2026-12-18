@@ -192,6 +192,7 @@
     try { localStorage.setItem(TOKEN_KEY, server.token); } catch (e) { /* sin almacenamiento */ }
     form.reset();
     $('#login').classList.add('hidden');
+    lastViewKey = null; render();
     if (server.dirty) { await pullServer(false); flushServer(); } else await pullServer(true);
     toast('Bienvenido');
   }
@@ -428,7 +429,12 @@
   }
 
   // ---------- Render ----------
+  let lastViewKey = null;
   function render() {
+    // Anima solo al cambiar de pestaña, de día o al llegar los datos; no en cada guardado.
+    const viewKey = ui.tab + '|' + ui.day + '|' + (state.expenses.length > 0);
+    document.body.classList.toggle('anim', viewKey !== lastViewKey);
+    lastViewKey = viewKey;
     $('#monthLabel').textContent = MONTHS[state.month] + ' ' + state.year;
     renderSummary();
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === ui.tab));
@@ -1183,4 +1189,5 @@
 
   render();
   initCloud();
+  setTimeout(() => document.body.classList.add('anim-ready'), 1500);
 })();
