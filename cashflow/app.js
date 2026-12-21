@@ -501,15 +501,17 @@
     $('#monthLabel').textContent = MONTHS[state.month] + ' ' + state.year;
     renderSummary();
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === ui.tab));
-    ['day', 'categories', 'nodate', 'checks', 'all'].forEach((v) => $('#view-' + v).classList.toggle('hidden', ui.tab !== v));
+    ['day', 'categories', 'nodate', 'checks', 'reserves', 'all'].forEach((v) => $('#view-' + v).classList.toggle('hidden', ui.tab !== v));
     const nd = gastos().filter((e) => e.dueDay == null && !isPaid(e)).length;
     const ch = cheques().filter((e) => !isPaid(e)).length;
     $('#tabNodate').textContent = nd ? ` (${nd})` : '';
     $('#tabChecks').textContent = ch ? ` (${ch})` : '';
+    $('#tabReserves').textContent = reserveList().length ? ` (${shortMoney(reservedTotal())})` : '';
     if (ui.tab === 'day') { renderCalendar(); renderDayList(); }
     if (ui.tab === 'categories') renderCategories();
     if (ui.tab === 'nodate') renderNoDate();
     if (ui.tab === 'checks') renderChecks();
+    if (ui.tab === 'reserves') renderReserves();
     if (ui.tab === 'all') renderAll();
   }
 
@@ -714,6 +716,56 @@
       ${list.length ? '' : '<div class="empty-state">No hay cheques cargados.</div>'}
       ${pend.length ? `<div class="section-title">Pendientes de cobro (${pend.length})</div>` + pend.map(row).join('') : ''}
       ${done.length ? `<div class="section-title">Cobrados (${done.length})</div>` + done.map(row).join('') : ''}`;
+  }
+
+  function renderReserves() {
+    const list = reserveList();
+    const withRes = gastos().filter((e) => reservedFor(e) > 0).sort((a, b) => (dueOf(a) ?? 99) - (dueOf(b) ?? 99));
+    const missing = round2(withRes.reduce((a, e) => a + toCover(e), 0));
+    const loose = ra().loose;
+    const expRow = (e) => {
+      const r = reservedFor(e), falta = toCover(e), pct = e.amount ? Math.min(100, (r / e.amount) * 100) : 0;
+      const done = isPaid(e);
+      return `<div class="item st-reserve ${done ? 'st-paid' : ''}">
+        <div>
+          <div class="name">${done ? '✓ ' : ''}${esc(e.category)}</div>
+          <div class="info"><span class="local">${esc(e.name)}</span><span>${dueOf(e) == null ? 'Sin fecha' : 'Vence el ' + dueOf(e)}</span>${done ? '<span class="badge b-paid">✓ Pagado</span>' : (falta > 0 ? `<span class="badge b-reserve">Falta ${money(falta)}</span>` : '<span class="badge b-reserve">Completo</span>')}</div>
+          <div class="res-bar"><span style="width:${pct.toFixed(1)}%"></span></div>
+        </div>
+        <div class="amount"><div class="big" style="color:var(--reserve)">${money(r)}</div><div class="small">reservado de ${money(e.amount)}</div></div>
+        <div class="btns"><button class="btn btn-reserve btn-sm" data-action="reserve" data-id="${e.id}">+ Reservar</button></div>
+      </div>`;
+    };
+    const days = [...new Set(list.map((r) => r.day))].sort((a, b) => b - a);
+    const label = (r) => {
+      const e = r.expenseId ? state.expenses.find((x) => x.id === r.expenseId) : null;
+      return `<b>${esc(r.category)}</b>${e ? ' · ' + esc(e.name) : ''}${r.note ? ` · <span class="hint">${esc(r.note)}</span>` : ''}`;
+    };
+    const dayBlock = (d) => {
+      const rs = list.filter((r) => r.day === d);
+      const tot = round2(rs.reduce((a, r) => a + r.amount, 0));
+      return `<div class="section-title">${cap(dateLabel(d))} · ${money(tot)}</div>` + rs.map((r) => `<div class="res-day">
+        <span>${label(r)}</span>
+        <span style="white-space:nowrap"><b style="color:var(--reserve)">${money(r.amount)}</b> <button class="link" style="color:var(--critical);margin-left:8px" data-action="del-reserve" data-rid="${r.id}">Deshacer</button></span>
+      </div>`).join('');
+    };
+    $('#reservesList').innerHTML = `
+      <div class="daylist-head">
+        <div>
+          <h2>Reservas</h2>
+          <div class="meta">Lo que se va guardando cada día para pagar los gastos. Se descuenta del monto del calendario en el día de vencimiento.</div>
+        </div>
+        <button class="btn btn-reserve" data-action="reserve">+ Reserva</button>
+      </div>
+      <div class="day-totals">
+        <span>Total reservado: <b style="color:var(--reserve)">${money(reservedTotal())}</b></span>
+        <span>Cargas: <b>${list.length}</b></span>
+        <span>Falta juntar (de lo reservado): <b>${money(missing)}</b></span>
+        ${loose > 0 ? `<span>Sobrante: <b>${money(loose)}</b></span>` : ''}
+      </div>
+      ${list.length ? '' : '<div class="empty-state">Todavía no hay reservas. Tocá “+ Reserva” para cargar lo que vas guardando.</div>'}
+      ${withRes.length ? `<div class="section-title">Por gasto (${withRes.length})</div>` + withRes.map(expRow).join('') : ''}
+      ${days.length ? '<div class="section-title" style="margin-top:22px;font-size:13px">Cargas día por día</div>' + days.map(dayBlock).join('') : ''}`;
   }
 
   function emptyAppHtml() {
@@ -1172,7 +1224,8 @@
       case 'del-reserve': {
         if (!(await ask('¿Deshacer esta reserva?'))) break;
         state.reserves = reserveList().filter((r) => r.id !== el.dataset.rid);
-        save(); render(); openReserveModal();
+        save(); render();
+        if (!$('#modal').classList.contains('hidden')) openReserveModal();
         break;
       }
       case 'edit': openExpenseModal(id); break;

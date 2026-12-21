@@ -17,6 +17,10 @@
     .b-reserve { background: #ccfbf1; color: #115e59; }
     .stat.reserve .value { color: var(--reserve); }
     .summary .stat:nth-child(5) { animation-delay: .24s; }
+    .item.st-reserve { border-left-color: var(--reserve); }
+    .res-bar { height: 6px; background: #e6e2d9; border-radius: 99px; overflow: hidden; margin-top: 6px; max-width: 320px; }
+    .res-bar span { display: block; height: 100%; background: var(--reserve); border-radius: 99px; }
+    .res-day { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px dashed var(--border); font-size: 14px; }
   </style>
 </head>
 <body>
@@ -44,6 +48,7 @@
     <button class="tab" data-tab="categories">Por categoría</button>
     <button class="tab" data-tab="nodate">Sin fecha<span id="tabNodate"></span></button>
     <button class="tab" data-tab="checks">Cheques<span id="tabChecks"></span></button>
+    <button class="tab" data-tab="reserves">Reservas<span id="tabReserves"></span></button>
     <button class="tab" data-tab="all">Todos los gastos</button>
   </nav>
 
@@ -75,6 +80,10 @@
 
     <section id="view-checks" class="view hidden">
       <div class="card" id="checksList"></div>
+    </section>
+
+    <section id="view-reserves" class="view hidden">
+      <div class="card" id="reservesList"></div>
     </section>
 
     <section id="view-all" class="view hidden">
