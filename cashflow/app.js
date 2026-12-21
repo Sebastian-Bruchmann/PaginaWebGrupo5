@@ -13,7 +13,7 @@
   // ---------- Estado ----------
   const now = new Date();
   let state = load() || emptyState();
-  let ui = { tab: 'day', day: null, search: '', catFilter: '', openCats: {} };
+  let ui = { tab: 'day', day: null, search: '', catFilter: '', openCats: {}, dayOpen: null };
   ui.day = defaultDay();
 
   function emptyState() {
@@ -495,7 +495,7 @@
   function render() {
     raCache = null;
     // Anima solo al cambiar de pestaña, de día o al llegar los datos; no en cada guardado.
-    const viewKey = ui.tab + '|' + ui.day + '|' + (state.expenses.length > 0);
+    const viewKey = ui.tab + '|' + ui.day + '|' + ui.dayOpen + '|' + (state.expenses.length > 0);
     document.body.classList.toggle('anim', viewKey !== lastViewKey);
     lastViewKey = viewKey;
     $('#monthLabel').textContent = MONTHS[state.month] + ' ' + state.year;
@@ -522,12 +522,6 @@
     const left = Math.max(0, round2(total - paid));
     const pct = total > 0 ? Math.min(100, (paid / total) * 100) : 0;
     const extras = round2(list.filter((e) => e.category === EXTRA_CAT).reduce((a, e) => a + e.amount, 0));
-    let late = 0, lateN = 0, crit = 0;
-    list.forEach((e) => {
-      const s = statusNow(e);
-      if (s === 'priority' || s === 'critical') { late += remaining(e); lateN++; }
-      if (s === 'critical') crit++;
-    });
     const origLine = `Monto original del mes: <b>${money(total)}</b> <span class="hint">(sin cheques)</span>`;
     $('#summary').innerHTML = `
       <div class="stat main">
@@ -535,26 +529,22 @@
         <div class="value">${money(left)}</div>
         <div class="sub">${origLine}</div>
         <div class="progress"><span style="width:${pct.toFixed(1)}%"></span></div>
+        <div class="pct-line">Pagado: <b>${fmtNum(pct, 1)}%</b> del mes · resta ${fmtNum(100 - pct, 1)}%</div>
       </div>
       <div class="stat paid">
         <div class="label">Pagado</div>
         <div class="value">${money(paid)}</div>
         <div class="sub">${fmtNum(pct, 1)}% del total</div>
       </div>
-      <div class="stat ${lateN ? 'alert' : ''}">
-        <div class="label">Atrasado a hoy</div>
-        <div class="value">${money(late)}</div>
-        <div class="sub">${lateN} gasto${lateN === 1 ? '' : 's'}${crit ? ` · <b style="color:var(--critical)">${crit} ultra prioritario${crit === 1 ? '' : 's'}</b>` : ''}</div>
-      </div>
-      <div class="stat reserve">
+      <div class="stat reserve clickable" data-action="reserve" role="button" tabindex="0">
         <div class="label">Reservado</div>
         <div class="value">${money(reservedTotal())}</div>
-        <div class="sub">${reserveList().length} carga${reserveList().length === 1 ? '' : 's'} · <button class="link" data-action="reserve">ver / agregar</button></div>
+        <div class="sub">${reserveList().length} carga${reserveList().length === 1 ? '' : 's'} · <span class="tap">+ Cargar reserva</span></div>
       </div>
-      <div class="stat">
+      <div class="stat clickable" data-action="add-extra" role="button" tabindex="0">
         <div class="label">Imprevistos</div>
         <div class="value">${money(extras)}</div>
-        <div class="sub">incluidos en el total</div>
+        <div class="sub">incluidos en el total · <span class="tap">+ Cargar imprevisto</span></div>
       </div>`;
   }
 
@@ -633,12 +623,13 @@
     groups.critical.sort((a, b) => b.s.overdue - a.s.overdue);
     groups.priority.sort((a, b) => b.s.overdue - a.s.overdue);
 
-    const toPay = round2(vis.reduce((a, x) => a + x.s.rest, 0));
     const paidToday = round2(gastos().reduce((a, e) => a + e.payments.filter((p) => p.day === d).reduce((b, p) => b + p.amount, 0), 0));
     const newToday = round2(gastos().filter((e) => dueOf(e) === d).reduce((a, e) => a + e.amount, 0));
     const carried = round2([...groups.critical, ...groups.priority].reduce((a, x) => a + x.s.rest, 0));
     const reservedToday = round2(reserveList().filter((r) => r.day === d).reduce((a, r) => a + r.amount, 0));
 
+    const open = ui.dayOpen;
+    const chip = (key, label, amount, n, color) => `<button type="button" class="chip ${open === key ? 'on' : ''} ${n ? '' : 'empty-chip'}" data-action="day-open" data-open="${key}">${label}: <b${color ? ` style="color:${color}"` : ''}>${money(amount)}</b>${n ? ` <span class="arr">(${n}) ${open === key ? '▲' : '▼'}</span>` : ''}</button>`;
     const section = (title, arr) => arr.length ? `<div class="section-title">${title} (${arr.length})</div>` + arr.map((x) => itemHtml(x.e, d)).join('') : '';
 
     const t = todayDay();
@@ -654,17 +645,15 @@
         </div>
       </div>
       <div class="day-totals">
-        <span>A pagar: <b>${money(toPay)}</b></span>
-        <span>Vencen hoy: <b>${money(newToday)}</b></span>
-        <span>Arrastrado: <b style="color:${carried ? '#a16207' : 'inherit'}">${money(carried)}</b></span>
-        <span>Pagado este día: <b style="color:var(--paid)">${money(paidToday)}</b></span>
+        ${chip('today', 'Vencen hoy', newToday, groups.today.length, '')}
+        ${chip('carried', 'Arrastrado', carried, groups.critical.length + groups.priority.length, carried ? '#a16207' : '')}
+        ${chip('paid', 'Pagado este día', paidToday, groups.paid.length, 'var(--paid)')}
         ${reservedToday ? `<span>Reservado este día: <b style="color:var(--reserve)">${money(reservedToday)}</b></span>` : ''}
       </div>
-      ${vis.length ? '' : '<div class="empty-state">No hay gastos para este día. 🎉</div>'}
-      ${section('🔴 Ultra prioritarios', groups.critical)}
-      ${section('🟡 Prioritarios (pasaron de días anteriores)', groups.priority)}
-      ${section('Vencen hoy', groups.today)}
-      ${section('✓ Pagados', groups.paid)}
+      ${vis.length ? (open ? '' : '<div class="hint" style="padding:4px 2px">Tocá “Vencen hoy”, “Arrastrado” o “Pagado este día” para ver los gastos.</div>') : '<div class="empty-state">No hay gastos para este día. 🎉</div>'}
+      ${open === 'carried' ? section('🔴 Ultra prioritarios', groups.critical) + section('🟡 Prioritarios (pasaron de días anteriores)', groups.priority) + (groups.critical.length + groups.priority.length ? '' : '<div class="empty-state">No hay gastos arrastrados.</div>') : ''}
+      ${open === 'today' ? section('Vencen hoy', groups.today) + (groups.today.length ? '' : '<div class="empty-state">No queda nada por pagar que venza este día.</div>') : ''}
+      ${open === 'paid' ? section('✓ Pagados', groups.paid) + (groups.paid.length ? '' : '<div class="empty-state">Todavía no hay pagos de este día.</div>') : ''}
       ${state.expenses.length ? '' : emptyAppHtml()}`;
   }
 
@@ -1221,6 +1210,7 @@
         break;
       }
       case 'reserve': openReserveModal(id); break;
+      case 'day-open': ui.dayOpen = ui.dayOpen === el.dataset.open ? null : el.dataset.open; render(); break;
       case 'del-reserve': {
         if (!(await ask('¿Deshacer esta reserva?'))) break;
         state.reserves = reserveList().filter((r) => r.id !== el.dataset.rid);
@@ -1372,6 +1362,7 @@
   });
   document.addEventListener('keydown', (ev) => {
     if (ev.key === 'Escape' && !$('#modal').classList.contains('hidden')) closeModal();
+    if (ev.key === 'Enter' && ev.target.matches && ev.target.matches('.stat.clickable')) ev.target.click();
     if (ev.key === 'Enter' && ev.target.id === 'partialAmount') { ev.preventDefault(); $('[data-action="pay-partial"]').click(); }
   });
 

@@ -20,6 +20,16 @@
     .item.st-reserve { border-left-color: var(--reserve); }
     .res-bar { height: 6px; background: #e6e2d9; border-radius: 99px; overflow: hidden; margin-top: 6px; max-width: 320px; }
     .res-bar span { display: block; height: 100%; background: var(--reserve); border-radius: 99px; }
+    .stat.clickable { cursor: pointer; }
+    .stat.clickable .tap { color: var(--primary); font-weight: 600; }
+    .stat .pct-line { margin-top: 6px; font-size: 13px; color: var(--muted); }
+    .stat .pct-line b { color: var(--paid); }
+    .day-totals .chip { font: inherit; background: #fff8; border: 1px solid var(--border); border-radius: 99px; padding: 5px 12px; cursor: pointer; color: inherit; display: inline-flex; gap: 6px; align-items: center; }
+    .day-totals .chip:hover { border-color: var(--primary); }
+    .day-totals .chip.on { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .day-totals .chip.on b { color: #fff !important; }
+    .day-totals .chip .arr { font-size: 11px; opacity: .7; }
+    .day-totals .chip.empty-chip { opacity: .55; }
     .res-day { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 4px; border-bottom: 1px dashed var(--border); font-size: 14px; }
   </style>
 </head>
@@ -32,8 +42,6 @@
       <span id="syncState" class="sync"></span>
     </div>
     <div class="actions">
-      <button class="btn btn-reserve" data-action="reserve">+ Reserva</button>
-      <button class="btn btn-warn" data-action="add-extra">+ Imprevisto</button>
       <button class="btn" data-action="add-expense">+ Gasto</button>
       <button class="btn btn-ghost" data-action="import">Importar Excel</button>
       <button class="btn btn-ghost" data-action="settings" title="Ajustes">⚙</button>
