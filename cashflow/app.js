@@ -17,7 +17,7 @@
   ui.day = defaultDay();
 
   function emptyState() {
-    return { version: 1, year: now.getFullYear(), month: now.getMonth(), categories: [], expenses: [], importedTotal: 0, importedFile: '' };
+    return { version: 1, year: now.getFullYear(), month: now.getMonth(), categories: [], expenses: [], reserves: [], importedTotal: 0, importedFile: '' };
   }
   function load() {
     try {
@@ -29,6 +29,7 @@
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; } catch (e) { return false; }
   }
   function save() {
+    raCache = null;
     const ok = saveLocal();
     if (server.on) { markPending(); server.dirty = true; flushServer(); }
     else if (cloud.ref) { cloud.dirty = true; flushCloud(); }
@@ -65,6 +66,9 @@
       const bp = new Set(b.payments.map((p) => p.id)), cp = new Set(e.payments.map((p) => p.id));
       d.changed.push({ id: e.id, fields, payAdd: e.payments.filter((p) => !bp.has(p.id)), payDel: b.payments.filter((p) => !cp.has(p.id)).map((p) => p.id) });
     });
+    const br = new Set((base.reserves || []).map((r) => r.id)), cr = new Set((cur.reserves || []).map((r) => r.id));
+    d.resAdd = (cur.reserves || []).filter((r) => !br.has(r.id)).map(clone);
+    d.resDel = (base.reserves || []).filter((r) => !cr.has(r.id)).map((r) => r.id);
     return d;
   }
   /** Aplica esos cambios sobre la versión más nueva del servidor. */
@@ -82,6 +86,9 @@
       c.payAdd.forEach((p) => { if (!e.payments.some((q) => q.id === p.id)) e.payments.push(p); });
     });
     d.added.forEach((e) => { if (!s.expenses.some((x) => x.id === e.id)) s.expenses.push(e); });
+    const rdel = new Set(d.resDel || []);
+    s.reserves = (s.reserves || []).filter((r) => !rdel.has(r.id));
+    (d.resAdd || []).forEach((r) => { if (!s.reserves.some((q) => q.id === r.id)) s.reserves.push(r); });
     return s;
   }
 
@@ -118,7 +125,7 @@
     server.etag = etag;
     server.base = remoteState ? clone(remoteState) : null;
     if (remoteState && JSON.stringify(remoteState) !== JSON.stringify(state)) {
-      state = clone(remoteState);
+      state = clone(remoteState); raCache = null;
       saveLocal();
       if (first) ui.day = defaultDay();
       render();
@@ -418,6 +425,38 @@
   const gastos = () => state.expenses.filter((e) => !isCheck(e));
   const cheques = () => state.expenses.filter(isCheck);
 
+  // ---------- Reservas (plata que se va juntando para un gasto) ----------
+  const reserveList = () => state.reserves || [];
+  /**
+   * Reparte lo reservado entre los gastos. Si la reserva es para un gasto puntual, va a ese;
+   * si es para una categoría, se llena primero el que vence antes.
+   */
+  function reserveAlloc() {
+    const alloc = new Map();
+    const add = (id, v) => alloc.set(id, round2((alloc.get(id) || 0) + v));
+    let loose = 0;
+    reserveList().slice().sort((a, b) => a.day - b.day).forEach((r) => {
+      let left = r.amount;
+      if (r.expenseId) {
+        if (state.expenses.some((e) => e.id === r.expenseId)) add(r.expenseId, left); else loose = round2(loose + left);
+        return;
+      }
+      gastos().filter((e) => e.category === r.category).sort((a, b) => (dueOf(a) ?? 99) - (dueOf(b) ?? 99)).forEach((e) => {
+        if (left <= 0.005) return;
+        const take = Math.min(Math.max(0, round2(e.amount - (alloc.get(e.id) || 0))), left);
+        if (take > 0) { add(e.id, take); left = round2(left - take); }
+      });
+      if (left > 0.005) loose = round2(loose + left);
+    });
+    return { alloc, loose };
+  }
+  let raCache = null;
+  const ra = () => raCache || (raCache = reserveAlloc());
+  const reservedFor = (e) => Math.min(e.amount, ra().alloc.get(e.id) || 0);
+  /** Lo que falta juntar: lo reservado y lo pagado cubren el gasto (al pagar se usa la reserva). */
+  const toCover = (e) => Math.max(0, round2(e.amount - Math.max(paidTotal(e), reservedFor(e))));
+  const reservedTotal = () => round2(reserveList().reduce((a, r) => a + r.amount, 0));
+
   /**
    * Débito automático (ej. comisión bancaria, se debita el día 1): al llegar el día
    * se registra solo como pagado y no pasa a los días siguientes.
@@ -454,6 +493,7 @@
   // ---------- Render ----------
   let lastViewKey = null;
   function render() {
+    raCache = null;
     // Anima solo al cambiar de pestaña, de día o al llegar los datos; no en cada guardado.
     const viewKey = ui.tab + '|' + ui.day + '|' + (state.expenses.length > 0);
     document.body.classList.toggle('anim', viewKey !== lastViewKey);
@@ -504,6 +544,11 @@
         <div class="value">${money(late)}</div>
         <div class="sub">${lateN} gasto${lateN === 1 ? '' : 's'}${crit ? ` · <b style="color:var(--critical)">${crit} ultra prioritario${crit === 1 ? '' : 's'}</b>` : ''}</div>
       </div>
+      <div class="stat reserve">
+        <div class="label">Reservado</div>
+        <div class="value">${money(reservedTotal())}</div>
+        <div class="sub">${reserveList().length} carga${reserveList().length === 1 ? '' : 's'} · <button class="link" data-action="reserve">ver / agregar</button></div>
+      </div>
       <div class="stat">
         <div class="label">Imprevistos</div>
         <div class="value">${money(extras)}</div>
@@ -521,7 +566,7 @@
     for (let i = 0; i < first; i++) html += '<div class="cal-day empty"></div>';
     for (let d = 1; d <= dim; d++) {
       const dueToday = gastos().filter((e) => dueOf(e) === d);
-      const amt = dueToday.reduce((a, e) => a + e.amount, 0);
+      const amt = round2(dueToday.reduce((a, e) => a + toCover(e), 0));
       let flag = '';
       if (d <= t) {
         let worst = null;
@@ -534,7 +579,7 @@
         else if (dueToday.length) flag = '<i class="flag dot-paid" title="Todo pagado"></i>';
       }
       html += `<button class="cal-day ${d === t ? 'today' : ''} ${d === ui.day ? 'selected' : ''}" data-action="pick-day" data-day="${d}">
-        <span class="n">${d}</span>${amt ? `<span class="amt">${shortMoney(amt)}</span>` : ''}${flag}</button>`;
+        <span class="n">${d}</span>${amt ? `<span class="amt">${shortMoney(amt)}</span>` : (dueToday.length ? '<span class="amt">✓</span>' : '')}${flag}</button>`;
     }
     $('#calendar').innerHTML = html;
   }
@@ -553,6 +598,8 @@
     if (s.st === 'paid') badges.push('<span class="badge b-paid">✓ Pagado</span>');
     if (s.st !== 'paid' && s.through > 0) badges.push(`<span class="badge b-partial">Parcial: ${money(s.through)}</span>`);
     if (e.autoDebit) badges.push('<span class="badge b-cat">Débito automático</span>');
+    const resv = reservedFor(e);
+    if (s.st !== 'paid' && resv > 0) badges.push(`<span class="badge b-reserve">Reservado ${money(resv)}${toCover(e) > 0 ? ' · falta ' + money(toCover(e)) : ' · completo'}</span>`);
     const due = dueOf(e);
     const venc = due == null ? 'Sin fecha' : (s.overdue ? `Vencía el ${due}` : `Vence el ${due}`);
     const btn = s.st === 'paid'
@@ -588,6 +635,7 @@
     const paidToday = round2(gastos().reduce((a, e) => a + e.payments.filter((p) => p.day === d).reduce((b, p) => b + p.amount, 0), 0));
     const newToday = round2(gastos().filter((e) => dueOf(e) === d).reduce((a, e) => a + e.amount, 0));
     const carried = round2([...groups.critical, ...groups.priority].reduce((a, x) => a + x.s.rest, 0));
+    const reservedToday = round2(reserveList().filter((r) => r.day === d).reduce((a, r) => a + r.amount, 0));
 
     const section = (title, arr) => arr.length ? `<div class="section-title">${title} (${arr.length})</div>` + arr.map((x) => itemHtml(x.e, d)).join('') : '';
 
@@ -608,6 +656,7 @@
         <span>Vencen hoy: <b>${money(newToday)}</b></span>
         <span>Arrastrado: <b style="color:${carried ? '#a16207' : 'inherit'}">${money(carried)}</b></span>
         <span>Pagado este día: <b style="color:var(--paid)">${money(paidToday)}</b></span>
+        ${reservedToday ? `<span>Reservado este día: <b style="color:var(--reserve)">${money(reservedToday)}</b></span>` : ''}
       </div>
       ${vis.length ? '' : '<div class="empty-state">No hay gastos para este día. 🎉</div>'}
       ${section('🔴 Ultra prioritarios', groups.critical)}
@@ -827,9 +876,53 @@
       ${e.payments.length ? `<div class="history"><b>Pagos registrados</b>${paymentRows(e)}</div>` : ''}
       <div class="modal-actions">
         <button class="btn btn-ghost" data-action="edit" data-id="${e.id}">Editar gasto</button>
+        ${isCheck(e) || rest <= 0 ? '' : `<button class="btn btn-ghost" data-action="reserve" data-id="${e.id}">Reservar</button>`}
         <span class="spacer"></span>
         <button class="btn btn-ghost" data-action="close">Cerrar</button>
       </div>`);
+  }
+
+  function reserveExpenseOptions(cat, selId) {
+    const items = gastos().filter((e) => e.category === cat).sort((a, b) => (dueOf(a) ?? 99) - (dueOf(b) ?? 99));
+    return `<option value="">${items.length > 1 ? 'Toda la categoría (se reparte por vencimiento)' : 'Toda la categoría'}</option>` +
+      items.map((e) => `<option value="${e.id}" ${e.id === selId ? 'selected' : ''}>${esc(e.name)} · ${dueOf(e) == null ? 'sin fecha' : 'día ' + dueOf(e)} · ${money(e.amount)}</option>`).join('');
+  }
+
+  function openReserveModal(expenseId) {
+    const pre = expenseId ? state.expenses.find((x) => x.id === expenseId) : null;
+    const cats = allCategories().filter((c) => gastos().some((e) => e.category === c));
+    const cat = pre ? pre.category : (cats.includes(ui.resCat) ? ui.resCat : cats[0]);
+    const t = ui.resDay || todayDay() || 1;
+    const label = (r) => {
+      const e = r.expenseId ? state.expenses.find((x) => x.id === r.expenseId) : null;
+      return `<b>${esc(r.category)}</b>${e ? ' · ' + esc(e.name) : ''}${r.note ? ` · <span class="hint">${esc(r.note)}</span>` : ''}`;
+    };
+    const list = reserveList().slice().sort((a, b) => b.day - a.day);
+    const loose = ra().loose;
+    openModal(`
+      <h2>Reserva</h2>
+      <div class="hint" style="margin-bottom:12px">Cargá lo que vas guardando cada día y para qué gasto. Se descuenta del monto que muestra el calendario en el día de vencimiento.</div>
+      <form data-form="reserve">
+        <div class="form-grid">
+          <div class="field"><label>Día</label><select name="day">${dayOptions(t, false)}</select></div>
+          <div class="field"><label>Monto</label><input name="amount" inputmode="decimal" data-money autocomplete="off" required></div>
+          <div class="field"><label>Concepto</label><select name="category" id="resCat">${cats.map((c) => `<option ${c === cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+          <div class="field"><label>Gasto / local</label><select name="expenseId" id="resExp">${reserveExpenseOptions(cat, pre && pre.id)}</select></div>
+          <div class="field full"><label>Nota (opcional)</label><input name="note"></div>
+        </div>
+        <div class="modal-actions"><span class="spacer"></span><button type="submit" class="btn btn-reserve">Agregar reserva</button></div>
+      </form>
+      <div class="pay-summary" style="margin-top:14px">
+        <div><span>Total reservado</span><b style="color:var(--reserve)">${money(reservedTotal())}</b></div>
+        <div><span>Cargas</span><b>${list.length}</b></div>
+        <div><span>Sobrante</span><b>${money(loose)}</b></div>
+      </div>
+      ${list.length ? `<div class="history"><b>Reservas cargadas</b>${list.map((r) => `<div class="row">
+        <span>Día ${r.day} · <b>${money(r.amount)}</b> · ${label(r)}</span>
+        <button type="button" class="link" style="color:var(--critical)" data-action="del-reserve" data-rid="${r.id}">Deshacer</button>
+      </div>`).join('')}</div>` : ''}
+      ${loose > 0 ? '<div class="hint" style="margin-top:8px">“Sobrante”: lo reservado que supera el total de esa categoría o gasto.</div>' : ''}
+      <div class="modal-actions"><span class="spacer"></span><button class="btn btn-ghost" data-action="close">Cerrar</button></div>`);
   }
 
   function openSettings() {
@@ -844,7 +937,7 @@
       <div class="modal-actions" style="justify-content:flex-start"><button class="btn" data-action="save-month">Guardar mes</button></div>
       <hr style="border:none;border-top:1px solid var(--border);margin:18px 0">
       <div class="section-title" style="margin-top:0">Nuevo mes</div>
-      <div class="hint">Mantiene los gastos fijos con sus días y montos, borra todos los pagos y los imprevistos, y pasa al mes siguiente.</div>
+      <div class="hint">Mantiene los gastos fijos con sus días y montos, borra todos los pagos, las reservas y los imprevistos, y pasa al mes siguiente.</div>
       <div class="modal-actions" style="justify-content:flex-start"><button class="btn btn-ghost" data-action="new-month">Empezar mes siguiente</button></div>
       <div class="section-title">Copia de seguridad</div>
       <div class="hint">Los datos se guardan solo en este navegador. Descargá una copia para pasarlos a otra computadora.</div>
@@ -1075,6 +1168,13 @@
         save(); render();
         break;
       }
+      case 'reserve': openReserveModal(id); break;
+      case 'del-reserve': {
+        if (!(await ask('¿Deshacer esta reserva?'))) break;
+        state.reserves = reserveList().filter((r) => r.id !== el.dataset.rid);
+        save(); render(); openReserveModal();
+        break;
+      }
       case 'edit': openExpenseModal(id); break;
       case 'pay': openPayModal(id); break;
       case 'close': closeModal(); break;
@@ -1116,8 +1216,9 @@
         break;
       }
       case 'new-month': {
-        if (!(await ask('Se borran todos los pagos y los imprevistos, y se pasa al mes siguiente. ¿Continuar?'))) break;
+        if (!(await ask('Se borran todos los pagos, las reservas y los imprevistos, y se pasa al mes siguiente. ¿Continuar?'))) break;
         state.expenses = state.expenses.filter((e) => e.category !== EXTRA_CAT).map((e) => Object.assign(e, { payments: [] }));
+        state.reserves = [];
         state.month = (state.month + 1) % 12;
         if (state.month === 0) state.year++;
         state.importedTotal = round2(gastos().reduce((a, e) => a + e.amount, 0));
@@ -1159,6 +1260,16 @@
       if (data.category !== EXTRA_CAT && !state.categories.includes(data.category)) state.categories.push(data.category);
       maintain(); save(); closeModal(); render(); toast('Guardado');
     }
+    if (f.dataset.form === 'reserve') {
+      const fd = new FormData(f);
+      const amount = parseAmount(fd.get('amount'));
+      if (!(amount > 0)) { toast('Ingresá un monto válido.'); return; }
+      const r = { id: uid(), day: parseInt(fd.get('day'), 10) || todayDay() || 1, amount: round2(amount), category: String(fd.get('category') || ''), expenseId: fd.get('expenseId') || null, note: String(fd.get('note') || '').trim() };
+      state.reserves = reserveList().concat([r]);
+      ui.resDay = r.day; ui.resCat = r.category;
+      save(); render(); openReserveModal(); toast(`Reserva de ${money(r.amount)} agregada`);
+      return;
+    }
     if (f.dataset.form === 'quick-extra') {
       const fd = new FormData(f);
       const amount = parseAmount(fd.get('amount'));
@@ -1192,6 +1303,7 @@
   });
   document.addEventListener('change', (ev) => {
     if (ev.target.id === 'catFilter') { ui.catFilter = ev.target.value; renderAll(); }
+    if (ev.target.id === 'resCat') $('#resExp').innerHTML = reserveExpenseOptions(ev.target.value, null);
     if (ev.target.id === 'fileInput' && ev.target.files[0]) handleExcelFile(ev.target.files[0]);
     if (ev.target.id === 'jsonInput' && ev.target.files[0]) {
       const r = new FileReader();
