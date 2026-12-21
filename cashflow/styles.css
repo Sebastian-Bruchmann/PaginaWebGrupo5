@@ -358,11 +358,3 @@ body.anim .cal-day { animation-duration: .25s; }
 .login .field, .login .err { text-align: left; }
 .login-logo { width: 96px; height: 96px; filter: drop-shadow(0 4px 10px rgba(0,0,0,.18)); animation: popIn .5s cubic-bezier(.2,.8,.2,1) both .1s; }
 @media (max-width: 600px) { .brand-logo { width: 32px; height: 32px; } }
-
-/* ---------- Reservas ---------- */
-:root { --reserve: #0d9488; }
-.btn-reserve { background: var(--reserve); border-color: var(--reserve); }
-.btn-reserve:hover { background: #0f766e; }
-.b-reserve { background: #ccfbf1; color: #115e59; }
-.stat.reserve .value { color: var(--reserve); }
-.summary .stat:nth-child(5) { animation-delay: .24s; }
