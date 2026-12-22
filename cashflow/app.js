@@ -590,11 +590,21 @@
     if (s.st === 'paid') badges.push('<span class="badge b-paid">✓ Pagado</span>');
     if (s.st !== 'paid' && s.through > 0) badges.push(`<span class="badge b-partial">Parcial: ${money(s.through)}</span>`);
     if (e.autoDebit) badges.push('<span class="badge b-cat">Débito automático</span>');
+    // Pagos cargados en días posteriores al que se está mirando
+    const later = e.payments.filter((p) => p.day > d);
+    const settledLater = s.st !== 'paid' && isPaid(e);
+    if (s.st !== 'paid' && later.length) {
+      const lastDay = Math.max(...later.map((p) => p.day));
+      const laterSum = round2(later.reduce((a, p) => a + p.amount, 0));
+      badges.push(settledLater
+        ? `<span class="badge b-paid">✓ Saldado el día ${lastDay}</span>`
+        : `<span class="badge b-cat">+ ${money(laterSum)} pagado después (día ${lastDay})</span>`);
+    }
     const resv = reservedFor(e);
     if (s.st !== 'paid' && resv > 0) badges.push(`<span class="badge b-reserve">Reservado ${money(resv)}${toCover(e) > 0 ? ' · falta ' + money(toCover(e)) : ' · completo'}</span>`);
     const due = dueOf(e);
     const venc = due == null ? 'Sin fecha' : (s.overdue ? `Vencía el ${due}` : `Vence el ${due}`);
-    const btn = s.st === 'paid'
+    const btn = s.st === 'paid' || settledLater
       ? `<button class="btn btn-ghost btn-sm" data-action="pay" data-id="${e.id}">Ver pagos</button>`
       : `<button class="btn btn-success btn-sm" data-action="pay" data-id="${e.id}">Pagar</button>`;
     return `<div class="item st-${s.st}">
@@ -604,7 +614,7 @@
       </div>
       <div class="amount">
         <div class="big">${money(s.st === 'paid' ? e.amount : s.rest)}</div>
-        <div class="small">${s.st === 'paid' ? (s.today > 0 ? `pagado hoy ${money(s.today)}` : 'pagado') : (s.through > 0 ? `resta de ${money(e.amount)}` : 'a pagar')}</div>
+        <div class="small">${s.st === 'paid' ? (s.today > 0 ? `pagado hoy ${money(s.today)}` : 'pagado') : (settledLater ? `faltaba al día ${d} · ya saldado` : s.through > 0 ? `resta de ${money(e.amount)}` : 'a pagar')}</div>
       </div>
       <div class="btns">${btn}<button class="btn btn-ghost btn-sm" data-action="edit" data-id="${e.id}" title="Editar">✎</button></div>
     </div>`;
@@ -913,7 +923,7 @@
           <button class="btn" style="width:100%" data-action="pay-partial" data-id="${e.id}">Registrar parcial</button>
         </div>
       </div>
-      <div class="hint">Si no se completa, el saldo pasa automáticamente al día siguiente como prioritario.</div>` : '<div class="empty-state" style="padding:10px">✓ Este gasto está pagado por completo.</div>'}
+      <div class="hint">Si no se completa, el saldo pasa automáticamente al día siguiente como prioritario.</div>` : `<div class="empty-state" style="padding:10px">✓ Este gasto está pagado por completo${e.payments.length ? ` (último pago el día ${Math.max(...e.payments.map((p) => p.day))})` : ''}.</div>`}
       ${e.payments.length ? `<div class="history"><b>Pagos registrados</b>${paymentRows(e)}</div>` : ''}
       <div class="modal-actions">
         <button class="btn btn-ghost" data-action="edit" data-id="${e.id}">Editar gasto</button>
