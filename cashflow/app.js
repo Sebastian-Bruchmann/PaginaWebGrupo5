@@ -584,37 +584,38 @@
 
   function itemHtml(e, d) {
     const s = statusOn(e, d);
-    const badges = [`<span class="local">${esc(e.name)}</span>`];
-    if (s.st === 'critical') badges.push(`<span class="badge b-critical">Ultra prioritario · ${s.overdue} días</span>`);
-    if (s.st === 'priority') badges.push(`<span class="badge b-priority">Prioritario · ${s.overdue} día${s.overdue === 1 ? '' : 's'}</span>`);
-    if (s.st === 'paid') badges.push('<span class="badge b-paid">✓ Pagado</span>');
-    if (s.st !== 'paid' && s.through > 0) badges.push(`<span class="badge b-partial">Parcial: ${money(s.through)}</span>`);
-    if (e.autoDebit) badges.push('<span class="badge b-cat">Débito automático</span>');
-    // Pagos cargados en días posteriores al que se está mirando
-    const later = e.payments.filter((p) => p.day > d);
+    // Ya pagado del todo, aunque sea con pagos de días posteriores: se muestra tachado igual.
     const settledLater = s.st !== 'paid' && isPaid(e);
-    if (s.st !== 'paid' && later.length) {
-      const lastDay = Math.max(...later.map((p) => p.day));
+    const done = s.st === 'paid' || settledLater;
+    const lastPayDay = e.payments.length ? Math.max(...e.payments.map((p) => p.day)) : null;
+    const badges = [`<span class="local">${esc(e.name)}</span>`];
+    if (settledLater) badges.push(`<span class="badge b-paid">✓ Pagado el día ${lastPayDay}</span>`);
+    else if (s.st === 'critical') badges.push(`<span class="badge b-critical">Ultra prioritario · ${s.overdue} días</span>`);
+    else if (s.st === 'priority') badges.push(`<span class="badge b-priority">Prioritario · ${s.overdue} día${s.overdue === 1 ? '' : 's'}</span>`);
+    if (s.st === 'paid') badges.push('<span class="badge b-paid">✓ Pagado</span>');
+    if (!done && s.through > 0) badges.push(`<span class="badge b-partial">Parcial: ${money(s.through)}</span>`);
+    if (e.autoDebit) badges.push('<span class="badge b-cat">Débito automático</span>');
+    // Pagos cargados en días posteriores al que se está mirando (todavía no completan el gasto)
+    const later = e.payments.filter((p) => p.day > d);
+    if (!done && later.length) {
       const laterSum = round2(later.reduce((a, p) => a + p.amount, 0));
-      badges.push(settledLater
-        ? `<span class="badge b-paid">✓ Saldado el día ${lastDay}</span>`
-        : `<span class="badge b-cat">+ ${money(laterSum)} pagado después (día ${lastDay})</span>`);
+      badges.push(`<span class="badge b-cat">+ ${money(laterSum)} pagado después (día ${Math.max(...later.map((p) => p.day))})</span>`);
     }
     const resv = reservedFor(e);
-    if (s.st !== 'paid' && resv > 0) badges.push(`<span class="badge b-reserve">Reservado ${money(resv)}${toCover(e) > 0 ? ' · falta ' + money(toCover(e)) : ' · completo'}</span>`);
+    if (!done && resv > 0) badges.push(`<span class="badge b-reserve">Reservado ${money(resv)}${toCover(e) > 0 ? ' · falta ' + money(toCover(e)) : ' · completo'}</span>`);
     const due = dueOf(e);
-    const venc = due == null ? 'Sin fecha' : (s.overdue ? `Vencía el ${due}` : `Vence el ${due}`);
-    const btn = s.st === 'paid' || settledLater
+    const venc = due == null ? 'Sin fecha' : (s.overdue && !done ? `Vencía el ${due}` : `Vence el ${due}`);
+    const btn = done
       ? `<button class="btn btn-ghost btn-sm" data-action="pay" data-id="${e.id}">Ver pagos</button>`
       : `<button class="btn btn-success btn-sm" data-action="pay" data-id="${e.id}">Pagar</button>`;
-    return `<div class="item st-${s.st}">
+    return `<div class="item st-${done ? 'paid' : s.st}">
       <div>
-        <div class="name">${s.st === 'paid' ? '✓ ' : ''}${esc(e.category)}</div>
+        <div class="name">${done ? '✓ ' : ''}${esc(e.category)}</div>
         <div class="info">${badges.join('')}<span>${venc}</span>${e.note ? `<span>· ${esc(e.note)}</span>` : ''}</div>
       </div>
       <div class="amount">
-        <div class="big">${money(s.st === 'paid' ? e.amount : s.rest)}</div>
-        <div class="small">${s.st === 'paid' ? (s.today > 0 ? `pagado hoy ${money(s.today)}` : 'pagado') : (settledLater ? `faltaba al día ${d} · ya saldado` : s.through > 0 ? `resta de ${money(e.amount)}` : 'a pagar')}</div>
+        <div class="big">${money(done ? e.amount : s.rest)}</div>
+        <div class="small">${settledLater ? `pagado (último pago el día ${lastPayDay})` : s.st === 'paid' ? (s.today > 0 ? `pagado hoy ${money(s.today)}` : 'pagado') : (s.through > 0 ? `resta de ${money(e.amount)}` : 'a pagar')}</div>
       </div>
       <div class="btns">${btn}<button class="btn btn-ghost btn-sm" data-action="edit" data-id="${e.id}" title="Editar">✎</button></div>
     </div>`;
@@ -630,12 +631,15 @@
       else if (x.s.st === 'priority') groups.priority.push(x);
       else groups.today.push(x);
     });
-    groups.critical.sort((a, b) => b.s.overdue - a.s.overdue);
-    groups.priority.sort((a, b) => b.s.overdue - a.s.overdue);
+    // "Vencen hoy" muestra todo lo que vence ese día: lo pendiente arriba y lo pagado abajo, tachado.
+    const isDone = (x) => x.s.st === 'paid' || isPaid(x.e);
+    const dueList = vis.filter((x) => dueOf(x.e) === d).sort((a, b) => isDone(a) - isDone(b));
+    groups.critical.sort((a, b) => isDone(a) - isDone(b) || b.s.overdue - a.s.overdue);
+    groups.priority.sort((a, b) => isDone(a) - isDone(b) || b.s.overdue - a.s.overdue);
 
     const paidToday = round2(gastos().reduce((a, e) => a + e.payments.filter((p) => p.day === d).reduce((b, p) => b + p.amount, 0), 0));
     const newToday = round2(gastos().filter((e) => dueOf(e) === d).reduce((a, e) => a + e.amount, 0));
-    const carried = round2([...groups.critical, ...groups.priority].reduce((a, x) => a + x.s.rest, 0));
+    const carried = round2([...groups.critical, ...groups.priority].reduce((a, x) => a + (isDone(x) ? 0 : x.s.rest), 0));
     const reservedToday = round2(reserveList().filter((r) => r.day === d).reduce((a, r) => a + r.amount, 0));
 
     const open = ui.dayOpen;
@@ -655,14 +659,14 @@
         </div>
       </div>
       <div class="day-totals">
-        ${chip('today', 'Vencen hoy', newToday, groups.today.length, '')}
+        ${chip('today', 'Vencen hoy', newToday, dueList.length, '')}
         ${chip('carried', 'Arrastrado', carried, groups.critical.length + groups.priority.length, carried ? '#a16207' : '')}
         ${chip('paid', 'Pagado este día', paidToday, groups.paid.length, 'var(--paid)')}
         ${reservedToday ? `<span>Reservado este día: <b style="color:var(--reserve)">${money(reservedToday)}</b></span>` : ''}
       </div>
       ${vis.length ? (open ? '' : '<div class="hint" style="padding:4px 2px">Tocá “Vencen hoy”, “Arrastrado” o “Pagado este día” para ver los gastos.</div>') : '<div class="empty-state">No hay gastos para este día. 🎉</div>'}
       ${open === 'carried' ? section('🔴 Ultra prioritarios', groups.critical) + section('🟡 Prioritarios (pasaron de días anteriores)', groups.priority) + (groups.critical.length + groups.priority.length ? '' : '<div class="empty-state">No hay gastos arrastrados.</div>') : ''}
-      ${open === 'today' ? section('Vencen hoy', groups.today) + (groups.today.length ? '' : '<div class="empty-state">No queda nada por pagar que venza este día.</div>') : ''}
+      ${open === 'today' ? section('Vencen hoy', dueList) + (dueList.length ? '' : '<div class="empty-state">No vence nada este día.</div>') : ''}
       ${open === 'paid' ? section('✓ Pagados', groups.paid) + (groups.paid.length ? '' : '<div class="empty-state">Todavía no hay pagos de este día.</div>') : ''}
       ${state.expenses.length ? '' : emptyAppHtml()}`;
   }
