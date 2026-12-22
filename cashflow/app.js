@@ -852,7 +852,8 @@
   // ---------- Modales ----------
   function openModal(html, wide) {
     $('#modalBody').innerHTML = html;
-    $('#modal .modal').classList.toggle('wide', !!wide);
+    $('#modal .modal').classList.toggle('wide', wide === true);
+    $('#modal .modal').classList.toggle('panel', wide === 'panel');
     $('#modal').classList.remove('hidden');
     const f = $('#modalBody input:not([type=hidden]), #modalBody select');
     if (f) setTimeout(() => f.focus(), 30);
@@ -943,41 +944,107 @@
       items.map((e) => `<option value="${e.id}" ${e.id === selId ? 'selected' : ''}>${esc(e.name)} · ${dueOf(e) == null ? 'sin fecha' : 'día ' + dueOf(e)} · ${money(e.amount)}</option>`).join('');
   }
 
+  /** Historial agrupado por día (más reciente arriba). rowFn arma cada fila. */
+  function historyByDay(items, rowFn) {
+    const days = [...new Set(items.map((x) => x.day))].sort((a, b) => b - a);
+    return days.map((d) => {
+      const rs = items.filter((x) => x.day === d);
+      const tot = round2(rs.reduce((a, x) => a + x.amount, 0));
+      return `<div class="hist-day"><span>${cap(dateLabel(d))}</span><b>${money(tot)}</b></div>` + rs.map(rowFn).join('');
+    }).join('');
+  }
+
   function openReserveModal(expenseId) {
     const pre = expenseId ? state.expenses.find((x) => x.id === expenseId) : null;
     const cats = allCategories().filter((c) => gastos().some((e) => e.category === c));
     const cat = pre ? pre.category : (cats.includes(ui.resCat) ? ui.resCat : cats[0]);
     const t = ui.resDay || todayDay() || 1;
-    const label = (r) => {
-      const e = r.expenseId ? state.expenses.find((x) => x.id === r.expenseId) : null;
-      return `<b>${esc(r.category)}</b>${e ? ' · ' + esc(e.name) : ''}${r.note ? ` · <span class="hint">${esc(r.note)}</span>` : ''}`;
-    };
-    const list = reserveList().slice().sort((a, b) => b.day - a.day);
+    const list = reserveList().map((r) => ({ ...r, day: r.day || 1 }));
     const loose = ra().loose;
-    openModal(`
-      <h2>Reserva</h2>
-      <div class="hint" style="margin-bottom:12px">Cargá lo que vas guardando cada día y para qué gasto. Se descuenta del monto que muestra el calendario en el día de vencimiento.</div>
-      <form data-form="reserve">
-        <div class="form-grid">
-          <div class="field"><label>Día</label><select name="day">${dayOptions(t, false)}</select></div>
-          <div class="field"><label>Monto</label><input name="amount" inputmode="decimal" data-money autocomplete="off" required></div>
-          <div class="field"><label>Concepto</label><select name="category" id="resCat">${cats.map((c) => `<option ${c === cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
-          <div class="field"><label>Gasto / local</label><select name="expenseId" id="resExp">${reserveExpenseOptions(cat, pre && pre.id)}</select></div>
-          <div class="field full"><label>Nota (opcional)</label><input name="note"></div>
-        </div>
-        <div class="modal-actions"><span class="spacer"></span><button type="submit" class="btn btn-reserve">Agregar reserva</button></div>
-      </form>
-      <div class="pay-summary" style="margin-top:14px">
-        <div><span>Total reservado</span><b style="color:var(--reserve)">${money(reservedTotal())}</b></div>
-        <div><span>Cargas</span><b>${list.length}</b></div>
-        <div><span>Sobrante</span><b>${money(loose)}</b></div>
-      </div>
-      ${list.length ? `<div class="history"><b>Reservas cargadas</b>${list.map((r) => `<div class="row">
-        <span>Día ${r.day} · <b>${money(r.amount)}</b> · ${label(r)}</span>
+    const row = (r) => {
+      const e = r.expenseId ? state.expenses.find((x) => x.id === r.expenseId) : null;
+      return `<div class="hist-row">
+        <div><div class="hn">${esc(r.category)}</div><div class="hs">${e ? esc(e.name) : 'Toda la categoría'}${r.note ? ' · ' + esc(r.note) : ''}</div></div>
+        <b class="ha" style="color:var(--reserve)">${money(r.amount)}</b>
         <button type="button" class="link" style="color:var(--critical)" data-action="del-reserve" data-rid="${r.id}">Deshacer</button>
-      </div>`).join('')}</div>` : ''}
-      ${loose > 0 ? '<div class="hint" style="margin-top:8px">“Sobrante”: lo reservado que supera el total de esa categoría o gasto.</div>' : ''}
-      <div class="modal-actions"><span class="spacer"></span><button class="btn btn-ghost" data-action="close">Cerrar</button></div>`);
+      </div>`;
+    };
+    openModal(`
+      <div class="panel-head">
+        <div><h2>Reservas</h2><div class="hint">Cargá lo que vas guardando cada día y para qué gasto. Se descuenta del monto que muestra el calendario en el día de vencimiento.</div></div>
+        <button class="btn btn-ghost" data-action="close">Cerrar</button>
+      </div>
+      <div class="panel-grid">
+        <div class="panel-side">
+          <h3>Nueva reserva</h3>
+          <form data-form="reserve">
+            <div class="form-grid">
+              <div class="field"><label>Día</label><select name="day">${dayOptions(t, false)}</select></div>
+              <div class="field"><label>Monto</label><input name="amount" inputmode="decimal" data-money autocomplete="off" required></div>
+              <div class="field full"><label>Concepto</label><select name="category" id="resCat">${cats.map((c) => `<option ${c === cat ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div>
+              <div class="field full"><label>Gasto / local</label><select name="expenseId" id="resExp">${reserveExpenseOptions(cat, pre && pre.id)}</select></div>
+              <div class="field full"><label>Nota (opcional)</label><input name="note"></div>
+            </div>
+            <button type="submit" class="btn btn-reserve" style="width:100%;margin-top:14px">Agregar reserva</button>
+          </form>
+          <div class="pay-summary" style="margin:16px 0 0">
+            <div><span>Total reservado</span><b style="color:var(--reserve)">${money(reservedTotal())}</b></div>
+            <div><span>Cargas</span><b>${list.length}</b></div>
+            <div><span>Sobrante</span><b>${money(loose)}</b></div>
+          </div>
+          ${loose > 0 ? '<div class="hint" style="margin-top:8px">“Sobrante”: lo reservado que supera el total de esa categoría o gasto.</div>' : ''}
+        </div>
+        <div class="panel-main">
+          <h3>Historial de reservas <span class="hint">(${list.length})</span></h3>
+          <div class="panel-list">${list.length ? historyByDay(list, row) : '<div class="empty-state">Todavía no hay reservas cargadas.</div>'}</div>
+        </div>
+      </div>`, 'panel');
+  }
+
+  function openExtraModal() {
+    const items = gastos().filter((e) => e.category === EXTRA_CAT).map((e) => ({ e, day: e.dueDay || 1, amount: e.amount }));
+    const total = round2(items.reduce((a, x) => a + x.amount, 0));
+    const paid = round2(items.reduce((a, x) => a + Math.min(paidTotal(x.e), x.amount), 0));
+    const t = ui.extraDay || todayDay() || 1;
+    const row = (x) => {
+      const e = x.e, done = isPaid(e), part = !done && paidTotal(e) > 0;
+      return `<div class="hist-row ${done ? 'paid' : ''}">
+        <div><div class="hn">${done ? '✓ ' : ''}${esc(e.name)}</div><div class="hs">${done ? '<span class="badge b-paid">Pagado</span>' : part ? `<span class="badge b-partial">Parcial: ${money(paidTotal(e))}</span>` : '<span class="badge b-cat">Pendiente</span>'}${e.note ? ' · ' + esc(e.note) : ''}</div></div>
+        <b class="ha">${money(e.amount)}</b>
+        <span style="white-space:nowrap">
+          <button type="button" class="btn btn-sm ${done ? 'btn-ghost' : 'btn-success'}" data-action="pay" data-id="${e.id}">${done ? 'Ver' : 'Pagar'}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="edit" data-id="${e.id}" title="Editar">✎</button>
+        </span>
+      </div>`;
+    };
+    openModal(`
+      <div class="panel-head">
+        <div><h2>Imprevistos</h2><div class="hint">Gastos extra que surgen en el mes. Se suman al gasto general y aparecen en el calendario el día que cargues.</div></div>
+        <button class="btn btn-ghost" data-action="close">Cerrar</button>
+      </div>
+      <div class="panel-grid">
+        <div class="panel-side">
+          <h3>Nuevo imprevisto</h3>
+          <form data-form="extra">
+            <div class="form-grid">
+              <div class="field full"><label>Concepto</label><input name="name" placeholder="Ej. reparación de aire" required></div>
+              <div class="field"><label>Monto</label><input name="amount" inputmode="decimal" data-money autocomplete="off" required></div>
+              <div class="field"><label>Día</label><select name="day">${dayOptions(t, false)}</select></div>
+              <div class="field full"><label>Nota (opcional)</label><input name="note"></div>
+            </div>
+            <button type="submit" class="btn btn-warn" style="width:100%;margin-top:14px">Agregar imprevisto</button>
+          </form>
+          <div class="pay-summary" style="margin:16px 0 0">
+            <div><span>Total</span><b>${money(total)}</b></div>
+            <div><span>Pagado</span><b style="color:var(--paid)">${money(paid)}</b></div>
+            <div><span>Pendiente</span><b>${money(total - paid)}</b></div>
+          </div>
+        </div>
+        <div class="panel-main">
+          <h3>Historial de imprevistos <span class="hint">(${items.length})</span></h3>
+          <div class="panel-list">${items.length ? historyByDay(items, row) : '<div class="empty-state">Todavía no hay imprevistos este mes.</div>'}</div>
+        </div>
+      </div>`, 'panel');
   }
 
   function openSettings() {
@@ -1207,7 +1274,7 @@
       case 'prev-day': ui.day = Math.max(1, ui.day - 1); render(); break;
       case 'next-day': ui.day = Math.min(daysInMonth(), ui.day + 1); render(); break;
       case 'add-expense': openExpenseModal(null); break;
-      case 'add-extra': openExpenseModal(null, { category: EXTRA_CAT }); break;
+      case 'add-extra': openExtraModal(); break;
       case 'add-check': openExpenseModal(null, { category: 'Cheques', dueDay: todayDay() || 1 }); break;
       case 'check-cashed': {
         const e = state.expenses.find((x) => x.id === id);
@@ -1325,6 +1392,18 @@
       state.reserves = reserveList().concat([r]);
       ui.resDay = r.day; ui.resCat = r.category;
       save(); render(); openReserveModal(); toast(`Reserva de ${money(r.amount)} agregada`);
+      return;
+    }
+    if (f.dataset.form === 'extra') {
+      const fd = new FormData(f);
+      const amount = parseAmount(fd.get('amount'));
+      if (!(amount > 0)) { toast('Ingresá un monto válido.'); return; }
+      const name = cap(fd.get('name'));
+      if (!name) { toast('Poné un concepto.'); return; }
+      const day = Math.min(daysInMonth(), Math.max(1, parseInt(fd.get('day'), 10) || todayDay() || 1));
+      state.expenses.push({ id: uid(), name, category: EXTRA_CAT, amount: round2(amount), originalAmount: round2(amount), dueDay: day, note: String(fd.get('note') || '').trim(), payments: [], extra: true });
+      ui.extraDay = day;
+      save(); render(); openExtraModal(); toast(`Imprevisto de ${money(amount)} agregado`);
       return;
     }
     if (f.dataset.form === 'quick-extra') {
