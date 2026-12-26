@@ -103,12 +103,18 @@
   try { server.token = localStorage.getItem(TOKEN_KEY); } catch (e) { /* sin almacenamiento */ }
 
   async function api(method, path, body) {
-    const res = await fetch('api/' + path, {
-      method,
-      headers: Object.assign({ 'content-type': 'application/json' }, server.token ? { authorization: 'Bearer ' + server.token } : {}),
-      body: body ? JSON.stringify(body) : undefined,
-      cache: 'no-store',
-    });
+    const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    const timer = ctrl && setTimeout(() => ctrl.abort(), 20000);
+    let res;
+    try {
+      res = await fetch('api/' + path, {
+        method,
+        headers: Object.assign({ 'content-type': 'application/json' }, server.token ? { authorization: 'Bearer ' + server.token } : {}),
+        body: body ? JSON.stringify(body) : undefined,
+        cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined,
+      });
+    } finally { clearTimeout(timer); }
     let data = null;
     try { data = await res.json(); } catch (e) { data = null; }
     return { status: res.status, data };
@@ -291,15 +297,23 @@
     if (window.claude && typeof claude.use === 'function') { initArtifactCloud(); return; }
     if (!/^https?:$/.test(location.protocol)) { setSync('local'); if (maintain()) { save(); render(); } return; }
     let r = null;
-    try { r = await api('GET', 'login'); } catch (e) { r = null; }
-    if (!r || r.status !== 200 || !r.data || r.data.app !== 'cashflow') { setSync('local'); if (maintain()) { save(); render(); } return; }
+    for (let i = 0; ; i++) {
+      try { r = await api('GET', 'login'); } catch (e) { r = null; }
+      if (r && r.status === 200 && r.data && r.data.app === 'cashflow') break;
+      if ((r && r.status === 404) || i >= 30) { setSync('local'); if (maintain()) { save(); render(); } return; } // no hay servidor
+      setSync('error', 'sin conexión, reintentando…');
+      await sleep(Math.min(10000, 2000 + i * 1000));
+    }
     server.on = true;
     document.body.classList.add('shared');
     setSync('wait');
     await pullServer(true);
     // Trae los cambios de los otros usuarios cada 15 s y al volver a la pestaña.
     setInterval(() => { if (document.visibilityState === 'visible') pullServer(false); }, 15000);
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') pullServer(false); });
+    const resume = () => { if (server.dirty && !server.writing) flushServer(); else pullServer(false); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') resume(); });
+    window.addEventListener('online', resume);
+    window.addEventListener('pageshow', resume);
   }
 
   // ---------- Utilidades ----------
@@ -501,7 +515,7 @@
     $('#monthLabel').textContent = MONTHS[state.month] + ' ' + state.year;
     renderSummary();
     document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.tab === ui.tab));
-    ['day', 'categories', 'nodate', 'checks', 'reserves', 'all'].forEach((v) => $('#view-' + v).classList.toggle('hidden', ui.tab !== v));
+    ['day', 'categories', 'nodate', 'checks', 'reserves', 'payments', 'all'].forEach((v) => $('#view-' + v).classList.toggle('hidden', ui.tab !== v));
     const nd = gastos().filter((e) => e.dueDay == null && !isPaid(e)).length;
     const ch = cheques().filter((e) => !isPaid(e)).length;
     $('#tabNodate').textContent = nd ? ` (${nd})` : '';
@@ -512,6 +526,7 @@
     if (ui.tab === 'nodate') renderNoDate();
     if (ui.tab === 'checks') renderChecks();
     if (ui.tab === 'reserves') renderReserves();
+    if (ui.tab === 'payments') renderPayments();
     if (ui.tab === 'all') renderAll();
   }
 
@@ -769,6 +784,42 @@
       ${list.length ? '' : '<div class="empty-state">Todavía no hay reservas. Tocá “+ Reserva” para cargar lo que vas guardando.</div>'}
       ${withRes.length ? `<div class="section-title">Por gasto (${withRes.length})</div>` + withRes.map(expRow).join('') : ''}
       ${days.length ? '<div class="section-title" style="margin-top:22px;font-size:13px">Cargas día por día</div>' + days.map(dayBlock).join('') : ''}`;
+  }
+
+  /** Historial de todos los pagos hechos (sin cheques), del más reciente al más viejo. */
+  function renderPayments() {
+    const all = [];
+    gastos().forEach((e) => {
+      let acc = 0;
+      e.payments.slice().sort((a, b) => a.day - b.day).forEach((p) => {
+        acc = round2(acc + p.amount);
+        all.push({ e, p, completes: acc >= e.amount - 0.005, rest: Math.max(0, round2(e.amount - acc)) });
+      });
+    });
+    const cats = [...new Set(all.map((x) => x.e.category))];
+    const f = cats.includes(ui.payCat) ? ui.payCat : '';
+    const list = all.filter((x) => !f || x.e.category === f);
+    const total = round2(list.reduce((a, x) => a + x.p.amount, 0));
+    const row = (x) => `<div class="hist-row">
+        <div><div class="hn">${esc(x.e.category)} <span class="hint">· ${esc(x.e.name)}</span></div>
+        <div class="hs">Día ${x.p.day} · ${x.p.auto ? '<span class="badge b-cat">Débito automático</span>' : x.completes ? '<span class="badge b-paid">Completó el pago</span>' : `<span class="badge b-partial">Parcial · resta ${money(x.rest)}</span>`}${x.p.by ? ' · por ' + esc(x.p.by) : ''}</div></div>
+        <b class="ha" style="color:var(--paid)">${money(x.p.amount)}</b>
+        <button type="button" class="btn btn-ghost btn-sm" data-action="pay" data-id="${x.e.id}">Ver</button>
+      </div>`;
+    $('#paymentsList').innerHTML = `
+      <div class="daylist-head">
+        <div>
+          <h2>Pagos</h2>
+          <div class="meta">Historial de todos los pagos hechos en el mes, día por día.</div>
+        </div>
+        <select id="payCat" style="max-width:240px"><option value="">Todas las categorías</option>${cats.map((c) => `<option ${c === f ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select>
+      </div>
+      <div class="day-totals">
+        <span>Total pagado: <b style="color:var(--paid)">${money(total)}</b></span>
+        <span>Pagos: <b>${list.length}</b></span>
+        <span>Parciales: <b>${list.filter((x) => !x.completes).length}</b></span>
+      </div>
+      ${list.length ? historyByDay(list.map((x, i) => ({ ...x, i, day: x.p.day, amount: x.p.amount })).sort((m, n) => n.i - m.i), row) : '<div class="empty-state">Todavía no hay pagos registrados.</div>'}`;
   }
 
   function emptyAppHtml() {
@@ -1439,6 +1490,7 @@
   });
   document.addEventListener('change', (ev) => {
     if (ev.target.id === 'catFilter') { ui.catFilter = ev.target.value; renderAll(); }
+    if (ev.target.id === 'payCat') { ui.payCat = ev.target.value; renderPayments(); }
     if (ev.target.id === 'resCat') $('#resExp').innerHTML = reserveExpenseOptions(ev.target.value, null);
     if (ev.target.id === 'fileInput' && ev.target.files[0]) handleExcelFile(ev.target.files[0]);
     if (ev.target.id === 'jsonInput' && ev.target.files[0]) {
