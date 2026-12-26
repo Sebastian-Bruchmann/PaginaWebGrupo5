@@ -125,6 +125,7 @@
   async function ghApi(ruta, opts = {}) {
     const { owner, repo, token } = gh();
     const res = await fetch(`https://api.github.com/repos/${owner}/${repo}${ruta ? "/" + ruta : ""}`, {
+      cache: "no-store",
       ...opts,
       headers: { Accept: "application/vnd.github+json", Authorization: `Bearer ${token}`, ...(opts.headers || {}) },
     });
@@ -164,17 +165,39 @@
 
   async function leerCatalogoRemoto() {
     const { branch } = gh();
-    const sha = await shaDe(RUTA_CATALOGO);
-    if (!sha) return null;
-    const r = await ghApi(`contents/${RUTA_CATALOGO}?ref=${encodeURIComponent(branch)}`, { headers: { Accept: "application/vnd.github.raw" } });
-    const texto = await r.text();
-    return { sha, data: parsearCatalogo(texto) };
+    let info;
+    try {
+      info = await (await ghApi(`contents/${RUTA_CATALOGO}?ref=${encodeURIComponent(branch)}`)).json();
+    } catch (e) {
+      if (e.status === 404) return null;
+      throw e;
+    }
+    let texto;
+    if (info.content && info.encoding === "base64") {
+      const bin = atob(info.content.replace(/\s/g, ""));
+      texto = new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0)));
+    } else {
+      // Archivos grandes: GitHub no manda el contenido, se pide aparte en crudo
+      const r = await ghApi(`git/blobs/${info.sha}`, { headers: { Accept: "application/vnd.github.raw" } });
+      texto = await r.text();
+    }
+    const data = parsearCatalogo(texto);
+    if (!catalogoValido(data)) throw new Error("el catálogo de GitHub vino incompleto");
+    return { sha: info.sha, data };
   }
 
   function parsearCatalogo(texto) {
     const i = texto.indexOf("{");
     const j = texto.lastIndexOf("}");
     return JSON.parse(texto.slice(i, j + 1));
+  }
+
+  // Un catálogo sirve si tiene categorías y productos; arregla productos sin modelos
+  function catalogoValido(d) {
+    if (!d || !Array.isArray(d.categorias) || !Array.isArray(d.productos)) return false;
+    d.productos.forEach((p) => { if (!Array.isArray(p.variantes)) p.variantes = []; });
+    d.config = d.config || {};
+    return true;
   }
 
   function textoCatalogo() {
@@ -200,7 +223,9 @@
     if (borrador) {
       try {
         const meta = JSON.parse(localStorage.getItem(CLAVE_META) || "{}");
-        datos = JSON.parse(borrador);
+        const b = JSON.parse(borrador);
+        if (!catalogoValido(b)) throw new Error("borrador dañado");
+        datos = b;
         if (meta.baseSha) baseSha = meta.baseSha;
         sucio = true;
         const fecha = meta.fecha ? new Date(meta.fecha).toLocaleString("es-AR") : "";
@@ -208,9 +233,11 @@
       } catch (e) {
         localStorage.removeItem(CLAVE_BORRADOR);
         localStorage.removeItem(CLAVE_META);
+        toast("⚠️ Había un borrador guardado dañado y lo descarté.", 5000);
       }
     }
 
+    datos.config.github = datos.config.github || { owner: "", repo: "", branch: "master" };
     llenarSelectCategorias();
     renderLista();
     renderCategorias();
