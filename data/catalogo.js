@@ -4,9 +4,9 @@ window.CATALOGO = {
   "nombreEmpresa": "Geo Mayorista",
   "eslogan": "Accesorios para celulares por mayor",
   "whatsapp": "5493513111191",
-  "direccion": "",
-  "horario": "",
-  "instagram": "",
+  "direccion": "Dean Funes 14, Córdoba, Argentina",
+  "horario": "9hs a 18hs",
+  "instagram": "https://www.instagram.com/geo.oficialcba/",
   "compraMinima": 0,
   "mostrarStock": false,
   "moneda": "ARS",
@@ -9004,5 +9004,5 @@ window.CATALOGO = {
    ]
   }
  ],
- "actualizado": "2026-12-26T16:57:04.350Z"
+ "actualizado": "2026-12-26T16:58:15.199Z"
 };
