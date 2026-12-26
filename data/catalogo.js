@@ -149,7 +149,7 @@ window.CATALOGO = {
      "codigo": "19001",
      "modelo": "",
      "stock": 2,
-     "precio": null
+     "precio": 3242
     }
    ]
   },
@@ -167,7 +167,7 @@ window.CATALOGO = {
      "codigo": "19002",
      "modelo": "",
      "stock": 6,
-     "precio": null
+     "precio": 3242
     }
    ]
   },
@@ -9004,5 +9004,5 @@ window.CATALOGO = {
    ]
   }
  ],
- "actualizado": "2026-12-10T20:40:32.157Z"
+ "actualizado": "2026-12-26T16:57:04.350Z"
 };
