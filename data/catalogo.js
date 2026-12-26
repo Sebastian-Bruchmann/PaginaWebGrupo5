@@ -5,7 +5,7 @@ window.CATALOGO = {
   "eslogan": "Accesorios para celulares por mayor",
   "whatsapp": "5493513111191",
   "direccion": "Dean Funes 14, Córdoba, Argentina",
-  "horario": "9hs a 18hs",
+  "horario": "Lunes a Viernes de 9hs a 18hs",
   "instagram": "https://www.instagram.com/geo.oficialcba/",
   "compraMinima": 0,
   "mostrarStock": false,
@@ -9004,5 +9004,5 @@ window.CATALOGO = {
    ]
   }
  ],
- "actualizado": "2026-12-26T16:58:15.199Z"
+ "actualizado": "2026-12-26T16:58:45.039Z"
 };
